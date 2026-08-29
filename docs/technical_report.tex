@@ -1,0 +1,1146 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,multirow,longtable,adjustbox}
+\usepackage{graphicx,float,caption,subcaption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[switch]{lineno}
+
+\singlespacing
+\setlength{\parindent}{0.20in}
+\setlength{\parskip}{3pt}
+
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{codeblue}{RGB}{0,70,140}
+\lstdefinestyle{terminal}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  keywordstyle=\color{codeblue}\bfseries
+}
+\lstset{style=terminal}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newcommand{\systemname}{AI Governance BFT}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+
+\title{\textbf{Technical Documentation for an Authenticated\\
+Quorum-Based AI Governance Deployment}}
+
+\author{
+Samaa Elnagar$^{1,*}$, Efosa Idemudia$^{1}$,\\
+and Olusola Olabanjo$^{1,2}$
+}
+
+\date{August 2026}
+
+\begin{document}
+\linenumbers
+\maketitle
+
+\begin{center}
+\small
+$^{1}$Department of Information Systems and Supply Chain Management,
+Howard University, Washington, DC, USA\\
+$^{2}$Centre for Equitable AI and Machine Learning Systems,
+Morgan State University, Baltimore, MD, USA\\
+$^{*}$Corresponding author: \texttt{samaa.elnagar@howard.edu}
+\end{center}
+
+\begin{abstract}
+This report documents the design, implementation, deployment, security
+controls, experimental evaluation, and reproducibility procedures for
+\systemname. The artifact implements an authenticated governance workflow
+in which four permissioned validator services independently evaluate a
+submitted AI model record and return Ed25519-signed approval or rejection
+votes. A coordinator validates the submitted record hash, checks each vote
+against a pinned identity and public key, enforces persistent replay
+protection, and commits an approved decision to an append-only hash-linked
+ledger when at least three valid approvals are available. The system was
+deployed with Docker Compose and evaluated through functional, adversarial,
+validator-unavailability, concurrent-load, controlled-network, persistence,
+and independent ledger-verification tests. The final evaluated production
+ledger contained 624 valid sequential blocks. This document supplies the
+commands required to build, deploy, inspect, test, benchmark, verify, and
+package the artifact while identifying the security-sensitive files that
+must not be included in a public distribution.
+\end{abstract}
+
+\noindent\textbf{Keywords:} AI governance; authenticated quorum;
+cryptographic provenance; Ed25519; distributed validation; audit ledger;
+Docker; reproducibility
+
+\tableofcontents
+\clearpage
+
+\section{Purpose and Scope}
+
+The purpose of the work was to determine whether an AI-governance decision
+could be evaluated by multiple identifiable authorities, cryptographically
+authenticated, committed only after a defined quorum, and preserved in a
+tamper-evident audit record. The resulting artifact is a research prototype
+rather than a production certification platform. It demonstrates service,
+key, storage, quorum, and controlled network-fault separation on a single
+Docker Desktop host.
+
+The system is correctly described as an \emph{authenticated quorum-based}
+or \emph{BFT-inspired} governance system. It is not a complete Practical
+Byzantine Fault Tolerance implementation because it does not implement the
+PBFT pre-prepare, prepare, commit, view-change, or Byzantine-leader-handling
+phases. Its fault model requires at least three valid approvals among four
+configured validators and treats unreachable, incorrectly signed, or
+identity-mismatched responses as invalid votes.
+
+\section{Development Objectives and Requirements}
+
+The implementation was guided by the requirements in
+\cref{tab:requirements}. Together, these requirements translate governance
+accountability into verifiable software behavior.
+
+\begin{table}[H]
+\centering
+\caption{Principal artifact requirements}
+\label{tab:requirements}
+\begin{tabularx}{\linewidth}{p{0.13\linewidth}X X}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implemented mechanism} \\
+\midrule
+R1 & Independent governance review & Four separately configured validator services \\
+R2 & Authenticated votes & Persistent Ed25519 key pair per validator \\
+R3 & Trusted validator identity & Coordinator-side pinned identity, authority, and public key \\
+R4 & Evidence integrity & Canonical JSON serialization and SHA-256 hashing \\
+R5 & Quorum decision & Three valid approvals required from four validators \\
+R6 & Replay resistance & Persistent atomic request-identifier reservation \\
+R7 & Decision auditability & Append-only hash-linked JSON Lines ledger \\
+R8 & Fault isolation & Separate containers, storage mounts, and network endpoints \\
+R9 & Reproducibility & Frozen dependencies, scripts, raw results, figures, and manifest \\
+R10 & Adversarial testing & Tampering, replay, key substitution, and ledger modification tests \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{System Architecture}
+
+\subsection{Components}
+
+The deployment contains one governance coordinator, four validators, a
+shared model and cryptography package, persistent host-mounted data
+directories, and an optional Toxiproxy service used only for controlled
+network experiments. External clients submit governance requests to the
+coordinator. The coordinator validates the request, queries the four
+validators concurrently, verifies returned votes, applies the quorum rule,
+and conditionally appends a block to the ledger.
+
+\begin{table}[H]
+\centering
+\caption{Deployed services and responsibilities}
+\label{tab:services}
+\begin{tabularx}{\linewidth}{p{0.23\linewidth}p{0.16\linewidth}X}
+\toprule
+\textbf{Service} & \textbf{Host port} & \textbf{Responsibility} \\
+\midrule
+Federal validator & 8001 & Reviews federal-law requirements and signs its vote \\
+State validator & 8002 & Reviews state-law requirements and signs its vote \\
+Industry validator & 8003 & Reviews sector-standard requirements and signs its vote \\
+Responsible-AI validator & 8004 & Reviews fairness-and-ethics requirements and signs its vote \\
+Governance coordinator & 8080 & Validates requests, aggregates votes, enforces quorum, and maintains the ledger \\
+Toxiproxy API & 8474 & Configures controlled delay, jitter, and service interruption during experiments \\
+Chaos coordinator & 8082 & Isolated coordinator used for network-profile experiments \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All application services join the user-defined Docker network
+\code{ai-governance-network}. Validators communicate internally on port
+8000, while the published host ports support manual health and functional
+testing. The coordinator addresses services by Docker DNS names rather than
+by ephemeral IP addresses.
+
+\subsection{Governance Request Flow}
+
+For a request $r$, the coordinator first recomputes the SHA-256 digest of the
+canonical model-record representation. The request proceeds only when the
+recomputed digest equals the supplied \code{record\_hash}. The coordinator
+then atomically reserves the \code{request\_id}; a previously reserved value
+causes an HTTP 409 response. Valid requests are sent concurrently to all
+validators. Each validator evaluates the deterministic policy, constructs a
+vote, signs the canonical unsigned vote, and returns the signed response.
+
+For validator $i$, the coordinator accepts a vote only when its validator
+identifier, authority, and public key equal the pinned registry values and
+its Ed25519 signature verifies. The response must also repeat the request
+identifier and record hash from the submitted request. Let
+
+\[
+  a_i =
+  \begin{cases}
+  1, & \text{if validator } i \text{ returns a valid approval},\\
+  0, & \text{otherwise}.
+  \end{cases}
+\]
+
+For $n=4$ validators and quorum $q=3$, the commit decision is
+
+\[
+  \operatorname{commit}(r)=
+  \mathbb{I}\!\left(\sum_{i=1}^{4} a_i \geq 3\right).
+\]
+
+Rejections, unreachable services, invalid signatures, mismatched identities,
+and substituted public keys do not contribute to the approval count.
+
+\section{Cryptographic Design}
+
+\subsection{Canonical Hashing}
+
+Objects are serialized deterministically before hashing or signing. Keys are
+sorted and insignificant whitespace is removed so that equivalent objects
+produce identical byte sequences. For a canonical byte representation
+$C(x)$, the record digest is
+
+\[
+  h(x)=\operatorname{SHA256}(C(x)).
+\]
+
+The submitted \code{record\_hash} binds the governance request to the exact
+model record evaluated by the validators. Any modification to a protected
+field changes the recomputed digest and causes the coordinator to return HTTP
+400 before voting begins.
+
+\subsection{Ed25519 Validator Signatures}
+
+Each validator maintains a persistent Ed25519 private key in its mounted data
+directory. The corresponding public key, validator identifier, and authority
+are registered in \code{config/trusted\_validators.json}. The signed message
+contains every vote field except \code{signature}. If $m_i$ is the canonical
+unsigned vote and $sk_i$ is the validator's private key, then
+
+\[
+  \sigma_i=\operatorname{Ed25519.Sign}(sk_i,C(m_i)).
+\]
+
+The coordinator verifies
+
+\[
+  \operatorname{Ed25519.Verify}(pk_i,C(m_i),\sigma_i)=\mathrm{true}
+\]
+
+using the pinned public key $pk_i$, not an untrusted key supplied by the
+response. This distinction prevents a substituted service from generating a
+new key pair and authenticating itself merely by returning its own public key.
+
+\subsection{Pinned Trust Registry}
+
+The registry maps each configured validator URL to its expected identity,
+authority, and Base64-encoded public key. The coordinator fails at startup if
+the registry is missing or if its URL set differs from the configured
+\code{VALIDATOR\_URLS}. In the deployment, the registry is mounted read-only
+at \code{/app/config} and was assigned host permissions of 444. Its recorded
+SHA-256 digest was
+
+\begin{quote}\ttfamily\small
+6446287a3f4cf9567975452b020ce136e552459d3dc3c80967538ba0eb082c5e
+\end{quote}
+
+File permissions reduce accidental modification but are not a complete trust
+anchor. A production registry should be protected by organizational change
+control, signatures, hardware-backed keys, or an external trust service.
+
+\section{Persistent Replay Protection}
+
+The replay registry stores every reserved request identifier in
+\code{seen\_requests.txt}. Reservation must be atomic because concurrent
+requests can otherwise pass a check-before-write race. The intended operation
+is one indivisible critical section: test membership, append and flush a new
+identifier, and update the in-memory set. Once an identifier is reserved, it
+remains unavailable even if the subsequent request is rejected or fails to
+reach quorum. This fail-closed behavior prevents an attacker from reusing a
+previously observed identifier with modified content.
+
+Persistence was verified by restarting the deployment and resubmitting an
+identifier used before restart. The coordinator returned HTTP 409, and the
+ledger block count remained unchanged. A separate idempotency test produced
+\code{FIRST: True}, \code{SECOND: False}, and \code{COUNT: 1}.
+
+\section{Hash-Linked Governance Ledger}
+
+Committed decisions are appended as one sorted JSON object per line in
+\code{ledger.jsonl}. A block contains its height, previous block hash,
+request and record identifiers, model and policy versions, decision,
+approval count, sorted validator identifiers, commit timestamp, and block
+hash. The genesis block uses 64 zero characters as its previous hash.
+
+If $B_j^{-}$ denotes block $j$ without \code{block\_hash}, then
+
+\[
+  H_j=\operatorname{SHA256}(C(B_j^{-})), \qquad
+  B_j.\mathrm{previous\_hash}=
+  \begin{cases}
+  0^{64}, & j=0,\\
+  H_{j-1}, & j>0.
+  \end{cases}
+\]
+
+Independent verification checks block height, the previous-hash link, and
+the recomputed block hash for every line. A modified copy failed at height 0
+with a block-hash mismatch, whereas the unmodified production ledger passed.
+The evaluated ledger contained 624 blocks and had latest block hash
+
+\begin{quote}\ttfamily\small
+8af2a57e37e2f17027197cf9705787dd4b0ecdc0bc96dc7b8fb129bd02c60a89.
+\end{quote}
+
+The SHA-256 digest of the complete ledger file was
+
+\begin{quote}\ttfamily\small
+3a04af00bb4c95c904fb1bb0c4dc7fdcb21fc444901f08a7de0dfc72c0cf53f8.
+\end{quote}
+
+The ledger is tamper-evident rather than immutable: a party able to rewrite
+the complete file can recompute later hashes. Production use therefore
+requires signed checkpoints, replicated storage, write-once media, or
+external anchoring.
+
+\section{Software and Repository Structure}
+
+\begin{longtable}{p{0.34\linewidth}p{0.60\linewidth}}
+\caption{Principal files and directories}\label{tab:files}\\
+\toprule
+\textbf{Path} & \textbf{Purpose} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Path} & \textbf{Purpose} \\
+\midrule
+\endhead
+\code{coordinator/app.py} & Coordinator API, request validation, vote aggregation, pinned-key checking, quorum decision, and ledger append \\
+\code{coordinator/\_\_init\_\_.py} & Coordinator package marker \\
+\code{validator/app.py} & Validator health and review endpoints, policy evaluation, persistent key loading, and vote signing \\
+\code{validator/\_\_init\_\_.py} & Validator package marker \\
+\code{shared/crypto.py} & Canonical JSON, SHA-256, Ed25519 signing, and verification helpers \\
+\code{shared/models.py} & Pydantic request, model-record, and vote schemas \\
+\code{shared/replay.py} & Persistent replay registry \\
+\code{shared/verify\_ledger.py} & Independent ledger-chain verifier \\
+\code{Dockerfile} & Shared Python application image \\
+\code{docker-compose.yml} & Five-service production deployment and persistent mounts \\
+\code{config/trusted\_validators.json} & Coordinator trust registry containing pinned public keys \\
+\code{config/toxiproxy.json} & Four validator proxy definitions \\
+\code{evidence/} & Model records and governance request inputs \\
+\code{experiments/} & Sequential, concurrent, comparison, plotting, and controlled-network scripts \\
+\code{results/} & Raw CSV files, JSON summaries, tables, figures, hashes, and manifests \\
+\code{data/coordinator/ledger.jsonl} & Production decision ledger \\
+\code{data/coordinator/seen\_requests.txt} & Production replay registry; exclude from public archive \\
+\code{data/*/private\_key.pem} & Validator private keys; never publish \\
+\code{ARTIFACT\_README.md} & Concise artifact instructions and limitations \\
+\code{requirements.txt} & Direct Python dependencies \\
+\code{results/container\_requirements\_frozen.txt} & Fully frozen container dependency versions \\
+\bottomrule
+\end{longtable}
+
+\section{Software Environment}
+
+The evaluated host was an Apple Silicon computer running Docker Desktop with
+an ARM64 Linux virtual machine. Docker version 29.7.2 and Docker Compose
+version 5.4.0 were reported. Docker allocated 10 CPUs and approximately
+7.748 GiB of memory. The application image used FastAPI, Uvicorn, HTTPX,
+Cryptography, and Pydantic. The frozen dependency file had SHA-256 digest
+
+\begin{quote}\ttfamily\small
+4efd367125e68a9dd71f1d63b8c1d1b361fb32944b2c690a6e48f25a91769310.
+\end{quote}
+
+The principal direct dependencies are:
+
+\begin{lstlisting}
+fastapi
+uvicorn[standard]
+httpx
+cryptography
+pydantic
+\end{lstlisting}
+
+The plotting environment used pandas 3.0.3, matplotlib 3.11.0, and NumPy
+2.4.6. Toxiproxy version 2.12.0 was used for controlled network conditions.
+
+\section{Docker Image and Deployment Configuration}
+
+\subsection{Build and Initial Validation}
+
+Run all commands from the repository root:
+
+\begin{lstlisting}[language=bash]
+cd /Users/olusolaolabanjo/Documents/ai-governance-bft
+docker version
+docker compose version
+docker build -t ai-governance-bft:latest .
+docker image ls ai-governance-bft
+\end{lstlisting}
+
+Confirm package imports before starting services:
+
+\begin{lstlisting}[language=bash]
+docker run --rm ai-governance-bft:latest \
+  python -c "from shared.models import GovernanceRequest; \
+from shared.crypto import sha256_hex; print('Shared models imported successfully')"
+
+docker run --rm \
+  -v "$(pwd)/config:/app/config:ro" \
+  ai-governance-bft:latest \
+  python -c "from coordinator.app import TRUSTED_VALIDATORS; \
+print('PINNED VALIDATORS:', len(TRUSTED_VALIDATORS))"
+\end{lstlisting}
+
+The expected pinned-validator count is 4.
+
+\subsection{Persistent Mounts}
+
+Each validator mounts a distinct host directory at \code{/app/data}, which
+preserves its key across container rebuilds and restarts. The coordinator
+mounts \code{data/coordinator} read--write and \code{config} read-only.
+The essential coordinator environment variables are:
+
+\begin{lstlisting}
+VALIDATOR_URLS=http://federal-validator:8000,http://state-validator:8000,
+  http://industry-validator:8000,http://responsible-ai-validator:8000
+COMMIT_QUORUM=3
+LEDGER_PATH=/app/data/ledger.jsonl
+REPLAY_PATH=/app/data/seen_requests.txt
+TRUSTED_VALIDATORS_PATH=/app/config/trusted_validators.json
+\end{lstlisting}
+
+\subsection{Starting and Inspecting the Deployment}
+
+\begin{lstlisting}[language=bash]
+docker compose up -d --build
+docker compose ps
+docker compose logs --tail=50 coordinator
+\end{lstlisting}
+
+Inspect process, mount, and network separation:
+
+\begin{lstlisting}[language=bash]
+docker inspect \
+  -f '{{.Name}} | IP={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} | PID={{.State.Pid}} | Running={{.State.Running}}' \
+  federal-validator state-validator industry-validator \
+  responsible-ai-validator governance-coordinator
+
+docker inspect \
+  -f '{{.Name}}{{range .Mounts}} | {{.Source}} -> {{.Destination}} | RW={{.RW}}{{end}}' \
+  federal-validator state-validator industry-validator \
+  responsible-ai-validator governance-coordinator \
+  | tee results/container_mounts.txt
+
+docker network inspect ai-governance-network \
+  --format '{{range $id, $container := .Containers}}{{$container.Name}} | {{$container.IPv4Address}}{{println}}{{end}}' \
+  | sort | tee results/network_membership.txt
+\end{lstlisting}
+
+\section{Operational Verification}
+
+\subsection{Health Checks}
+
+\begin{lstlisting}[language=bash]
+for port in 8001 8002 8003 8004; do
+  echo "Testing port $port"
+  curl -s "http://localhost:$port/health"
+  echo
+done
+
+curl -s http://localhost:8080/health | python3 -m json.tool
+\end{lstlisting}
+
+The coordinator health response should report four configured validators,
+four trusted validators, quorum 3, and the persistent registered-request
+count. A healthy endpoint confirms service availability but not correct
+signature verification or quorum behavior; those properties require the
+functional and adversarial tests below.
+
+\subsection{Submitting a Governance Request}
+
+\begin{lstlisting}[language=bash]
+curl -s -X POST http://localhost:8080/governance/submit \
+  -H "Content-Type: application/json" \
+  --data @evidence/governance_request.json \
+  -o results/distributed_decision.json
+
+python3 -m json.tool results/distributed_decision.json
+curl -s http://localhost:8080/ledger | python3 -m json.tool
+\end{lstlisting}
+
+A successful four-validator response reports four valid approvals and a
+committed block. The ledger count increases by exactly one. Each
+\code{validator\_results} entry should show \code{reachable=true} and
+\code{signature\_valid=true}.
+
+\section{Functional and Adversarial Tests}
+
+\begin{table}[H]
+\centering
+\caption{Completed functional and security tests}
+\label{tab:security-tests}
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}X p{0.12\linewidth}}
+\toprule
+\textbf{Test} & \textbf{Observed behavior} & \textbf{Outcome} \\
+\midrule
+Four validators available & Four approvals produced a committed decision & Passed \\
+One validator unavailable & Three approvals still reached quorum & Passed \\
+Two validators unavailable & Two approvals did not reach quorum & Passed \\
+Prohibited model & Four validator rejections prevented commit & Passed \\
+Tampered model record & Coordinator returned HTTP 400 before voting & Passed \\
+Replayed request ID & Coordinator returned HTTP 409 without ledger change & Passed \\
+Tampered ledger copy & Independent verifier reported block-hash mismatch & Passed \\
+Substituted validator key & Mismatched vote was excluded from quorum & Passed \\
+Persistent keys & Four distinct public keys remained after restart & Passed \\
+Persistent replay registry & Pre-restart identifier remained blocked & Passed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validator Unavailability}
+
+Stop one validator, submit a request with a fresh identifier, and inspect the
+response:
+
+\begin{lstlisting}[language=bash]
+docker compose stop federal-validator
+curl -s -X POST http://localhost:8080/governance/submit \
+  -H "Content-Type: application/json" \
+  --data @evidence/governance_request_one_failure.json \
+  | python3 -m json.tool
+\end{lstlisting}
+
+The observed response contained three valid approvals, one unreachable
+validator, and \code{committed=true}. Stop a second validator and use another
+fresh request identifier:
+
+\begin{lstlisting}[language=bash]
+docker compose stop state-validator
+curl -s -X POST http://localhost:8080/governance/submit \
+  -H "Content-Type: application/json" \
+  --data @evidence/governance_request_two_failures.json \
+  | python3 -m json.tool
+\end{lstlisting}
+
+The observed response contained two valid approvals and
+\code{committed=false}; the ledger count remained unchanged. Restore both
+services:
+
+\begin{lstlisting}[language=bash]
+docker compose start federal-validator state-validator
+\end{lstlisting}
+
+\subsection{Policy Rejection}
+
+Submit the prohibited-model test request using a fresh request identifier.
+All four validators returned rejection votes; therefore, four valid votes did
+not imply commitment because approvals, not mere responses, determine quorum.
+The observed summary was four valid votes, zero approvals, four rejections,
+and \code{committed=false}.
+
+\subsection{Model-Record Tampering}
+
+Submit a request in which a protected model-record field has changed without
+updating the supplied digest:
+
+\begin{lstlisting}[language=bash]
+curl -s -o results/distributed_decision_tampered.json \
+  -w "HTTP STATUS: %{http_code}\n" \
+  -X POST http://localhost:8080/governance/submit \
+  -H "Content-Type: application/json" \
+  --data @evidence/governance_request_tampered.json
+
+python3 -m json.tool results/distributed_decision_tampered.json
+\end{lstlisting}
+
+The expected status is 400 with detail \code{Submitted model-record hash is
+invalid}. The request must not add a ledger block.
+
+\subsection{Replay Test}
+
+\begin{lstlisting}[language=bash]
+curl -s -o results/replay_request.json \
+  -w "HTTP STATUS: %{http_code}\n" \
+  -X POST http://localhost:8080/governance/submit \
+  -H "Content-Type: application/json" \
+  --data @evidence/governance_request.json
+
+python3 -m json.tool results/replay_request.json
+\end{lstlisting}
+
+The expected status is 409 with detail \code{Request identifier has already
+been used}. Verify that the block count does not change.
+
+\subsection{Pinned-Key Substitution Test}
+
+The key-substitution experiment replaced or redirected one validator with a
+service presenting a different public key while retaining the expected URL or
+claimed identity. The coordinator excluded the vote and reported
+\code{Validator public key does not match the pinned key}. The remaining
+three trusted approvals still committed, demonstrating both key pinning and
+the intended one-failure quorum behavior.
+
+\section{Independent Ledger Verification}
+
+Run verification in a disposable application container while mounting the
+repository read-only when no output must be written:
+
+\begin{lstlisting}[language=bash]
+docker run --rm \
+  -v "$(pwd):/workspace:ro" \
+  -w /workspace \
+  ai-governance-bft:latest \
+  python -m shared.verify_ledger data/coordinator/ledger.jsonl
+\end{lstlisting}
+
+To preserve verification output on the host, run:
+
+\begin{lstlisting}[language=bash]
+docker run --rm \
+  -v "$(pwd):/workspace" \
+  -w /workspace \
+  ai-governance-bft:latest \
+  python -m shared.verify_ledger data/coordinator/ledger.jsonl \
+  | tee results/ledger_verification.json
+
+shasum -a 256 data/coordinator/ledger.jsonl \
+  | tee results/ledger_file_sha256.txt
+\end{lstlisting}
+
+Never modify the production ledger to demonstrate tamper detection. First
+create a test copy, alter only the copy, and verify the copy. The verifier
+should return \code{valid=false}, the failed height, and the mismatch reason.
+
+\section{Performance Experiments}
+
+\subsection{Sequential Distributed Benchmark}
+
+The sequential benchmark submitted 100 fresh governance requests to the
+coordinator and recorded commitment and client-observed latency. An example
+invocation is:
+
+\begin{lstlisting}[language=bash]
+docker run --rm \
+  --network ai-governance-network \
+  -v "$(pwd):/workspace" \
+  -w /workspace \
+  ai-governance-bft:latest \
+  python experiments/distributed_benchmark.py \
+  --url http://governance-coordinator:8080/governance/submit \
+  --requests 100
+\end{lstlisting}
+
+Every benchmark request must use a unique identifier. Repeating an experiment
+with old identifiers measures replay rejection rather than governance
+throughput. Raw per-request observations are written to CSV and aggregate
+statistics to JSON.
+
+Throughput is calculated as
+
+\[
+  \mathrm{Throughput}=\frac{N}{t_{\mathrm{wall}}},
+\]
+
+where $N$ is the number of completed requests. Commit rate is
+
+\[
+  \mathrm{CommitRate}=\frac{N_{\mathrm{committed}}}{N}.
+\]
+
+The mean, median, minimum, maximum, and 95th-percentile client latencies are
+calculated from the per-request latency observations.
+
+\subsection{Validator-Fault-Tolerance Results}
+
+\begin{table}[H]
+\centering
+\caption{Performance under validator unavailability}
+\label{tab:fault-results}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Scenario} & \textbf{Unavailable} & \textbf{Commit rate} &
+\textbf{Throughput} & \textbf{Mean} & \textbf{Median} & \textbf{P95} \\
+ & & & \textbf{(requests/s)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(ms)} \\
+\midrule
+All four available & 0 & 1.000 & 122.11 & 7.78 & 7.82 & 8.33 \\
+One unavailable & 1 & 1.000 & 103.61 & 9.24 & 7.92 & 8.75 \\
+Two unavailable & 2 & 0.000 & 87.25 & 11.05 & 10.16 & 11.92 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+One unavailable validator reduced throughput by 15.16\% and increased mean
+latency by 18.78\%, while preserving a 1.000 commit rate. Two unavailable
+validators left only two possible approvals, so no request reached quorum and
+the production ledger remained at 222 blocks during that scenario.
+
+\subsection{Concurrent-Load Benchmark}
+
+The concurrent experiment executed 100 requests at concurrency levels 1, 5,
+10, and 20. A representative command is:
+
+\begin{lstlisting}[language=bash]
+python3 experiments/concurrent_benchmark.py \
+  --url http://localhost:8080/governance/submit \
+  --requests 100 \
+  --concurrency 1 5 10 20
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Concurrent-load benchmark results}
+\label{tab:concurrency-results}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrr}
+\toprule
+\textbf{Concurrency} & \textbf{Commit rate} & \textbf{Throughput} &
+\textbf{Mean} & \textbf{Median} & \textbf{P95} \\
+ & & \textbf{(requests/s)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(ms)} \\
+\midrule
+1  & 1.000 & 119.67 & 8.32 & 8.19 & 9.17 \\
+5  & 1.000 & 134.67 & 36.92 & 36.30 & 46.76 \\
+10 & 1.000 & 128.05 & 77.39 & 77.39 & 90.64 \\
+20 & 1.000 & 126.49 & 155.75 & 153.94 & 204.83 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Throughput peaked at 134.67 requests/s at concurrency 5 and did not improve at
+higher concurrency, while mean and P95 latency increased substantially. This
+pattern indicates saturation and queueing on the evaluated single-host
+deployment. All 400 requests committed, increasing the ledger from 222 to 622
+blocks. Independent verification subsequently confirmed a valid 622-block
+chain.
+
+\section{Controlled-Network Experiments}
+
+\subsection{Proxy Configuration}
+
+Toxiproxy defined four listeners on ports 9001--9004, each forwarding to one
+validator on port 8000. Populate and inspect the proxies as follows:
+
+\begin{lstlisting}[language=bash]
+curl -s -X POST http://localhost:8474/populate \
+  -H "Content-Type: application/json" \
+  --data @config/toxiproxy.json \
+  | python3 -m json.tool
+
+curl -s http://localhost:8474/proxies | python3 -m json.tool
+\end{lstlisting}
+
+Before adding toxics, validate all proxy paths from inside the Docker network:
+
+\begin{lstlisting}[language=bash]
+docker run --rm --network ai-governance-network \
+  ai-governance-bft:latest python -c '
+import json, urllib.request
+for port in [9001, 9002, 9003, 9004]:
+    url = f"http://governance-toxiproxy:{port}/health"
+    with urllib.request.urlopen(url) as response:
+        result = json.load(response)
+    print(port, result["validator_id"], result["status"])
+'
+\end{lstlisting}
+
+The expected output identifies federal, state, industry, and responsible-AI
+validators as healthy on ports 9001--9004.
+
+\subsection{Network Profiles and Results}
+
+The isolated chaos coordinator was configured to use proxy URLs, preventing
+the experiment from altering the production coordinator's ledger and replay
+registry. Each profile submitted 100 sequential requests. The proxy baseline
+had no toxics; the national and international profiles introduced controlled
+latency; the final scenario combined the international profile with one
+failed proxy.
+
+\begin{table}[H]
+\centering
+\caption{Performance under controlled network profiles}
+\label{tab:network-results}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Scenario} & \textbf{Failed} & \textbf{Commit rate} &
+\textbf{Throughput} & \textbf{Mean} & \textbf{P95} \\
+ & & & \textbf{(requests/s)} & \textbf{(ms)} & \textbf{(ms)} \\
+\midrule
+Proxy baseline & 0 & 1.000 & 125.46 & 7.56 & 8.32 \\
+National profile & 0 & 1.000 & 14.77 & 67.25 & 71.99 \\
+International profile & 0 & 1.000 & 4.27 & 233.46 & 252.08 \\
+International plus one failure & 1 & 1.000 & 4.28 & 232.90 & 254.71 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Relative to the proxy baseline, the national profile reduced throughput by
+88.23\% and increased mean latency by 789.28\%. The international profile
+reduced throughput by 96.59\% and increased mean latency by 2987.32\%.
+One failed validator under international delay preserved the commit rate
+because the remaining three approvals satisfied quorum.
+
+The Toxiproxy reset endpoint can return an empty response body. Piping that
+body directly into \code{python3 -m json.tool} produces a JSON parsing error
+even when the reset succeeded. Use the HTTP status instead and inspect the
+proxy list afterward:
+
+\begin{lstlisting}[language=bash]
+curl -s -o /dev/null -w "HTTP STATUS: %{http_code}\n" \
+  -X POST http://localhost:8474/reset
+
+curl -s http://localhost:8474/proxies \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+print({n:{'enabled':v['enabled'],'toxics':len(v['toxics'])} \
+for n,v in d.items()})"
+\end{lstlisting}
+
+\section{Figures and Result Synthesis}
+
+The plotting workflow generated PNG and PDF versions of three deployment
+figures:
+
+\begin{lstlisting}[language=bash]
+python3 experiments/generate_deployment_figures.py
+ls -lh results/figures
+\end{lstlisting}
+
+The expected files are:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \code{distributed\_fault\_tolerance.pdf} and \code{.png};
+\item \code{concurrent\_load\_scaling.pdf} and \code{.png}; and
+\item \code{controlled\_network\_profiles.pdf} and \code{.png}.
+\end{itemize}
+
+If this report is compiled from the repository and the files are available,
+the following pattern can embed a full-width figure:
+
+\begin{lstlisting}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{results/figures/distributed_fault_tolerance.pdf}
+  \caption{Commit behavior and performance under validator unavailability.}
+  \label{fig:fault-tolerance}
+\end{figure}
+\end{lstlisting}
+
+\section{Reproducibility Manifest and Artifact Integrity}
+
+The reproducibility manifest recorded 30 source files, 22 experiment files,
+six figure files, 624 ledger blocks, and the ledger digest stated earlier.
+After inclusion of the frozen dependency file, the updated manifest was valid
+and had SHA-256 digest
+
+\begin{quote}\ttfamily\small
+db72e5b7c91359a36c2880016d946e737f93eec26099a240a60eccf4cc3c1ead.
+\end{quote}
+
+Validate the JSON and calculate its digest:
+
+\begin{lstlisting}[language=bash]
+python3 -m json.tool results/reproducibility_manifest.json > /dev/null \
+  && echo "MANIFEST JSON: VALID"
+shasum -a 256 results/reproducibility_manifest.json
+\end{lstlisting}
+
+The cleaned research archive was named
+\code{ai-governance-bft-research-artifact.zip}. It passed compressed-data
+testing and a security scan that found no private keys or replay registries.
+Its SHA-256 digest was
+
+\begin{quote}\ttfamily\small
+de6fc38b9e0724b6187e6f965a067d988d3e82bbe19efc3c68e3474c31d7e3b0.
+\end{quote}
+
+Verify an existing archive with:
+
+\begin{lstlisting}[language=bash]
+unzip -t ai-governance-bft-research-artifact.zip
+shasum -a 256 ai-governance-bft-research-artifact.zip
+unzip -l ai-governance-bft-research-artifact.zip
+\end{lstlisting}
+
+\section{Secure Artifact Packaging}
+
+The following files contain secrets or deployment state and must not be
+published:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \code{data/federal/private\_key.pem};
+\item \code{data/state/private\_key.pem};
+\item \code{data/industry/private\_key.pem};
+\item \code{data/responsible-ai/private\_key.pem};
+\item any test-validator private key;
+\item every \code{seen\_requests.txt} replay registry, including copies under
+\code{results}; and
+\item credentials, tokens, environment files, or local editor metadata.
+\end{itemize}
+
+Public keys and the trusted-validator registry are not secret, but a published
+artifact should state that bundled keys are research keys and must not be
+reused in production. Build the archive from an explicit inclusion list or a
+staging directory rather than archiving the complete working directory. After
+creation, perform a case-insensitive listing scan:
+
+\begin{lstlisting}[language=bash]
+unzip -Z1 ai-governance-bft-research-artifact.zip \
+  | grep -Ei 'private[_-]?key|seen[_-]?requests|\.env$|credential|secret' \
+  && echo "SECURITY CHECK: FAILED" \
+  || echo "SECURITY CHECK: PASSED"
+\end{lstlisting}
+
+Inspect the archive manually even if the pattern scan passes. Pattern matching
+cannot detect a secret stored under an unexpected filename.
+
+\section{Complete Reproduction Sequence}
+
+The following condensed sequence reproduces the principal deployment checks.
+It assumes that the repository already contains non-secret research fixtures
+and that all request identifiers generated by benchmark scripts are unique.
+
+\begin{lstlisting}[language=bash]
+# 1. Enter the repository and confirm Docker.
+cd /Users/olusolaolabanjo/Documents/ai-governance-bft
+docker version
+docker compose version
+
+# 2. Build and start all production services.
+docker compose up -d --build
+docker compose ps
+
+# 3. Verify service health.
+for port in 8001 8002 8003 8004; do
+  curl -fsS "http://localhost:$port/health"
+  echo
+done
+curl -fsS http://localhost:8080/health | python3 -m json.tool
+
+# 4. Confirm the pinned registry is loaded.
+docker run --rm -v "$(pwd)/config:/app/config:ro" \
+  ai-governance-bft:latest \
+  python -c "from coordinator.app import TRUSTED_VALIDATORS; \
+print('PINNED VALIDATORS:', len(TRUSTED_VALIDATORS))"
+
+# 5. Submit a fresh valid request fixture.
+curl -fsS -X POST http://localhost:8080/governance/submit \
+  -H "Content-Type: application/json" \
+  --data @evidence/governance_request_fresh.json \
+  -o results/reproduction_decision.json
+python3 -m json.tool results/reproduction_decision.json
+
+# 6. Verify the production ledger independently.
+docker run --rm -v "$(pwd):/workspace:ro" -w /workspace \
+  ai-governance-bft:latest \
+  python -m shared.verify_ledger data/coordinator/ledger.jsonl
+
+# 7. Run the distributed and concurrent benchmarks.
+docker run --rm --network ai-governance-network \
+  -v "$(pwd):/workspace" -w /workspace \
+  ai-governance-bft:latest \
+  python experiments/distributed_benchmark.py \
+  --url http://governance-coordinator:8080/governance/submit \
+  --requests 100
+
+python3 experiments/concurrent_benchmark.py \
+  --url http://localhost:8080/governance/submit \
+  --requests 100 --concurrency 1 5 10 20
+
+# 8. Verify the ledger again and preserve its digest.
+docker run --rm -v "$(pwd):/workspace:ro" -w /workspace \
+  ai-governance-bft:latest \
+  python -m shared.verify_ledger data/coordinator/ledger.jsonl
+shasum -a 256 data/coordinator/ledger.jsonl
+
+# 9. Generate figures and validate the manifest.
+python3 experiments/generate_deployment_figures.py
+python3 -m json.tool results/reproducibility_manifest.json > /dev/null
+shasum -a 256 results/reproducibility_manifest.json
+\end{lstlisting}
+
+The filename \code{governance\_request\_fresh.json} is deliberately generic:
+before running the command, create a valid request with an identifier not
+already present in the replay registry and a record hash that matches the
+canonical model record.
+
+\section{Observed Results Summary}
+
+The completed work established the following evidence-backed outcomes. Four
+distinct validator services generated independently signed votes using four
+persistent keys. The coordinator loaded four pinned identities and excluded a
+vote whose public key did not match its registry entry. A three-of-four quorum
+committed with one unavailable validator but correctly failed with two
+unavailable validators. Valid rejections did not count as approvals. Tampered
+model input was rejected before voting, repeated request identifiers were
+blocked across restart, and ledger modification was detected independently.
+
+The all-validator sequential benchmark achieved 122.11 requests/s with mean
+latency 7.78 ms. The concurrent benchmark peaked at 134.67 requests/s at
+concurrency 5 and showed rapidly increasing latency thereafter. Controlled
+network delay reduced throughput substantially without changing the quorum
+rule. The final reported production ledger contained 624 blocks, 624 unique
+request identifiers, and passed complete chain verification.
+
+\section{Limitations and Production Hardening}
+
+All containers ran on one Docker Desktop host. The experiment therefore does
+not establish geographic, cloud-provider, or institutional independence.
+Production validators should be operated by genuinely separate authorities
+using independently maintained policy modules, administrative credentials,
+networks, and audit procedures.
+
+The coordinator is a single orchestration and state-management point. A
+production design requires replicated coordinator state, consistent replay
+reservation, leader election or another availability mechanism, and tested
+recovery semantics. The JSON Lines ledger is tamper-evident but not immutable;
+external signed checkpoints or replicated append-only storage are required.
+
+Private keys were persisted as files for experimental reproducibility.
+Production keys should be generated and used within hardware security modules,
+cloud key-management services, or equivalent protected signing systems. Key
+rotation, revocation, certificate or identity lifecycle management, registry
+authorization, and incident response remain to be implemented.
+
+The deterministic validator policy was shared across the validators. This
+tests orchestration and trust controls but not substantive disagreement among
+independently developed institutional policies. Future evaluation should add
+conflicting policies, equivocation, deliberately malformed signed responses,
+timeouts, slow responses, coordinator crashes, concurrent replay attempts,
+storage failure, key rotation, and multi-host wide-area deployment.
+
+The reported timing values were measured on one Apple Silicon host and should
+not be treated as universal performance estimates. Container scheduling,
+filesystem behavior, processor architecture, background load, network stack,
+and request payload size can all affect the results. Repeated trials with
+confidence intervals and multi-host deployments are required for stronger
+performance generalization.
+
+\section{Operational Checklist}
+
+\begin{longtable}{p{0.06\linewidth}p{0.70\linewidth}p{0.15\linewidth}}
+\caption{Deployment and release checklist}\label{tab:checklist}\\
+\toprule
+\textbf{No.} & \textbf{Check} & \textbf{Record} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Check} & \textbf{Record} \\
+\midrule
+\endhead
+1 & Docker and Compose versions recorded & \placeholder{Complete} \\
+2 & Image built without errors & \placeholder{Complete} \\
+3 & Four validator health endpoints pass & \placeholder{Complete} \\
+4 & Coordinator health reports 4 validators and quorum 3 & \placeholder{Complete} \\
+5 & Trust registry loads 4 pinned validators & \placeholder{Complete} \\
+6 & Four persistent public keys remain distinct after restart & \placeholder{Complete} \\
+7 & Valid fresh request commits & \placeholder{Complete} \\
+8 & Replay returns HTTP 409 & \placeholder{Complete} \\
+9 & Tampered record returns HTTP 400 & \placeholder{Complete} \\
+10 & One validator failure still commits & \placeholder{Complete} \\
+11 & Two validator failures do not commit & \placeholder{Complete} \\
+12 & Key substitution is excluded & \placeholder{Complete} \\
+13 & Ledger verification returns valid & \placeholder{Complete} \\
+14 & Ledger and manifest hashes recorded & \placeholder{Complete} \\
+15 & Raw results and figures generated & \placeholder{Complete} \\
+16 & Private keys excluded from public archive & \placeholder{Complete} \\
+17 & Replay registries excluded from public archive & \placeholder{Complete} \\
+18 & ZIP integrity and security scans pass & \placeholder{Complete} \\
+\bottomrule
+\end{longtable}
+
+\section{Conclusion}
+
+The work produced and evaluated a reproducible multi-container prototype for
+cryptographically accountable AI-governance decisions. Its principal
+contribution is the integration of canonical evidence hashing, independent
+signed validator responses, pinned validator identities, persistent replay
+protection, a three-of-four approval rule, and a verifiable hash-linked ledger
+within one deployable artifact. Functional and adversarial tests confirmed the
+intended controls, while fault, concurrency, and controlled-network experiments
+characterized availability and performance under the evaluated conditions.
+The artifact provides a credible foundation for research on multi-authority AI
+governance, but production adoption requires genuine institutional separation,
+coordinator replication, stronger key custody, external ledger anchoring, and
+broader Byzantine-fault evaluation.
+
+\appendix
+
+\section{Useful Diagnostic Commands}
+
+\begin{lstlisting}[language=bash]
+# Container status and recent logs
+docker compose ps
+docker compose logs --tail=100 coordinator
+docker compose logs --tail=100 federal-validator
+
+# Validate Compose configuration
+docker compose config
+
+# Inspect registered replay identifiers and ledger blocks
+wc -l data/coordinator/seen_requests.txt
+wc -l data/coordinator/ledger.jsonl
+curl -s http://localhost:8080/ledger \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+print('BLOCK COUNT:', d['block_count'])"
+
+# Verify unique request identifiers in the ledger
+python3 -c "import json; p='data/coordinator/ledger.jsonl'; \
+b=[json.loads(x) for x in open(p) if x.strip()]; \
+ids=[x['request_id'] for x in b]; \
+print('LEDGER BLOCKS:',len(b)); print('UNIQUE REQUEST IDS:',len(set(ids)))"
+
+# Record dependency versions from the image
+docker run --rm ai-governance-bft:latest pip freeze \
+  | tee results/container_requirements_frozen.txt
+
+# Stop and restart cleanly without deleting persistent data
+docker compose stop
+docker compose start
+
+# Remove containers and network but preserve bind-mounted host data
+docker compose down
+\end{lstlisting}
+
+Do not add the \code{-v} option to \code{docker compose down} unless deletion
+of named volumes is explicitly intended. Bind-mounted host files are not
+removed by \code{docker compose down}, but commands that directly delete the
+host data directories can irreversibly remove keys, replay state, and ledger
+evidence.
+
+\section{Report Maintenance Notes}
+
+When additional experiments are run, update the result tables, final ledger
+block count, latest block hash, complete ledger-file digest, manifest digest,
+archive digest, software versions, and date. Do not present hashes from an
+earlier ledger state as if they describe a newly extended ledger. Keep raw
+results immutable after analysis, and generate comparison tables and figures
+from those preserved raw files. Any deviation from the documented hardware,
+container configuration, quorum, timeout, workload, or network profiles should
+be reported with the new results.
+
+\end{document}

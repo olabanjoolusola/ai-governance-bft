@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software or research artifact, please cite it using the metadata below."
+title: "AI Governance BFT: Authenticated Quorum-Based AI Governance with Cryptographic Provenance"
+type: software
+version: 1.0.0
+date-released: 2026-08-29
+
+authors:
+  - family-names: "Elnagar"
+    given-names: "Samaa"
+    affiliation: "Howard University"
+
+  - family-names: "Idemudia"
+    given-names: "Efosa"
+    affiliation: "Howard University"
+
+  - family-names: "Olabanjo"
+    given-names: "Olusola"
+    affiliation: "Howard University and Morgan State University"
+
+repository-code: "https://github.com/olabanjoolusola/ai-governance-bft"
+url: "https://github.com/olabanjoolusola/ai-governance-bft"
+
+license: MIT
+
+keywords:
+  - AI governance
+  - quorum validation
+  - cryptographic provenance
+  - distributed systems
+  - Ed25519
+  - fault tolerance
+  - audit ledger
+  - Docker
+
+abstract: >-
+  A reproducible multi-container research artifact for authenticated
+  quorum-based AI governance. Four permissioned validator services
+  independently evaluate AI model records and return Ed25519-signed
+  decisions. The coordinator verifies pinned validator identities,
+  signatures, record hashes, and replay protection before committing
+  approved decisions to a hash-linked governance ledger.

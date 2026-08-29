@@ -1,0 +1,1 @@
+{'federal-validator-proxy': ['national-upstream', 'national-downstream'], 'industry-validator-proxy': ['national-upstream', 'national-downstream'], 'responsible-ai-validator-proxy': ['national-upstream', 'national-downstream'], 'state-validator-proxy': ['national-upstream', 'national-downstream']}

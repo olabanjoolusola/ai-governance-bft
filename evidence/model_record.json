@@ -1,0 +1,21 @@
+{
+  "model_id": "credit-risk-model-001",
+  "version": "1.0.0",
+  "artifact_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "intended_use": "Decision support for consumer credit-risk assessment",
+  "risk_class": "high",
+  "evidence": {
+    "model_card": {
+      "uri": "https://evidence.example/model-card.json",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "validation_report": {
+      "uri": "https://evidence.example/validation-report.json",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "dataset_statement": {
+      "uri": "https://evidence.example/dataset-statement.json",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  }
+}

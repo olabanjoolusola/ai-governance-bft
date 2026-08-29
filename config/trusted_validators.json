@@ -1,0 +1,22 @@
+{
+  "http://federal-validator:8000": {
+    "validator_id": "federal",
+    "authority": "Federal Regulator",
+    "public_key": "rIldIbJUJwb/ZBHHk27/SUgbi18WOZf4djK/Lf3QCQo="
+  },
+  "http://state-validator:8000": {
+    "validator_id": "state",
+    "authority": "State Regulator",
+    "public_key": "KM2w5VABg2bswxeWRb3eV64J2HVzs7YZ6ITZTS3YHK0="
+  },
+  "http://industry-validator:8000": {
+    "validator_id": "industry",
+    "authority": "Industry Standards Body",
+    "public_key": "KsWhiHvLziGYJLU0kYcb8leGK3+KmthULpRATC3fNvw="
+  },
+  "http://responsible-ai-validator:8000": {
+    "validator_id": "responsible-ai",
+    "authority": "Responsible AI Board",
+    "public_key": "U0lULaO7dQQcSho+bHVs0JmZ5+uC4cGmdPwSHziFBLA="
+  }
+}

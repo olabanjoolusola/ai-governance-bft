@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "Proxy baseline",
+    "directional_latency_ms": 0,
+    "jitter_ms": 0,
+    "failed_validators": 0,
+    "requests": 100,
+    "commit_rate": 1.0,
+    "throughput_requests_per_second": 125.45680642329081,
+    "mean_latency_ms": 7.561850910014982,
+    "median_latency_ms": 7.413332999931299,
+    "p95_latency_ms": 8.315948550580288,
+    "throughput_change_percent": 0.0,
+    "mean_latency_change_percent": 0.0
+  },
+  {
+    "scenario": "National profile",
+    "directional_latency_ms": 25,
+    "jitter_ms": 5,
+    "failed_validators": 0,
+    "requests": 100,
+    "commit_rate": 1.0,
+    "throughput_requests_per_second": 14.771045646250458,
+    "mean_latency_ms": 67.2462254400125,
+    "median_latency_ms": 67.16800000003786,
+    "p95_latency_ms": 71.99453810003433,
+    "throughput_change_percent": -88.22619029818676,
+    "mean_latency_change_percent": 789.2826140085756
+  },
+  {
+    "scenario": "International profile",
+    "directional_latency_ms": 90,
+    "jitter_ms": 25,
+    "failed_validators": 0,
+    "requests": 100,
+    "commit_rate": 1.0,
+    "throughput_requests_per_second": 4.272607906475828,
+    "mean_latency_ms": 233.45887757001947,
+    "median_latency_ms": 234.44850000032602,
+    "p95_latency_ms": 252.08139854985347,
+    "throughput_change_percent": -96.59435942274821,
+    "mean_latency_change_percent": 2987.32452342884
+  },
+  {
+    "scenario": "International plus one failure",
+    "directional_latency_ms": 90,
+    "jitter_ms": 25,
+    "failed_validators": 1,
+    "requests": 100,
+    "commit_rate": 1.0,
+    "throughput_requests_per_second": 4.283542741824316,
+    "mean_latency_ms": 232.89965040995412,
+    "median_latency_ms": 232.6132914995469,
+    "p95_latency_ms": 254.71200180022606,
+    "throughput_change_percent": -96.58564340672625,
+    "mean_latency_change_percent": 2979.9291493766395
+  }
+]

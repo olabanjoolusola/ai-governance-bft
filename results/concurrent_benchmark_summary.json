@@ -1,0 +1,54 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 100,
+    "committed": 100,
+    "commit_rate": 1.0,
+    "wall_time_seconds": 0.8355971669998326,
+    "throughput_requests_per_second": 119.67489114287535,
+    "mean_latency_ms": 8.324775390001378,
+    "median_latency_ms": 8.18912500017177,
+    "p95_latency_ms": 9.166272249922258,
+    "minimum_latency_ms": 7.3769579998952395,
+    "maximum_latency_ms": 25.802624999869295
+  },
+  {
+    "concurrency": 5,
+    "requests": 100,
+    "committed": 100,
+    "commit_rate": 1.0,
+    "wall_time_seconds": 0.7425372920001791,
+    "throughput_requests_per_second": 134.67337072139384,
+    "mean_latency_ms": 36.92434668997521,
+    "median_latency_ms": 36.29760400008308,
+    "p95_latency_ms": 46.76389999956427,
+    "minimum_latency_ms": 24.88191700012976,
+    "maximum_latency_ms": 50.332875000094646
+  },
+  {
+    "concurrency": 10,
+    "requests": 100,
+    "committed": 100,
+    "commit_rate": 1.0,
+    "wall_time_seconds": 0.7809462090003763,
+    "throughput_requests_per_second": 128.0497924793074,
+    "mean_latency_ms": 77.38534841000273,
+    "median_latency_ms": 77.38774999984344,
+    "p95_latency_ms": 90.64043959990613,
+    "minimum_latency_ms": 41.68625000011161,
+    "maximum_latency_ms": 109.1630000000805
+  },
+  {
+    "concurrency": 20,
+    "requests": 100,
+    "committed": 100,
+    "commit_rate": 1.0,
+    "wall_time_seconds": 0.7905458749996797,
+    "throughput_requests_per_second": 126.49487292567369,
+    "mean_latency_ms": 155.7472883700484,
+    "median_latency_ms": 153.93866650015298,
+    "p95_latency_ms": 204.8257520997822,
+    "minimum_latency_ms": 93.62970800020776,
+    "maximum_latency_ms": 234.171458000219
+  }
+]

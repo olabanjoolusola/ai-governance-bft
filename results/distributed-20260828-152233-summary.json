@@ -1,0 +1,13 @@
+{
+  "experiment_id": "distributed-20260828-152233",
+  "requests": 100,
+  "committed": 100,
+  "commit_rate": 1.0,
+  "wall_time_seconds": 23.404909177000263,
+  "throughput_requests_per_second": 4.272607906475828,
+  "mean_client_latency_ms": 233.45887757001947,
+  "median_client_latency_ms": 234.44850000032602,
+  "p95_client_latency_ms": 252.08139854985347,
+  "minimum_client_latency_ms": 205.87041699945985,
+  "maximum_client_latency_ms": 259.2339169996194
+}

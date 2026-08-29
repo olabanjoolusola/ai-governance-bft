@@ -1,0 +1,26 @@
+[
+  {
+    "name": "federal-validator-proxy",
+    "listen": "0.0.0.0:9001",
+    "upstream": "federal-validator:8000",
+    "enabled": true
+  },
+  {
+    "name": "state-validator-proxy",
+    "listen": "0.0.0.0:9002",
+    "upstream": "state-validator:8000",
+    "enabled": true
+  },
+  {
+    "name": "industry-validator-proxy",
+    "listen": "0.0.0.0:9003",
+    "upstream": "industry-validator:8000",
+    "enabled": true
+  },
+  {
+    "name": "responsible-ai-validator-proxy",
+    "listen": "0.0.0.0:9004",
+    "upstream": "responsible-ai-validator:8000",
+    "enabled": true
+  }
+]

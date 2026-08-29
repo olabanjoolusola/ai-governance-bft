@@ -1,0 +1,1 @@
+6446287a3f4cf9567975452b020ce136e552459d3dc3c80967538ba0eb082c5e  config/trusted_validators.json

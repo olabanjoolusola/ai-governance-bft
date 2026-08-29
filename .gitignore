@@ -1,0 +1,67 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Python cache and compiled files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Private cryptographic keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+
+# Persistent replay registries
+seen_requests.txt
+**/seen_requests.txt
+*seen_requests*.txt
+**/*seen_requests*.txt
+
+
+# Test-validator runtime data
+data/test-validator/
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Local build artifacts
+build/
+dist/
+*.egg-info/
+
+# LaTeX temporary files
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Packaged research archive
+ai-governance-bft-research-artifact.zip

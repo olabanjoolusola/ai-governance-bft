@@ -1,0 +1,105 @@
+services:
+  federal-validator:
+    build: .
+    image: ai-governance-bft:latest
+    container_name: federal-validator
+    environment:
+      VALIDATOR_ID: federal
+      AUTHORITY: Federal Regulator
+      POLICY_SCOPE: federal-law
+      PRIVATE_KEY_PATH: /app/data/private_key.pem
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data/federal:/app/data
+    networks:
+      - governance-network
+    restart: unless-stopped
+
+  state-validator:
+    build: .
+    image: ai-governance-bft:latest
+    container_name: state-validator
+    environment:
+      VALIDATOR_ID: state
+      AUTHORITY: State Regulator
+      POLICY_SCOPE: state-law
+      PRIVATE_KEY_PATH: /app/data/private_key.pem
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./data/state:/app/data
+    networks:
+      - governance-network
+    restart: unless-stopped
+
+  industry-validator:
+    build: .
+    image: ai-governance-bft:latest
+    container_name: industry-validator
+    environment:
+      VALIDATOR_ID: industry
+      AUTHORITY: Industry Standards Body
+      POLICY_SCOPE: sector-standard
+      PRIVATE_KEY_PATH: /app/data/private_key.pem
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./data/industry:/app/data
+    networks:
+      - governance-network
+    restart: unless-stopped
+
+  responsible-ai-validator:
+    build: .
+    image: ai-governance-bft:latest
+    container_name: responsible-ai-validator
+    environment:
+      VALIDATOR_ID: responsible-ai
+      AUTHORITY: Responsible AI Board
+      POLICY_SCOPE: fairness-and-ethics
+      PRIVATE_KEY_PATH: /app/data/private_key.pem
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./data/responsible-ai:/app/data
+    networks:
+      - governance-network
+    restart: unless-stopped
+
+  coordinator:
+    build: .
+    image: ai-governance-bft:latest
+    container_name: governance-coordinator
+    command: python -m coordinator.app
+    environment:
+      VALIDATOR_URLS: http://federal-validator:8000,http://state-validator:8000,http://industry-validator:8000,http://responsible-ai-validator:8000
+      COMMIT_QUORUM: 3
+      LEDGER_PATH: /app/data/ledger.jsonl
+      REPLAY_PATH: /app/data/seen_requests.txt
+      TRUSTED_VALIDATORS_PATH: /app/config/trusted_validators.json
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/coordinator:/app/data
+      - ./config:/app/config:ro
+    networks:
+      - governance-network
+    depends_on:
+      - federal-validator
+      - state-validator
+      - industry-validator
+      - responsible-ai-validator
+    restart: unless-stopped
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy
+    container_name: governance-toxiproxy
+    ports:
+      - "8474:8474"
+    networks:
+      - governance-network
+    restart: unless-stopped
+    
+networks:
+  governance-network:
+    name: ai-governance-network

@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "All four validators available",
+    "unavailable_validators": 0,
+    "requests": 100,
+    "committed": 100,
+    "commit_rate": 1.0,
+    "throughput_requests_per_second": 122.1116150545176,
+    "mean_latency_ms": 7.7800779399603925,
+    "median_latency_ms": 7.816479499979323,
+    "p95_latency_ms": 8.330993749859772,
+    "maximum_latency_ms": 12.502707999829,
+    "throughput_change_percent": 0.0,
+    "mean_latency_change_percent": 0.0
+  },
+  {
+    "scenario": "One validator unavailable",
+    "unavailable_validators": 1,
+    "requests": 100,
+    "committed": 100,
+    "commit_rate": 1.0,
+    "throughput_requests_per_second": 103.60506784189343,
+    "mean_latency_ms": 9.24148167999192,
+    "median_latency_ms": 7.922312499886175,
+    "p95_latency_ms": 8.746562799979074,
+    "maximum_latency_ms": 77.35404199956974,
+    "throughput_change_percent": -15.15543562695636,
+    "mean_latency_change_percent": 18.78392159190847
+  },
+  {
+    "scenario": "Two validators unavailable",
+    "unavailable_validators": 2,
+    "requests": 100,
+    "committed": 0,
+    "commit_rate": 0.0,
+    "throughput_requests_per_second": 87.24570643355806,
+    "mean_latency_ms": 11.054374120003558,
+    "median_latency_ms": 10.163270500015642,
+    "p95_latency_ms": 11.917329149923717,
+    "maximum_latency_ms": 82.12116699996841,
+    "throughput_change_percent": -28.552491591724028,
+    "mean_latency_change_percent": 42.08564753863937
+  }
+]

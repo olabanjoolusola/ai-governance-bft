@@ -1,0 +1,27 @@
+{
+  "request_id": "request-004",
+  "record_hash": "ce60d7ff559a0c1a58fbb5b5fa719feb2718b74e43d3db5c51e48a704fef53a1",
+  "policy_id": "AI-GOV-HIGH-RISK",
+  "policy_version": "2026.1",
+  "model_record": {
+    "model_id": "credit-risk-model-001",
+    "version": "1.0.0",
+    "artifact_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "intended_use": "Decision support for consumer credit-risk assessment",
+    "risk_class": "prohibited",
+    "evidence": {
+      "model_card": {
+        "uri": "https://evidence.example/model-card.json",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "validation_report": {
+        "uri": "https://evidence.example/validation-report.json",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_statement": {
+        "uri": "https://evidence.example/dataset-statement.json",
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    }
+  }
+}

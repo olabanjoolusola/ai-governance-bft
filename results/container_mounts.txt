@@ -1,0 +1,5 @@
+/federal-validator | /Users/olusolaolabanjo/Documents/ai-governance-bft/data/federal -> /app/data | RW=true
+/state-validator | /Users/olusolaolabanjo/Documents/ai-governance-bft/data/state -> /app/data | RW=true
+/industry-validator | /Users/olusolaolabanjo/Documents/ai-governance-bft/data/industry -> /app/data | RW=true
+/responsible-ai-validator | /Users/olusolaolabanjo/Documents/ai-governance-bft/data/responsible-ai -> /app/data | RW=true
+/governance-coordinator | /Users/olusolaolabanjo/Documents/ai-governance-bft/data/coordinator -> /app/data | RW=true | /Users/olusolaolabanjo/Documents/ai-governance-bft/config -> /app/config | RW=false

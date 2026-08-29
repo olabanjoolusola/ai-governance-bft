@@ -1,0 +1,6 @@
+
+federal-validator | 172.18.0.3/16
+governance-coordinator | 172.18.0.6/16
+industry-validator | 172.18.0.4/16
+responsible-ai-validator | 172.18.0.2/16
+state-validator | 172.18.0.5/16

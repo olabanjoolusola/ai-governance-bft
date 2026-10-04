@@ -1,4 +1,4 @@
-from typing import Dict, Literal
+from typing import Any, Dict, Literal
 
 from pydantic import BaseModel, Field
 
@@ -49,3 +49,12 @@ class HealthResponse(BaseModel):
     validator_id: str
     authority: str
     policy_scope: str
+
+
+class CredentialVerificationRequest(BaseModel):
+    credential: Dict[str, Any]
+    expected_record_hash: str | None = Field(
+        default=None,
+        min_length=64,
+        max_length=64,
+    )

@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY coordinator ./coordinator
 COPY validator ./validator
 COPY shared ./shared
+COPY tests ./tests
 COPY policies ./policies
 COPY evidence ./evidence
 

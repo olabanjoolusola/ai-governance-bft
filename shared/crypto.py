@@ -60,6 +60,13 @@ def public_key_base64(private_key: Ed25519PrivateKey) -> str:
     return base64.b64encode(public_bytes).decode("utf-8")
 
 
+def public_key_bytes(private_key: Ed25519PrivateKey) -> bytes:
+    return private_key.public_key().public_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PublicFormat.Raw,
+    )
+
+
 def sign_payload(private_key: Ed25519PrivateKey, payload: dict) -> str:
     signature = private_key.sign(canonical_bytes(payload))
     return base64.b64encode(signature).decode("utf-8")

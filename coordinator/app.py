@@ -10,8 +10,24 @@ import httpx
 import uvicorn
 from fastapi import FastAPI, HTTPException
 
-from shared.crypto import sha256_hex, verify_signature
-from shared.models import GovernanceRequest
+from shared.credentials import (
+    credential_file_path,
+    did_key,
+    issue_governance_credential,
+    save_credential,
+    verify_governance_credential,
+    verification_method,
+)
+from shared.crypto import (
+    load_or_create_private_key,
+    public_key_base64,
+    sha256_hex,
+    verify_signature,
+)
+from shared.models import (
+    CredentialVerificationRequest,
+    GovernanceRequest,
+)
 from shared.replay import ReplayRegistry
 
 
@@ -52,6 +68,18 @@ TRUSTED_VALIDATORS_PATH = Path(
     )
 )
 
+CREDENTIALS_PATH = Path(
+    os.getenv(
+        "CREDENTIALS_PATH",
+        "/app/data/credentials",
+    )
+)
+
+ISSUER_PRIVATE_KEY_PATH = os.getenv(
+    "ISSUER_PRIVATE_KEY_PATH",
+    "/app/data/credential_issuer_private_key.pem",
+)
+
 ledger_lock = threading.Lock()
 replay_registry = ReplayRegistry(REPLAY_PATH)
 
@@ -74,10 +102,16 @@ if set(TRUSTED_VALIDATORS) != set(VALIDATOR_URLS):
         "the trusted-validator registry"
     )
 
+issuer_private_key = load_or_create_private_key(
+    ISSUER_PRIVATE_KEY_PATH
+)
+issuer_public_key = issuer_private_key.public_key()
+issuer_did = did_key(issuer_private_key)
+
 
 app = FastAPI(
     title="AI Governance BFT Coordinator",
-    version="1.1.0",
+    version="2.0.0",
 )
 
 
@@ -94,6 +128,12 @@ def health():
         "registered_request_count": (
             replay_registry.count()
         ),
+        "credential_count": (
+            len(list(CREDENTIALS_PATH.glob("*.json")))
+            if CREDENTIALS_PATH.exists()
+            else 0
+        ),
+        "credential_issuer": issuer_did,
         "timestamp": datetime.now(
             timezone.utc
         ).isoformat(),
@@ -227,7 +267,7 @@ def load_ledger_blocks():
     ]
 
 
-def append_ledger(
+def commit_ledger_and_credential(
     request: GovernanceRequest,
     approved_votes: list,
 ):
@@ -245,6 +285,16 @@ def append_ledger(
             ]
         else:
             previous_hash = "0" * 64
+
+        credential = issue_governance_credential(
+            private_key=issuer_private_key,
+            request=request,
+            approved_votes=approved_votes,
+            required_quorum=COMMIT_QUORUM,
+            ledger_height=len(existing_blocks),
+            previous_hash=previous_hash,
+        )
+        credential_hash = sha256_hex(credential)
 
         block = {
             "height": len(existing_blocks),
@@ -272,23 +322,35 @@ def append_ledger(
             "committed_at": datetime.now(
                 timezone.utc
             ).isoformat(),
+            "credential_id": credential["id"],
+            "credential_hash": credential_hash,
+            "credential_issuer": credential["issuer"],
         }
 
         block["block_hash"] = sha256_hex(block)
 
-        with LEDGER_PATH.open(
-            "a",
-            encoding="utf-8",
-        ) as ledger_file:
-            ledger_file.write(
-                json.dumps(
-                    block,
-                    sort_keys=True,
-                )
-                + "\n"
-            )
+        credential_path = save_credential(
+            CREDENTIALS_PATH,
+            credential,
+        )
 
-    return block
+        try:
+            with LEDGER_PATH.open(
+                "a",
+                encoding="utf-8",
+            ) as ledger_file:
+                ledger_file.write(
+                    json.dumps(
+                        block,
+                        sort_keys=True,
+                    )
+                    + "\n"
+                )
+        except Exception:
+            credential_path.unlink(missing_ok=True)
+            raise
+
+    return block, credential
 
 
 @app.post("/governance/submit")
@@ -375,9 +437,10 @@ async def submit_governance_request(
     )
 
     block = None
+    credential = None
 
     if committed:
-        block = append_ledger(
+        block, credential = commit_ledger_and_credential(
             request,
             approved_votes,
         )
@@ -402,7 +465,63 @@ async def submit_governance_request(
         * 1000,
         "validator_results": results,
         "ledger_block": block,
+        "verifiable_credential": credential,
     }
+
+
+@app.get("/credentials/issuer")
+def read_credential_issuer():
+    return {
+        "id": issuer_did,
+        "verification_method": verification_method(
+            issuer_did
+        ),
+        "public_key": public_key_base64(
+            issuer_private_key
+        ),
+        "cryptosuite": "eddsa-jcs-2022",
+    }
+
+
+@app.get("/credentials/{credential_id}")
+def read_credential(credential_id: str):
+    path = credential_file_path(
+        CREDENTIALS_PATH,
+        credential_id,
+    )
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Credential was not found",
+        )
+
+    credential = json.loads(
+        path.read_text(encoding="utf-8")
+    )
+    if credential.get("id") != credential_id:
+        raise HTTPException(
+            status_code=500,
+            detail="Stored credential identifier mismatch",
+        )
+    return credential
+
+
+@app.post("/credentials/verify")
+def verify_credential(
+    request: CredentialVerificationRequest,
+):
+    result = verify_governance_credential(
+        credential=request.credential,
+        expected_issuer=issuer_did,
+        public_key=issuer_public_key,
+        expected_record_hash=(
+            request.expected_record_hash
+        ),
+    )
+    result["credential_hash"] = sha256_hex(
+        request.credential
+    )
+    return result
 
 
 @app.get("/ledger")

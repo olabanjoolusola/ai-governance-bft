@@ -65,3 +65,7 @@ dist/
 
 # Packaged research archive
 ai-governance-bft-research-artifact.zip
+
+# W3C credential runtime data
+data/coordinator/credentials/
+config/trusted_validators.before_w3c.json

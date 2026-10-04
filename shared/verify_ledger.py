@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from shared.crypto import sha256_hex
+from shared.credentials import credential_file_path
 
 
 def load_blocks(path: Path):
@@ -20,7 +21,7 @@ def load_blocks(path: Path):
     ]
 
 
-def verify_ledger(blocks):
+def verify_ledger(blocks, credentials_directory=None):
     expected_previous_hash = "0" * 64
 
     for expected_height, block in enumerate(blocks):
@@ -57,6 +58,35 @@ def verify_ledger(blocks):
                 "calculated_hash": calculated_hash,
             }
 
+        credential_id = block.get("credential_id")
+        credential_hash = block.get("credential_hash")
+        if credentials_directory is not None and credential_id:
+            credential_path = credential_file_path(
+                credentials_directory,
+                credential_id,
+            )
+            if not credential_path.exists():
+                return {
+                    "valid": False,
+                    "failed_height": expected_height,
+                    "reason": "Credential file is missing",
+                }
+            credential = json.loads(
+                credential_path.read_text(encoding="utf-8")
+            )
+            if credential.get("id") != credential_id:
+                return {
+                    "valid": False,
+                    "failed_height": expected_height,
+                    "reason": "Credential identifier mismatch",
+                }
+            if sha256_hex(credential) != credential_hash:
+                return {
+                    "valid": False,
+                    "failed_height": expected_height,
+                    "reason": "Credential-hash mismatch",
+                }
+
         expected_previous_hash = stored_hash
 
     return {
@@ -79,10 +109,21 @@ def main():
         "ledger_path",
         help="Path to the JSONL ledger file",
     )
+    parser.add_argument(
+        "--credentials-dir",
+        type=Path,
+        help=(
+            "Also verify credential identifiers and hashes against "
+            "the JSON credential files in this directory"
+        ),
+    )
 
     arguments = parser.parse_args()
     blocks = load_blocks(Path(arguments.ledger_path))
-    result = verify_ledger(blocks)
+    result = verify_ledger(
+        blocks,
+        credentials_directory=arguments.credentials_dir,
+    )
 
     print(json.dumps(result, indent=2))
 

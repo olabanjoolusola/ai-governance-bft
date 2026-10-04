@@ -2,7 +2,7 @@
 
 ## Overview
 
-This artifact implements and evaluates a permissioned AI-governance decision system comprising four independently identified validator services and one governance coordinator. A governance decision is committed when at least three of the four validators return valid, cryptographically signed approval votes.
+This artifact implements and evaluates a permissioned AI-governance decision system comprising four independently identified validator services and one governance coordinator. A governance decision is committed when at least three of the four validators return valid, cryptographically signed approval votes. Version 2.0 additionally issues a W3C Verifiable Credentials Data Model 2.0 governance credential for every committed decision and binds its SHA-256 digest to the hash-linked ledger.
 
 ## Architecture
 
@@ -39,6 +39,11 @@ The implementation includes:
 - Persistent request replay protection
 - Append-only hash-linked governance ledger
 - Independent ledger verification
+- W3C Verifiable Credential issuance after quorum
+- Ed25519 Data Integrity proofs using `eddsa-jcs-2022`
+- Self-contained `did:key` issuer identity
+- Credential-to-ledger hash binding
+- Independent credential verification
 - Detection of validator public-key substitution
 - Read-only coordinator trust-registry mount
 
@@ -124,6 +129,61 @@ A successful commitment requires at least three valid approval votes. Each accep
 6. Refer to the submitted request identifier.
 7. Refer to the submitted model-record hash.
 
+## W3C Verifiable Credentials
+
+Each committed response contains a `verifiable_credential` object. The
+credential uses the W3C Verifiable Credentials Data Model 2.0 context and
+contains the model identity and hashes, policy identity and version, quorum
+result, validator evidence, and target ledger height. Individual validator
+signatures remain the evidence for the quorum decision; the coordinator's
+persistent credential-issuer key signs the resulting governance credential.
+
+Inspect the pinned credential issuer with:
+
+```bash
+curl -s http://localhost:8080/credentials/issuer \
+  | python3 -m json.tool
+```
+
+Retrieve a credential, preserving the colons in its URN, with:
+
+```bash
+curl -s \
+  "http://localhost:8080/credentials/urn:uuid:CREDENTIAL-UUID" \
+  | python3 -m json.tool
+```
+
+Verify a credential through the API with:
+
+```bash
+python3 - <<'PY'
+import json
+import urllib.request
+
+decision = json.load(open("results/decision_with_vc.json"))
+payload = json.dumps({
+    "credential": decision["verifiable_credential"],
+    "expected_record_hash": decision["ledger_block"]["record_hash"],
+}).encode()
+request = urllib.request.Request(
+    "http://localhost:8080/credentials/verify",
+    data=payload,
+    headers={"Content-Type": "application/json"},
+)
+print(json.dumps(json.load(urllib.request.urlopen(request)), indent=2))
+PY
+```
+
+Run the credential security tests with:
+
+```bash
+docker run --rm ai-governance-bft:latest \
+  python -m unittest -v tests.test_credentials
+```
+
+The tests cover a valid credential, modified claims, an incorrect issuer,
+an incorrect model-record hash, and an incorrect verification key.
+
 ## Ledger Verification
 
 Verify the production ledger independently with:
@@ -134,7 +194,8 @@ docker run --rm \
   -w /workspace \
   ai-governance-bft:latest \
   python -m shared.verify_ledger \
-  data/coordinator/ledger.jsonl
+  data/coordinator/ledger.jsonl \
+  --credentials-dir data/coordinator/credentials
 ```
 
 Final verified production-ledger state:
@@ -152,6 +213,19 @@ The verification program checks:
 - Previous-hash linkage
 - Recalculated block hashes
 - Ledger-chain continuity
+- Credential-file presence for credential-bearing blocks
+- Credential identifiers and ledger-bound credential hashes
+
+The performance values below were collected before the W3C credential layer
+was added. They remain baseline results and must not be represented as
+measurements of credential issuance. Generate a separate credential-enabled
+measurement with:
+
+```bash
+python experiments/credential_benchmark.py \
+  --request evidence/governance_request.json \
+  --requests 20
+```
 
 ## Functional and Adversarial Tests
 

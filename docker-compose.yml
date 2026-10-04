@@ -78,6 +78,8 @@ services:
       LEDGER_PATH: /app/data/ledger.jsonl
       REPLAY_PATH: /app/data/seen_requests.txt
       TRUSTED_VALIDATORS_PATH: /app/config/trusted_validators.json
+      CREDENTIALS_PATH: /app/data/credentials
+      ISSUER_PRIVATE_KEY_PATH: /app/data/credential_issuer_private_key.pem
     ports:
       - "8080:8080"
     volumes:

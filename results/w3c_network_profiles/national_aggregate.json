@@ -1,0 +1,108 @@
+{
+  "scenario": "W3C controlled national-latency profile",
+  "latency_toxic_ms": 60,
+  "jitter_ms": 10,
+  "repetitions": 5,
+  "requests_per_repetition": 100,
+  "total_requests": 500,
+  "total_committed": 500,
+  "overall_commit_rate": 1.0,
+  "all_artifacts_valid": true,
+  "aggregate": {
+    "throughput_requests_per_second": {
+      "mean": 12.043971668768474,
+      "sd": 0.04926245617842164,
+      "ci95_lower": 11.982814056510101,
+      "ci95_upper": 12.105129281026848
+    },
+    "mean_client_latency_ms": {
+      "mean": 82.68984288397769,
+      "sd": 0.34189108016830105,
+      "ci95_lower": 82.26539709427124,
+      "ci95_upper": 83.11428867368414
+    },
+    "median_client_latency_ms": {
+      "mean": 83.22156249969339,
+      "sd": 0.4853713760630575,
+      "ci95_lower": 82.61899095289381,
+      "ci95_upper": 83.82413404649297
+    },
+    "p95_client_latency_ms": {
+      "mean": 87.96835797988024,
+      "sd": 0.4998578000345796,
+      "ci95_lower": 87.34780204559799,
+      "ci95_upper": 88.58891391416249
+    }
+  },
+  "comparison_with_proxy_baseline": {
+    "throughput_change_percent": -89.3721167557527,
+    "mean_latency_change_percent": 868.4486554133621
+  },
+  "runs": [
+    {
+      "run": 1,
+      "requests": 100,
+      "committed": 100,
+      "commit_rate": 1.0,
+      "throughput_requests_per_second": 12.064878394698683,
+      "mean_client_latency_ms": 82.53499588002342,
+      "median_client_latency_ms": 83.0785624998498,
+      "p95_client_latency_ms": 88.69358779984395,
+      "block_count": 100,
+      "credential_count": 100,
+      "artifact_valid": true
+    },
+    {
+      "run": 2,
+      "requests": 100,
+      "committed": 100,
+      "commit_rate": 1.0,
+      "throughput_requests_per_second": 12.014689454888634,
+      "mean_client_latency_ms": 82.89110213997446,
+      "median_client_latency_ms": 83.51597899945773,
+      "p95_client_latency_ms": 88.25021219931841,
+      "block_count": 100,
+      "credential_count": 100,
+      "artifact_valid": true
+    },
+    {
+      "run": 3,
+      "requests": 100,
+      "committed": 100,
+      "commit_rate": 1.0,
+      "throughput_requests_per_second": 12.038912649243182,
+      "mean_client_latency_ms": 82.72830671992779,
+      "median_client_latency_ms": 83.51872899993396,
+      "p95_client_latency_ms": 87.51025830028992,
+      "block_count": 100,
+      "credential_count": 100,
+      "artifact_valid": true
+    },
+    {
+      "run": 4,
+      "requests": 100,
+      "committed": 100,
+      "commit_rate": 1.0,
+      "throughput_requests_per_second": 11.986280916629363,
+      "mean_client_latency_ms": 83.09349547998863,
+      "median_client_latency_ms": 83.56572949969632,
+      "p95_client_latency_ms": 87.82325659976777,
+      "block_count": 100,
+      "credential_count": 100,
+      "artifact_valid": true
+    },
+    {
+      "run": 5,
+      "requests": 100,
+      "committed": 100,
+      "commit_rate": 1.0,
+      "throughput_requests_per_second": 12.115096928382513,
+      "mean_client_latency_ms": 82.20131419997415,
+      "median_client_latency_ms": 82.42881249952916,
+      "p95_client_latency_ms": 87.56447500018112,
+      "block_count": 100,
+      "credential_count": 100,
+      "artifact_valid": true
+    }
+  ]
+}

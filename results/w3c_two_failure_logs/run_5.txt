@@ -1,0 +1,118 @@
+1/100: committed=False latency=14.671 ms
+2/100: committed=False latency=10.848 ms
+3/100: committed=False latency=9.741 ms
+4/100: committed=False latency=10.668 ms
+5/100: committed=False latency=10.440 ms
+6/100: committed=False latency=11.174 ms
+7/100: committed=False latency=10.677 ms
+8/100: committed=False latency=10.880 ms
+9/100: committed=False latency=8.202 ms
+10/100: committed=False latency=11.628 ms
+11/100: committed=False latency=8.846 ms
+12/100: committed=False latency=10.614 ms
+13/100: committed=False latency=9.780 ms
+14/100: committed=False latency=12.316 ms
+15/100: committed=False latency=11.112 ms
+16/100: committed=False latency=12.337 ms
+17/100: committed=False latency=8.819 ms
+18/100: committed=False latency=9.622 ms
+19/100: committed=False latency=11.548 ms
+20/100: committed=False latency=11.569 ms
+21/100: committed=False latency=8.817 ms
+22/100: committed=False latency=10.895 ms
+23/100: committed=False latency=8.804 ms
+24/100: committed=False latency=10.565 ms
+25/100: committed=False latency=11.275 ms
+26/100: committed=False latency=11.610 ms
+27/100: committed=False latency=9.411 ms
+28/100: committed=False latency=9.711 ms
+29/100: committed=False latency=10.032 ms
+30/100: committed=False latency=11.433 ms
+31/100: committed=False latency=13.611 ms
+32/100: committed=False latency=12.551 ms
+33/100: committed=False latency=11.612 ms
+34/100: committed=False latency=12.479 ms
+35/100: committed=False latency=9.311 ms
+36/100: committed=False latency=10.774 ms
+37/100: committed=False latency=9.012 ms
+38/100: committed=False latency=10.725 ms
+39/100: committed=False latency=9.988 ms
+40/100: committed=False latency=10.440 ms
+41/100: committed=False latency=9.562 ms
+42/100: committed=False latency=10.382 ms
+43/100: committed=False latency=9.373 ms
+44/100: committed=False latency=9.966 ms
+45/100: committed=False latency=8.069 ms
+46/100: committed=False latency=10.232 ms
+47/100: committed=False latency=10.265 ms
+48/100: committed=False latency=10.943 ms
+49/100: committed=False latency=10.123 ms
+50/100: committed=False latency=10.429 ms
+51/100: committed=False latency=8.968 ms
+52/100: committed=False latency=9.869 ms
+53/100: committed=False latency=10.752 ms
+54/100: committed=False latency=10.619 ms
+55/100: committed=False latency=9.427 ms
+56/100: committed=False latency=10.922 ms
+57/100: committed=False latency=8.804 ms
+58/100: committed=False latency=10.424 ms
+59/100: committed=False latency=8.976 ms
+60/100: committed=False latency=9.595 ms
+61/100: committed=False latency=10.112 ms
+62/100: committed=False latency=9.944 ms
+63/100: committed=False latency=9.506 ms
+64/100: committed=False latency=10.569 ms
+65/100: committed=False latency=8.351 ms
+66/100: committed=False latency=11.231 ms
+67/100: committed=False latency=9.691 ms
+68/100: committed=False latency=10.863 ms
+69/100: committed=False latency=9.913 ms
+70/100: committed=False latency=9.756 ms
+71/100: committed=False latency=9.250 ms
+72/100: committed=False latency=10.986 ms
+73/100: committed=False latency=9.050 ms
+74/100: committed=False latency=10.543 ms
+75/100: committed=False latency=9.370 ms
+76/100: committed=False latency=10.360 ms
+77/100: committed=False latency=8.072 ms
+78/100: committed=False latency=11.040 ms
+79/100: committed=False latency=8.204 ms
+80/100: committed=False latency=10.712 ms
+81/100: committed=False latency=9.527 ms
+82/100: committed=False latency=11.130 ms
+83/100: committed=False latency=9.001 ms
+84/100: committed=False latency=10.634 ms
+85/100: committed=False latency=9.294 ms
+86/100: committed=False latency=11.158 ms
+87/100: committed=False latency=8.364 ms
+88/100: committed=False latency=9.817 ms
+89/100: committed=False latency=10.063 ms
+90/100: committed=False latency=10.600 ms
+91/100: committed=False latency=9.427 ms
+92/100: committed=False latency=10.315 ms
+93/100: committed=False latency=8.281 ms
+94/100: committed=False latency=9.740 ms
+95/100: committed=False latency=10.386 ms
+96/100: committed=False latency=9.418 ms
+97/100: committed=False latency=9.410 ms
+98/100: committed=False latency=10.091 ms
+99/100: committed=False latency=8.522 ms
+100/100: committed=False latency=10.012 ms
+
+SUMMARY
+{
+  "experiment_id": "distributed-20261004-205512",
+  "requests": 100,
+  "committed": 0,
+  "commit_rate": 0.0,
+  "wall_time_seconds": 1.045415208999657,
+  "throughput_requests_per_second": 95.65577307382833,
+  "mean_client_latency_ms": 10.189528329997302,
+  "median_client_latency_ms": 10.117395999941436,
+  "p95_client_latency_ms": 12.316581250115632,
+  "minimum_client_latency_ms": 8.068749999893043,
+  "maximum_client_latency_ms": 14.670875000319938
+}
+
+RAW RESULTS: results/distributed-20261004-205512-raw.csv
+SUMMARY FILE: results/distributed-20261004-205512-summary.json

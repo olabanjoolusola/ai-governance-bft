@@ -69,3 +69,19 @@ ai-governance-bft-research-artifact.zip
 # W3C credential runtime data
 data/coordinator/credentials/
 config/trusted_validators.before_w3c.json
+# W3C experimental runtime state
+results/w3c_concurrency_run_*/
+results/w3c_isolated_concurrency/level_*_run_*/
+results/w3c_network_profiles/proxy_baseline_run_*/
+results/w3c_network_profiles/national_run_*/
+results/w3c_network_profiles/international_run_*/
+results/w3c_network_profiles/international_one_failure_run_*/
+
+# Credential runtime material at any depth
+**/credential_issuer_private_key.pem
+**/credentials/
+**/seen_requests.txt
+
+# Invalid proxy run caused by stale test registry
+results/distributed-20261004-211737-raw.csv
+results/distributed-20261004-211737-summary.json

@@ -1,0 +1,65 @@
+Running concurrency=1
+{
+  "concurrency": 1,
+  "requests": 100,
+  "committed": 100,
+  "commit_rate": 1.0,
+  "wall_time_seconds": 1.425851708999744,
+  "throughput_requests_per_second": 70.13352045575024,
+  "mean_latency_ms": 14.216732150002827,
+  "median_latency_ms": 13.51979150012994,
+  "p95_latency_ms": 15.297027100132238,
+  "minimum_latency_ms": 12.961041999915324,
+  "maximum_latency_ms": 41.36749999997846
+}
+Running concurrency=5
+{
+  "concurrency": 5,
+  "requests": 100,
+  "committed": 100,
+  "commit_rate": 1.0,
+  "wall_time_seconds": 1.2901161260001572,
+  "throughput_requests_per_second": 77.51240216649134,
+  "mean_latency_ms": 63.70752128996628,
+  "median_latency_ms": 62.882062499966196,
+  "p95_latency_ms": 85.93135595001513,
+  "minimum_latency_ms": 34.26241600027424,
+  "maximum_latency_ms": 93.76262499972654
+}
+Running concurrency=10
+{
+  "concurrency": 10,
+  "requests": 100,
+  "committed": 100,
+  "commit_rate": 1.0,
+  "wall_time_seconds": 1.3681241260001116,
+  "throughput_requests_per_second": 73.09278310321372,
+  "mean_latency_ms": 132.65758877998906,
+  "median_latency_ms": 133.41133399990213,
+  "p95_latency_ms": 167.04351455000506,
+  "minimum_latency_ms": 64.20345800006544,
+  "maximum_latency_ms": 184.94308299978002
+}
+Running concurrency=20
+{
+  "concurrency": 20,
+  "requests": 100,
+  "committed": 100,
+  "commit_rate": 1.0,
+  "wall_time_seconds": 1.4437401670002146,
+  "throughput_requests_per_second": 69.26454100655712,
+  "mean_latency_ms": 271.22582055999374,
+  "median_latency_ms": 286.14285449975796,
+  "p95_latency_ms": 332.35718335010915,
+  "minimum_latency_ms": 131.86437499962267,
+  "maximum_latency_ms": 364.1414589997112
+}
+
+FINAL SUMMARY
+Concurrency  1: commit=1.000, throughput=70.13 req/s, mean=14.22 ms, p95=15.30 ms
+Concurrency  5: commit=1.000, throughput=77.51 req/s, mean=63.71 ms, p95=85.93 ms
+Concurrency 10: commit=1.000, throughput=73.09 req/s, mean=132.66 ms, p95=167.04 ms
+Concurrency 20: commit=1.000, throughput=69.26 req/s, mean=271.23 ms, p95=332.36 ms
+
+SAVED: results/w3c_concurrency_run_1/concurrent_benchmark_raw.csv
+SAVED: results/w3c_concurrency_run_1/concurrent_benchmark_summary.json

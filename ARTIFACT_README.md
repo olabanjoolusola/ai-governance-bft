@@ -424,6 +424,84 @@ The reported throughput values measure completed governance submissions per seco
 
 A `committed: false` response is a completed governance request but not a ledger commitment. Consequently, throughput under the two-validator-failure scenario represents processed requests rather than successful ledger commitments. Commit rate must therefore be interpreted together with throughput.
 
+## W3C Verifiable Governance Credentials
+
+The coordinator issues a W3C Verifiable Credential only after a
+governance request obtains the required three-of-four approval
+quorum. Each credential uses a persistent `did:key` issuer identity
+and an Ed25519 `eddsa-jcs-2022` Data Integrity proof. The credential
+records the governed model, policy version, quorum requirement,
+decision, and signed validator evidence.
+
+The corresponding ledger block stores the credential identifier,
+credential hash, and issuer. This creates a bidirectional integrity
+relationship between the hash-linked governance ledger and the
+portable credential artifact.
+
+Credential verification rejects modified claims, incorrect issuers,
+wrong signing keys, incorrect model hashes, and invalid proofs. The
+issuer identity and public key persist across coordinator restarts.
+
+### W3C Credential Evaluation
+
+Five credential security unit tests passed. These tests covered a
+valid credential, credential tampering, incorrect issuer identity,
+incorrect model hash, and signing with an untrusted key.
+
+A 500-request verification benchmark produced a valid rate of 1.000.
+Mean verification throughput was 2,056.78 verifications per second.
+Mean, median, and P95 verification latencies were 0.487 ms, 0.455 ms,
+and 0.522 ms, respectively.
+
+The production credential store contained 3,021 credentials occupying
+9.42 MiB. Mean and median credential sizes were 3,270 and 3,327 bytes.
+Every credential-enabled ledger block referenced an available
+credential, and no stored credential was unreferenced.
+
+### Repeated Controlled-Network Evaluation
+
+Each controlled-network scenario comprised five independent
+repetitions of 100 requests. Every repetition used a fresh ledger,
+replay registry, credential store, and issuer identity. Error values
+reported below are between-run standard deviations.
+
+| Scenario | Failed validators | Commit rate | Throughput, mean ± SD (requests/s) | Mean latency, mean ± SD (ms) | P95 latency (ms) |
+|---|---:|---:|---:|---:|---:|
+| Proxy baseline | 0 | 1.000 | 113.32 ± 1.60 | 8.54 ± 0.12 | 9.24 |
+| Controlled national latency | 0 | 1.000 | 12.04 ± 0.05 | 82.69 ± 0.34 | 87.97 |
+| Controlled international latency | 0 | 1.000 | 3.75 ± 0.01 | 266.18 ± 0.42 | 277.54 |
+| International latency plus one failure | 1 | 1.000 | 3.79 ± 0.01 | 263.24 ± 0.58 | 277.97 |
+
+The national profile introduced 60 ms of downstream latency with
+10 ms jitter on every validator path. The international profile used
+220 ms latency with 30 ms jitter. These are controlled emulation
+profiles and are not measurements from real geographically
+distributed institutions.
+
+Relative to the proxy baseline, the national profile reduced
+throughput by 89.37% and increased mean latency by 868.45%. The
+international profile reduced throughput by 96.69% and increased mean
+latency by 3,017.48%.
+
+Under international latency with the federal validator unavailable,
+all 500 requests still committed. An audit of all 500 resulting
+credentials found exactly three approvals per credential, no federal
+validator evidence, no credential-to-ledger hash mismatch, and no
+missing or orphaned artifacts.
+
+The small performance difference between the international scenarios
+with and without one failure falls within ordinary experimental
+variation and is treated as essentially unchanged performance.
+
+### Final Integrity Checkpoint
+
+After the production experiments, the ledger contained 3,645 blocks
+and passed independent hash-chain verification. The latest block hash
+was:
+
+```text
+42db72795ce187f5bee7744e35499a263826c34fbe95752d0baa421a7b4392db
+
 ## Important Limitations
 
 The validators are independently deployed and cryptographically identified, but they currently execute the same deterministic policy logic and are hosted on one Docker Desktop machine. The results therefore demonstrate process, key, storage, quorum, and controlled network-fault separation, rather than geographic or administrative independence across physically separate institutions.

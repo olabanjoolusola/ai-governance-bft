@@ -1,0 +1,17 @@
+{
+  "stored_credential_count": 3021,
+  "ledger_block_count": 3645,
+  "credential_linked_block_count": 3021,
+  "total_credential_storage_bytes": 9879734,
+  "total_credential_storage_mib": 9.422048568725586,
+  "mean_credential_size_bytes": 3270.3522012578615,
+  "median_credential_size_bytes": 3327,
+  "minimum_credential_size_bytes": 2986,
+  "maximum_credential_size_bytes": 3328,
+  "ledger_file_size_bytes": 2950237,
+  "ledger_file_size_mib": 2.813565254211426,
+  "missing_credential_file_count": 0,
+  "unreferenced_credential_count": 0,
+  "all_ledger_credentials_present": true,
+  "all_credentials_referenced": true
+}

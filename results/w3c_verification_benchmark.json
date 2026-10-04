@@ -1,0 +1,84 @@
+{
+  "repetitions": 5,
+  "requests_per_repetition": 100,
+  "total_verifications": 500,
+  "all_valid": true,
+  "per_repetition": [
+    {
+      "repetition": 1,
+      "requests": 100,
+      "valid": 100,
+      "valid_rate": 1.0,
+      "throughput_verifications_per_second": 1678.4331826272673,
+      "mean_latency_ms": 0.590873310011375,
+      "median_latency_ms": 0.45293700031834305,
+      "p95_latency_ms": 0.5792080000901478
+    },
+    {
+      "repetition": 2,
+      "requests": 100,
+      "valid": 100,
+      "valid_rate": 1.0,
+      "throughput_verifications_per_second": 2173.2240841894245,
+      "mean_latency_ms": 0.4556433599918819,
+      "median_latency_ms": 0.4519379999692319,
+      "p95_latency_ms": 0.5046249998486019
+    },
+    {
+      "repetition": 3,
+      "requests": 100,
+      "valid": 100,
+      "valid_rate": 1.0,
+      "throughput_verifications_per_second": 2203.6867679642687,
+      "mean_latency_ms": 0.4494629899818392,
+      "median_latency_ms": 0.4444794999471924,
+      "p95_latency_ms": 0.48187500033236574
+    },
+    {
+      "repetition": 4,
+      "requests": 100,
+      "valid": 100,
+      "valid_rate": 1.0,
+      "throughput_verifications_per_second": 2128.7635875212964,
+      "mean_latency_ms": 0.4653183299888042,
+      "median_latency_ms": 0.4612914999597706,
+      "p95_latency_ms": 0.5139589993632399
+    },
+    {
+      "repetition": 5,
+      "requests": 100,
+      "valid": 100,
+      "valid_rate": 1.0,
+      "throughput_verifications_per_second": 2099.7834745162795,
+      "mean_latency_ms": 0.47151744997790956,
+      "median_latency_ms": 0.4641659998014802,
+      "p95_latency_ms": 0.5293340000207536
+    }
+  ],
+  "aggregate": {
+    "throughput_verifications_per_second": {
+      "mean": 2056.778219363707,
+      "sd": 215.24292851889018,
+      "ci95_lower": 1789.5616697861149,
+      "ci95_upper": 2323.9947689412993
+    },
+    "mean_latency_ms": {
+      "mean": 0.48656308799036196,
+      "sd": 0.05892957711447098,
+      "ci95_lower": 0.41340408400843276,
+      "ci95_upper": 0.5597220919722912
+    },
+    "median_latency_ms": {
+      "mean": 0.4549623999992036,
+      "sd": 0.007872486718634317,
+      "ci95_lower": 0.44518898373868165,
+      "ci95_upper": 0.4647358162597256
+    },
+    "p95_latency_ms": {
+      "mean": 0.5218001999310218,
+      "sd": 0.036410531272250274,
+      "ci95_lower": 0.47659780186941086,
+      "ci95_upper": 0.5670025979926328
+    }
+  }
+}

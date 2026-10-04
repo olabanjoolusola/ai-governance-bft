@@ -2,21 +2,21 @@
   "http://governance-toxiproxy:9001": {
     "validator_id": "federal",
     "authority": "Federal Regulator",
-    "public_key": "rIldIbJUJwb/ZBHHk27/SUgbi18WOZf4djK/Lf3QCQo="
+    "public_key": "Tl/Psy25Vyp6ly2OAmiPak6uNvKfRlUnP8AO0nBv6BI="
   },
   "http://governance-toxiproxy:9002": {
     "validator_id": "state",
     "authority": "State Regulator",
-    "public_key": "KM2w5VABg2bswxeWRb3eV64J2HVzs7YZ6ITZTS3YHK0="
+    "public_key": "I9LDvEB1bsCSCT5y2axjC+3bYCa3eCTvotyPuFAXWOk="
   },
   "http://governance-toxiproxy:9003": {
     "validator_id": "industry",
     "authority": "Industry Standards Body",
-    "public_key": "KsWhiHvLziGYJLU0kYcb8leGK3+KmthULpRATC3fNvw="
+    "public_key": "ZCWsmyOptONl94Vx8wd6xci0+axW9X0M3RFF6OLxUog="
   },
   "http://governance-toxiproxy:9004": {
     "validator_id": "responsible-ai",
     "authority": "Responsible AI Board",
-    "public_key": "U0lULaO7dQQcSho+bHVs0JmZ5+uC4cGmdPwSHziFBLA="
+    "public_key": "QftmrOUQ2sdnoiKDtVRL7rMSJ67CG7arUZfQrAZXI+4="
   }
 }

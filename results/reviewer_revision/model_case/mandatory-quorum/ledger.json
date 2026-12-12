@@ -1,0 +1,557 @@
+{
+  "block_count": 2,
+  "blocks": [
+    {
+      "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+      "block_hash": "bad78b3d9598e2c197deec2455cf491c388d1a02eb7cf978ba15a29770a25c0d",
+      "committed_at": "2026-12-12T03:21:20.982388Z",
+      "credential_hash": "354f829eea347805e0323b7fedbf82da6001a64877c620e0de568cace0e76e45",
+      "credential_id": "urn:uuid:bd437d3c-02ce-4928-9343-d1aab248e4ea",
+      "height": 0,
+      "issuer": "did:key:z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA",
+      "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+      "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "mandatory-quorum",
+      "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+      "request_id": "mandatory-quorum-trained-model",
+      "schema": "governance-audit-block-v2"
+    },
+    {
+      "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+      "block_hash": "9f00985528a47712a2d2f945d7a872cfd5b8e6bc96211b327a844999772a53b7",
+      "committed_at": "2026-12-12T03:21:20.996245Z",
+      "credential_hash": "ab7302378d65e3287d9fb96a692a25c73f6acd6a302be4fdc0b5353f3f4e911d",
+      "credential_id": "urn:uuid:143f9d4a-62d6-45f8-8e4b-cf7b0e7c6a17",
+      "height": 1,
+      "issuer": "did:key:z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA",
+      "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+      "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+      "previous_hash": "bad78b3d9598e2c197deec2455cf491c388d1a02eb7cf978ba15a29770a25c0d",
+      "profile": "mandatory-quorum",
+      "record_hash": "28a3149864a248bba162a4e995fab1f964635525407bdc02c1cdbb4e19c9ef7f",
+      "request_id": "mandatory-quorum-poor-model",
+      "schema": "governance-audit-block-v2"
+    }
+  ],
+  "credentials": [
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        {
+          "AIGovernanceCredential": "https://example.org/ai-governance/v2#AIGovernanceCredential",
+          "governanceDecision": {
+            "@id": "https://example.org/ai-governance/v2#governanceDecision",
+            "@type": "@json"
+          },
+          "ledgerReference": {
+            "@id": "https://example.org/ai-governance/v2#ledgerReference",
+            "@type": "@json"
+          },
+          "modelRecord": {
+            "@id": "https://example.org/ai-governance/v2#modelRecord",
+            "@type": "@json"
+          }
+        }
+      ],
+      "credentialSubject": {
+        "governanceDecision": {
+          "approvalCount": 4,
+          "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+          "attestationScope": "synthetic-policy-review; no legal compliance determination",
+          "decision": "approved",
+          "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+          "mandatoryValidators": [
+            "federal",
+            "state"
+          ],
+          "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+          "policy_id": "AI-GOV-DEMO",
+          "policy_version": "2026.2",
+          "profile": "mandatory-quorum",
+          "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+          "rejectionCount": 0,
+          "request_id": "mandatory-quorum-trained-model",
+          "requiredQuorum": 3,
+          "validatorEvidence": [
+            {
+              "vote": {
+                "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+                "authority": "Simulated Federal Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6MkuFhBfR6egQMVGdE3LiscDz1G3Lcw6hUp3SpjeHibPC4t",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "federal-policy",
+                "policy_version": "2026.2",
+                "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+                "request_id": "mandatory-quorum-trained-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "F1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "F2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "VoeQB8KR8YBsKhpvLBfmGk1FZGiByfg8r5Nj74rIkVTF3QXLyFkm2uAwqUMj+49MoS0aXmBrYzA7ovA4maiHDA==",
+                "validator_id": "federal"
+              },
+              "voteHash": "eeeaa52ac4923aa9923c65c93df02605ab4ffd2caad2b521faa4d65096570a07"
+            },
+            {
+              "vote": {
+                "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+                "authority": "Simulated Industry Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6MkkBbQTYYGFj3Fi54sBykxn6ZSbEcHXsusnNehWvb8n7KP",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "industry-policy",
+                "policy_version": "2026.2",
+                "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+                "request_id": "mandatory-quorum-trained-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "I1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "I2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "A/gVhvqflGqmw/KrIunNQLWpP4BOmYvGTNSMnVnHDzCNY/reSUhpEr4cIR2DmRwDnBwI9LJQcL27v4r06dWWCw==",
+                "validator_id": "industry"
+              },
+              "voteHash": "f3f1d738c25e3a3cc9eff2232328ffc11bb54afeebfc674cee8258f83db75efb"
+            },
+            {
+              "vote": {
+                "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+                "authority": "Simulated Responsible-AI Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6Mkvmeg9JreyfFxXBfC8CQHttknZbNFyWXeZiBbxzNR15TQ",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "responsible-ai-policy",
+                "policy_version": "2026.2",
+                "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+                "request_id": "mandatory-quorum-trained-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "R1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "R2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "jRmf0TGVRcg0E0XxXcMYpBeYxL9k9BZu81+cy1rqoQIdd7/wToTTdGAhACEYffqfLQC4AxfrwnCUHKFcN2y4Ag==",
+                "validator_id": "responsible-ai"
+              },
+              "voteHash": "5a42fde3203c3c2848b8aa98730f2367736a4c7daf893abf7f915a0a66fc469b"
+            },
+            {
+              "vote": {
+                "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+                "authority": "Simulated State Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6MkoP8KZftWJ4mEJ29YQcWfXPpSJPQ61qiyHjCHMGLYCiaZ",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "state-policy",
+                "policy_version": "2026.2",
+                "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+                "request_id": "mandatory-quorum-trained-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "S1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "S2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "vSLZZHvnkv8pEjwZzdTKntWc5Zux0owByjtLojKRTf8D95WUoicDJSALXNYcK+yAYrPW/gsLUQ5NknTy3/sVDw==",
+                "validator_id": "state"
+              },
+              "voteHash": "a26ac79e98c342c901c304860fd65caa54d1fcd5c6b035323d5b976f8e227a44"
+            }
+          ]
+        },
+        "id": "urn:ai-model:demo-credit-model:1.0.0",
+        "ledgerReference": {
+          "height": 0,
+          "ledgerId": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "modelRecord": {
+          "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+          "evidence": {
+            "dataset_statement": {
+              "sha256": "f2445d8fa9e4917ce93b5f713987756871bfde17069942e16777c3b819771e52",
+              "uri": "urn:synthetic-evidence:dataset_statement"
+            },
+            "legal_review": {
+              "sha256": "d09ba8d3759b81e96623a2750c3fd0d0d0bda35e293d12439c3ab4a1118e1735",
+              "uri": "urn:synthetic-evidence:legal_review"
+            },
+            "model_card": {
+              "sha256": "619aec177c6ba078d2a2cd67750784896aebcb90c11f12aa5708fac5403cef26",
+              "uri": "urn:synthetic-evidence:model_card"
+            },
+            "responsible_ai_report": {
+              "sha256": "dcec83cb4607be24d422acc6650978f498bb974cce685fbdc3e59f9531285b51",
+              "uri": "urn:synthetic-evidence:responsible_ai_report"
+            },
+            "validation_report": {
+              "sha256": "edd8eece4b84ac71688ab109e56b55c94b21347d116682b8031ade99f898e11d",
+              "uri": "urn:synthetic-evidence:validation_report"
+            }
+          },
+          "intended_use": "Synthetic credit-risk score demonstration",
+          "model_id": "demo-credit-model",
+          "risk_class": "high",
+          "version": "1.0.0"
+        }
+      },
+      "id": "urn:uuid:bd437d3c-02ce-4928-9343-d1aab248e4ea",
+      "issuer": "did:key:z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA",
+      "proof": {
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          {
+            "AIGovernanceCredential": "https://example.org/ai-governance/v2#AIGovernanceCredential",
+            "governanceDecision": {
+              "@id": "https://example.org/ai-governance/v2#governanceDecision",
+              "@type": "@json"
+            },
+            "ledgerReference": {
+              "@id": "https://example.org/ai-governance/v2#ledgerReference",
+              "@type": "@json"
+            },
+            "modelRecord": {
+              "@id": "https://example.org/ai-governance/v2#modelRecord",
+              "@type": "@json"
+            }
+          }
+        ],
+        "created": "2026-12-12T03:21:20.981274Z",
+        "cryptosuite": "eddsa-jcs-2022",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z3BncUV3hkEznZAWGr2U5pDCstGsaXBoV19FghWgfNBL7UdZyio9m8p75nkrZWtb7gioLjpVerY5HWVhXEQmyBLGm",
+        "type": "DataIntegrityProof",
+        "verificationMethod": "did:key:z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA#z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA"
+      },
+      "type": [
+        "VerifiableCredential",
+        "AIGovernanceCredential"
+      ],
+      "validFrom": "2026-12-12T03:21:20.981274Z"
+    },
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        {
+          "AIGovernanceCredential": "https://example.org/ai-governance/v2#AIGovernanceCredential",
+          "governanceDecision": {
+            "@id": "https://example.org/ai-governance/v2#governanceDecision",
+            "@type": "@json"
+          },
+          "ledgerReference": {
+            "@id": "https://example.org/ai-governance/v2#ledgerReference",
+            "@type": "@json"
+          },
+          "modelRecord": {
+            "@id": "https://example.org/ai-governance/v2#modelRecord",
+            "@type": "@json"
+          }
+        }
+      ],
+      "credentialSubject": {
+        "governanceDecision": {
+          "approvalCount": 3,
+          "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+          "attestationScope": "synthetic-policy-review; no legal compliance determination",
+          "decision": "approved",
+          "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+          "mandatoryValidators": [
+            "federal",
+            "state"
+          ],
+          "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+          "policy_id": "AI-GOV-DEMO",
+          "policy_version": "2026.2",
+          "profile": "mandatory-quorum",
+          "record_hash": "28a3149864a248bba162a4e995fab1f964635525407bdc02c1cdbb4e19c9ef7f",
+          "rejectionCount": 1,
+          "request_id": "mandatory-quorum-poor-model",
+          "requiredQuorum": 3,
+          "validatorEvidence": [
+            {
+              "vote": {
+                "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+                "authority": "Simulated Federal Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6MkuFhBfR6egQMVGdE3LiscDz1G3Lcw6hUp3SpjeHibPC4t",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "federal-policy",
+                "policy_version": "2026.2",
+                "record_hash": "28a3149864a248bba162a4e995fab1f964635525407bdc02c1cdbb4e19c9ef7f",
+                "request_id": "mandatory-quorum-poor-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "F1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "F2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "v02wVj/4hoorCmXh6WZig98IWa1GTYEpliXayxZval6aUb7mopYUlK3aLH0/7TwoVODz2BCAzPXhh6/OfwgICg==",
+                "validator_id": "federal"
+              },
+              "voteHash": "7609a700a0d7dff6202e8963713840e4f98f6d31e389c7354b8c2912303c25ff"
+            },
+            {
+              "vote": {
+                "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+                "authority": "Simulated Industry Reviewer",
+                "decision": "reject",
+                "key_id": "did:key:z6MkkBbQTYYGFj3Fi54sBykxn6ZSbEcHXsusnNehWvb8n7KP",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "industry-policy",
+                "policy_version": "2026.2",
+                "record_hash": "28a3149864a248bba162a4e995fab1f964635525407bdc02c1cdbb4e19c9ef7f",
+                "request_id": "mandatory-quorum-poor-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": false,
+                    "rule_id": "I1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "I2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "7OsesyCnIFT9rXTuExmwjTjGthWCghmG9OIDi7i66sQRyejePyrAfSEIjDgxnQOx4M+f7K7oSXQjICtagmBYBg==",
+                "validator_id": "industry"
+              },
+              "voteHash": "da9fb365e3e72f4c5cfd431d605a9185c88c6d22b867d2ec999d682605c1ff28"
+            },
+            {
+              "vote": {
+                "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+                "authority": "Simulated Responsible-AI Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6Mkvmeg9JreyfFxXBfC8CQHttknZbNFyWXeZiBbxzNR15TQ",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "responsible-ai-policy",
+                "policy_version": "2026.2",
+                "record_hash": "28a3149864a248bba162a4e995fab1f964635525407bdc02c1cdbb4e19c9ef7f",
+                "request_id": "mandatory-quorum-poor-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "R1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "R2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "IO7ZrqZ0zUuIT+prDSuY1luFcTtMeJBPG50jnRjosJn/VN6GZdA+fjzxNEOYbrwiZql+Cl0QNkzkFMeuxXyCBg==",
+                "validator_id": "responsible-ai"
+              },
+              "voteHash": "ee3226865ffc3b4b2addbd6711b4a4908142c645fdab1938382c73c0d0146ef4"
+            },
+            {
+              "vote": {
+                "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+                "authority": "Simulated State Reviewer",
+                "decision": "approve",
+                "key_id": "did:key:z6MkoP8KZftWJ4mEJ29YQcWfXPpSJPQ61qiyHjCHMGLYCiaZ",
+                "ledger_id": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+                "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+                "policy_id": "AI-GOV-DEMO",
+                "policy_scope": "state-policy",
+                "policy_version": "2026.2",
+                "record_hash": "28a3149864a248bba162a4e995fab1f964635525407bdc02c1cdbb4e19c9ef7f",
+                "request_id": "mandatory-quorum-poor-model",
+                "rule_results": [
+                  {
+                    "passed": true,
+                    "rule_id": "C1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "C2"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "S1"
+                  },
+                  {
+                    "passed": true,
+                    "rule_id": "S2"
+                  }
+                ],
+                "schema": "governance-endorsement-v2",
+                "signature": "lWL4mKWRVhxU3S2+jtAfNrlxBj8w0nZBVUmp5fZu07f5RshP6WiAleeigbGypWyTPSMOY1gMqZEe2xA41OPCAQ==",
+                "validator_id": "state"
+              },
+              "voteHash": "2775fc46ed74bf409f258e2a9cf2c305b1f16c18d3ee228752e9855488dd4e9c"
+            }
+          ]
+        },
+        "id": "urn:ai-model:demo-credit-model:1.1.0",
+        "ledgerReference": {
+          "height": 1,
+          "ledgerId": "urn:uuid:5dcb440e-29a1-4b80-a073-d85098b0e7fd",
+          "previousHash": "bad78b3d9598e2c197deec2455cf491c388d1a02eb7cf978ba15a29770a25c0d"
+        },
+        "modelRecord": {
+          "artifact_hash": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+          "evidence": {
+            "dataset_statement": {
+              "sha256": "f2445d8fa9e4917ce93b5f713987756871bfde17069942e16777c3b819771e52",
+              "uri": "urn:synthetic-evidence:dataset_statement"
+            },
+            "legal_review": {
+              "sha256": "d09ba8d3759b81e96623a2750c3fd0d0d0bda35e293d12439c3ab4a1118e1735",
+              "uri": "urn:synthetic-evidence:legal_review"
+            },
+            "model_card": {
+              "sha256": "619aec177c6ba078d2a2cd67750784896aebcb90c11f12aa5708fac5403cef26",
+              "uri": "urn:synthetic-evidence:model_card"
+            },
+            "responsible_ai_report": {
+              "sha256": "dcec83cb4607be24d422acc6650978f498bb974cce685fbdc3e59f9531285b51",
+              "uri": "urn:synthetic-evidence:responsible_ai_report"
+            },
+            "validation_report": {
+              "sha256": "d32c27789e2a004242bb3e4fdc0f8a1b98397f658b380450f72170bfc842b230",
+              "uri": "urn:synthetic-evidence:validation_report"
+            }
+          },
+          "intended_use": "Synthetic credit-risk score demonstration",
+          "model_id": "demo-credit-model",
+          "risk_class": "high",
+          "version": "1.1.0"
+        }
+      },
+      "id": "urn:uuid:143f9d4a-62d6-45f8-8e4b-cf7b0e7c6a17",
+      "issuer": "did:key:z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA",
+      "proof": {
+        "@context": [
+          "https://www.w3.org/ns/credentials/v2",
+          {
+            "AIGovernanceCredential": "https://example.org/ai-governance/v2#AIGovernanceCredential",
+            "governanceDecision": {
+              "@id": "https://example.org/ai-governance/v2#governanceDecision",
+              "@type": "@json"
+            },
+            "ledgerReference": {
+              "@id": "https://example.org/ai-governance/v2#ledgerReference",
+              "@type": "@json"
+            },
+            "modelRecord": {
+              "@id": "https://example.org/ai-governance/v2#modelRecord",
+              "@type": "@json"
+            }
+          }
+        ],
+        "created": "2026-12-12T03:21:20.995192Z",
+        "cryptosuite": "eddsa-jcs-2022",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "zZYEKE46Mi5412SE3hC5tuXUyVRM4fpW6iFeYSoaaGZF1Su1vvD1qKKsA4MU1zrErjBMwGdH4Y3cAXrzP2e7WzHX",
+        "type": "DataIntegrityProof",
+        "verificationMethod": "did:key:z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA#z6Mkur2Exsddex3u423HNPfFgmAXx7wrV9AF9rTMaieravGA"
+      },
+      "type": [
+        "VerifiableCredential",
+        "AIGovernanceCredential"
+      ],
+      "validFrom": "2026-12-12T03:21:20.995192Z"
+    }
+  ]
+}

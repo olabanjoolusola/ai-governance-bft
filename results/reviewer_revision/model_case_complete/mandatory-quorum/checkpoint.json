@@ -1,0 +1,9 @@
+{
+  "block_hash": "432e5a0a1dc5d028106d02725d612745594bc1699baf48a00a0f137fd60d9f28",
+  "height": 1,
+  "issued_at": "2026-12-12T03:23:02.829390Z",
+  "ledger_id": "urn:uuid:c0a6f0dd-c4bd-4e3f-b1a3-f7229e8de9ec",
+  "schema": "governance-witness-checkpoint-v1",
+  "signature": "1tTZGzKNbc1J/MkW3WbPAtHx6BouOpz8RwNM/cnMR1HU9tWg/+nC/PUWM1sx2l/jlPRdIHQSVtL9oxUi1G6PCA==",
+  "witness_key_id": "did:key:z6Mkud8bVGQqr84VL5EvsJfATXqYubsafXXqe1CjsCmyvvRz"
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "client_latency_ms": 41.09,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-00"
+  },
+  {
+    "client_latency_ms": 98.133,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-01"
+  },
+  {
+    "client_latency_ms": 73.309,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-02"
+  },
+  {
+    "client_latency_ms": 44.332,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-03"
+  },
+  {
+    "client_latency_ms": 75.494,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-04"
+  },
+  {
+    "client_latency_ms": 39.123,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-05"
+  },
+  {
+    "client_latency_ms": 38.199,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-06"
+  },
+  {
+    "client_latency_ms": 63.816,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-07"
+  },
+  {
+    "client_latency_ms": 38.253,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-08"
+  },
+  {
+    "client_latency_ms": 29.699,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-09"
+  },
+  {
+    "client_latency_ms": 38.363,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-10"
+  },
+  {
+    "client_latency_ms": 108.568,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-11"
+  },
+  {
+    "client_latency_ms": 40.241,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-12"
+  },
+  {
+    "client_latency_ms": 66.147,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-13"
+  },
+  {
+    "client_latency_ms": 36.347,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-14"
+  },
+  {
+    "client_latency_ms": 38.95,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-15"
+  },
+  {
+    "client_latency_ms": 34.658,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-16"
+  },
+  {
+    "client_latency_ms": 44.27,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-17"
+  },
+  {
+    "client_latency_ms": 38.949,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-18"
+  },
+  {
+    "client_latency_ms": 28.13,
+    "committed": true,
+    "credential_valid": true,
+    "http_status": 200,
+    "request_id": "docker-validation-concurrent-19"
+  }
+]

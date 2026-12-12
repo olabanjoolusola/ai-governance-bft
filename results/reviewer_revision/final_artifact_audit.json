@@ -1,0 +1,18 @@
+{
+  "anchored_blocks": 11809,
+  "audit_wall_seconds": 54.763066722000076,
+  "canonical_block_bytes_total": 10044365,
+  "canonical_credential_bytes_total": 78666131,
+  "committed": 11809,
+  "credential_links_verified": 11809,
+  "credentials_independently_verified": 11809,
+  "errors": [],
+  "pending": 1691,
+  "rejected": 0,
+  "requests": 13500,
+  "scope": "Saved synthetic artifacts, each trial's preserved public trust and policy, and reconstructed deterministic submissions; no private keys.",
+  "signed_checkpoints_verified": 120,
+  "trials": 135,
+  "unique_ledger_ids": 135,
+  "valid": true
+}

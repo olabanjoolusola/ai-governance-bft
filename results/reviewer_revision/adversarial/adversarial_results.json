@@ -1,0 +1,1016 @@
+[
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "approved",
+    "rejections": [
+      "federal"
+    ],
+    "status": "approved",
+    "test": "equal_quorum_federal_rejection",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "observed": true,
+    "test": "equal_quorum_rejection_visible_in_credential",
+    "verification": {
+      "approval_count": 3,
+      "artifact_checked": true,
+      "credential_id": "urn:uuid:b0890896-d3f5-4df8-abcf-04efb9a1aaab",
+      "endorsements_valid": true,
+      "errors": [],
+      "evidence_content_checked": true,
+      "issuer_proof_valid": true,
+      "rejection_count": 1,
+      "valid": true
+    }
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "federal"
+    ],
+    "status": "rejected",
+    "test": "mandatory_federal_rejection",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai"
+    ],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "state"
+    ],
+    "status": "rejected",
+    "test": "mandatory_state_rejection",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "approved",
+    "rejections": [
+      "responsible-ai"
+    ],
+    "status": "approved",
+    "test": "optional_responsible_ai_rejection",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "status": "rejected",
+    "test": "prohibited_risk_label_synthetic_case",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "all_scope_rules_pass",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [],
+    "committed": null,
+    "expected": "HTTP 409",
+    "http_status": 409,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "HTTP 409",
+    "rejections": [],
+    "status": "HTTP 409",
+    "test": "duplicate_request",
+    "validator_results": []
+  },
+  {
+    "approvals": [],
+    "committed": null,
+    "expected": "HTTP 400",
+    "http_status": 400,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "HTTP 400",
+    "rejections": [],
+    "status": "HTTP 400",
+    "test": "metadata_changed_without_hash_update",
+    "validator_results": []
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "self_asserted_metadata_changed_and_rehashed",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [],
+    "committed": null,
+    "expected": "HTTP 400",
+    "http_status": 400,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "HTTP 400",
+    "rejections": [],
+    "status": "HTTP 400",
+    "test": "artifact_bytes_changed",
+    "validator_results": []
+  },
+  {
+    "approvals": [],
+    "committed": null,
+    "expected": "HTTP 400",
+    "http_status": 400,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "HTTP 400",
+    "rejections": [],
+    "status": "HTTP 400",
+    "test": "evidence_bytes_changed",
+    "validator_results": []
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "industry"
+    ],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "mandatory_profile_industry_process_stopped",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "unreachable",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": false,
+    "expected": "pending",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "federal"
+    ],
+    "observed": "pending",
+    "rejections": [],
+    "status": "pending",
+    "test": "mandatory_profile_federal_process_stopped",
+    "validator_results": [
+      {
+        "status": "unreachable",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "state"
+    ],
+    "committed": false,
+    "expected": "pending",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "industry",
+      "responsible-ai"
+    ],
+    "observed": "pending",
+    "rejections": [],
+    "status": "pending",
+    "test": "mandatory_two_optional_processes_stopped",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "unreachable",
+        "validator_id": "industry"
+      },
+      {
+        "status": "unreachable",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "expected": 1,
+    "matches_expected": true,
+    "observed": 1,
+    "test": "cryptographic_equivocation_both_transcripts_observed"
+  },
+  {
+    "exact_retry_returns_prior_vote": true,
+    "expected": 409,
+    "matches_expected": true,
+    "observed": 409,
+    "test": "honest_validator_refuses_conflicting_request_after_restart"
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "observed": true,
+    "test": "offline_public_only_endorsements_and_artifact_check"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "unsigned_credential_content_change"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "presented_deployment_artifact_mismatch"
+  },
+  {
+    "errors": [
+      "Invalid, repeated, or equivocating endorsements: Invalid endorsement signature; Invalid endorsement signature; Invalid endorsement signature; Invalid endorsement signature"
+    ],
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "outer_issuer_signature_valid": true,
+    "test": "compromised_coordinator_forges_endorsements"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "compromised_coordinator_corrupts_vote_hash"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "compromised_coordinator_duplicates_endorsement"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "compromised_coordinator_weakens_policy"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "compromised_coordinator_replays_votes_for_new_request"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "credential_revoked_in_independent_trust_snapshot"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "validator_key_revoked_in_independent_trust_snapshot"
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "observed": true,
+    "test": "externally_anchored_credential_membership"
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "observed": true,
+    "test": "full_rehash_evades_unanchored_hash_chain"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "full_rehash_detected_by_retained_checkpoint"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "ledger_truncation_detected_by_retained_checkpoint"
+  },
+  {
+    "expected": 409,
+    "matches_expected": true,
+    "observed": 409,
+    "test": "witness_rejects_conflicting_reanchoring"
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "observed": true,
+    "test": "witness_checkpoint_survives_restart"
+  },
+  {
+    "approvals": [],
+    "committed": null,
+    "expected": "HTTP 409",
+    "http_status": 409,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "HTTP 409",
+    "rejections": [],
+    "status": "HTTP 409",
+    "test": "coordinator_replay_rejected_after_restart",
+    "validator_results": []
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "observed": true,
+    "test": "coordinator_ledger_unchanged_after_restart"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "compromised_coordinator_cannot_sign_witness_checkpoint"
+  },
+  {
+    "expected": true,
+    "matches_expected": true,
+    "node_result": {
+      "approval_count": 4,
+      "endorsements_valid": true,
+      "errors": [],
+      "issuer_proof_valid": true,
+      "valid": true
+    },
+    "observed": true,
+    "test": "cross_runtime_node_accepts_genuine_credential"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "node_result": {
+      "endorsements_valid": false,
+      "errors": [
+        "Invalid vote signature"
+      ],
+      "issuer_proof_valid": true,
+      "valid": false
+    },
+    "observed": false,
+    "test": "cross_runtime_node_rejects_fabricated_endorsements"
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "industry"
+    ],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "authenticated_wrong-record_industry",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "error": "Endorsement does not bind to the expected request, record, and artifact",
+        "status": "invalid_vote",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": false,
+    "expected": "pending",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "federal"
+    ],
+    "observed": "pending",
+    "rejections": [],
+    "status": "pending",
+    "test": "authenticated_wrong-record_federal",
+    "validator_results": [
+      {
+        "error": "Endorsement does not bind to the expected request, record, and artifact",
+        "status": "invalid_vote",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "industry"
+    ],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "authenticated_wrong-key_industry",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "error": "Invalid endorsement signature",
+        "status": "invalid_vote",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "industry"
+    ],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "response_timeout_industry",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "timeout",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": false,
+    "expected": "pending",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [
+      "federal"
+    ],
+    "observed": "pending",
+    "rejections": [],
+    "status": "pending",
+    "test": "response_timeout_federal",
+    "validator_results": [
+      {
+        "status": "timeout",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "status": "rejected",
+    "test": "colluding_validator_keys_0",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal"
+    ],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "status": "rejected",
+    "test": "colluding_validator_keys_1",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "state"
+    ],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "industry",
+      "responsible-ai"
+    ],
+    "status": "rejected",
+    "test": "colluding_validator_keys_2",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "approved",
+    "rejections": [
+      "responsible-ai"
+    ],
+    "status": "approved",
+    "test": "colluding_validator_keys_3",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "expected": true,
+    "limitation": "Three compromised keys including mandatory roles can authorize false statements",
+    "matches_expected": true,
+    "observed": true,
+    "test": "collusion_3_public_signature_only_check"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "collusion_3_independent_evidence_rule_check"
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": true,
+    "expected": "approved",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "approved",
+    "rejections": [],
+    "status": "approved",
+    "test": "colluding_validator_keys_4",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  },
+  {
+    "expected": true,
+    "limitation": "Three compromised keys including mandatory roles can authorize false statements",
+    "matches_expected": true,
+    "observed": true,
+    "test": "collusion_4_public_signature_only_check"
+  },
+  {
+    "expected": false,
+    "matches_expected": true,
+    "observed": false,
+    "test": "collusion_4_independent_evidence_rule_check"
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "committed": false,
+    "expected": "rejected",
+    "http_status": 200,
+    "matches_expected": true,
+    "missing": [],
+    "observed": "rejected",
+    "rejections": [
+      "federal"
+    ],
+    "status": "rejected",
+    "test": "three_colluding_keys_without_mandatory_federal",
+    "validator_results": [
+      {
+        "status": "authenticated",
+        "validator_id": "federal"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "industry"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "responsible-ai"
+      },
+      {
+        "status": "authenticated",
+        "validator_id": "state"
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "artifact_b64": "eyJjb2VmZmljaWVudHNfcHBtIjpbNjYzNzk1MiwtNDM2MzQ2MCwxOTkwMzU5XSwiZmVhdHVyZV9uYW1lcyI6WyJzeW50aGV0aWMtaW5jb21lIiwic3ludGhldGljLWJ1cmRlbiIsInN5bnRoZXRpYy1oaXN0b3J5Il0sImZvcm1hdCI6ImRlbW9uc3RyYXRpb24tbG9naXN0aWMtcmVncmVzc2lvbi12MSIsImludGVyY2VwdF9wcG0iOi0yMjc5LCJzY29yZV90aHJlc2hvbGRfcHBtIjowfQ==",
+  "evidence_b64": {
+    "dataset_statement": "eyJkYXRhX3Byb3ZlbmFuY2VfZG9jdW1lbnRlZCI6dHJ1ZSwiaGVsZF9vdXRfZGlnZXN0IjoiYjU3OWZmMGZhOTc2MjU1ZTg0OTc1NGZmYmYyMzM2NTNhMjI0ZDUwNTM3NWFhMmU5ZjQ4NDdjNzQyNGI1M2I4MCIsInByaXZhY3lfcmV2aWV3X2RvY3VtZW50ZWQiOnRydWV9",
+    "legal_review": "eyJsZWdhbF9iYXNpc19kb2N1bWVudGVkIjp0cnVlLCJub3RpY2UiOiJTeW50aGV0aWMgZG9jdW1lbnRhdGlvbiBmbGFnOyBubyBsYXd5ZXIgb3IgcmVndWxhdG9yIHBlcmZvcm1lZCBhIHJldmlldy4iLCJyaXNrX21hbmFnZW1lbnRfZG9jdW1lbnRlZCI6dHJ1ZX0=",
+    "model_card": "eyJpbnRlbmRlZF91c2VfZG9jdW1lbnRlZCI6dHJ1ZSwibW9kZWxfZmFtaWx5IjoiUXVhbnRpemVkIGxvZ2lzdGljIHJlZ3Jlc3Npb24gb24gc3ludGhldGljIGRhdGEifQ==",
+    "responsible_ai_report": "eyJmYWlybmVzc19nYXBfcHBtIjoyMTIzNiwiZmFpcm5lc3NfbWV0cmljIjoiQWJzb2x1dGUgZGVtb2dyYXBoaWMgcGFyaXR5IGdhcCBvbiBhIHN5bnRoZXRpYyBob2xkb3V0IiwiaHVtYW5fb3ZlcnNpZ2h0X2RvY3VtZW50ZWQiOnRydWUsImh1bWFuX292ZXJzaWdodF9ub3RlIjoiSWxsdXN0cmF0aXZlIGRvY3VtZW50ZWQgcHJvY2VkdXJlOyBubyBodW1hbiByZXZpZXcgcGVyZm9ybWVkIGluIHRoaXMgZXhwZXJpbWVudC4ifQ==",
+    "validation_report": "eyJhY2N1cmFjeV9wcG0iOjk1MzAwMCwiaGVsZF9vdXRfY291bnQiOjEwMDAsInJvYnVzdG5lc3Nfbm90ZSI6IklsbHVzdHJhdGl2ZSBkb2N1bWVudGF0aW9uIGZsYWcgb25seTsgbm8gY29tcHJlaGVuc2l2ZSByb2J1c3RuZXNzIGNlcnRpZmljYXRpb24iLCJyb2J1c3RuZXNzX3Rlc3RfZG9jdW1lbnRlZCI6dHJ1ZX0="
+  },
+  "ledger_id": "urn:uuid:924aad5b-a07e-44d6-a089-19a6805fc602",
+  "model_record": {
+    "artifact_hash": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+    "evidence": {
+      "dataset_statement": {
+        "sha256": "f2445d8fa9e4917ce93b5f713987756871bfde17069942e16777c3b819771e52",
+        "uri": "urn:synthetic-evidence:dataset_statement"
+      },
+      "legal_review": {
+        "sha256": "d09ba8d3759b81e96623a2750c3fd0d0d0bda35e293d12439c3ab4a1118e1735",
+        "uri": "urn:synthetic-evidence:legal_review"
+      },
+      "model_card": {
+        "sha256": "619aec177c6ba078d2a2cd67750784896aebcb90c11f12aa5708fac5403cef26",
+        "uri": "urn:synthetic-evidence:model_card"
+      },
+      "responsible_ai_report": {
+        "sha256": "dcec83cb4607be24d422acc6650978f498bb974cce685fbdc3e59f9531285b51",
+        "uri": "urn:synthetic-evidence:responsible_ai_report"
+      },
+      "validation_report": {
+        "sha256": "edd8eece4b84ac71688ab109e56b55c94b21347d116682b8031ade99f898e11d",
+        "uri": "urn:synthetic-evidence:validation_report"
+      }
+    },
+    "intended_use": "Synthetic credit-risk score demonstration",
+    "model_id": "demo-credit-model",
+    "risk_class": "high",
+    "version": "1.0.0"
+  },
+  "policy_hash": "c630a2319b2960830c839b84bf1a821edf285c6f790a280cf5de816e96df9b54",
+  "policy_id": "AI-GOV-DEMO",
+  "policy_version": "2026.2",
+  "record_hash": "d5b6af473e58ccf7aa57d54d50b666574c415c0870dbc65550df60f431166273",
+  "request_id": "all-required-trained-model"
+}

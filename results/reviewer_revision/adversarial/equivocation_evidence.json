@@ -1,0 +1,210 @@
+{
+  "conflicts": [
+    {
+      "first": {
+        "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+        "authority": "Simulated Federal Reviewer",
+        "decision": "approve",
+        "key_id": "did:key:z6MktRAsWoCpNexj8QGAMCWHspM8df8nwMSJzEvW3bJfBzKG",
+        "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+        "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+        "policy_id": "AI-GOV-DEMO",
+        "policy_scope": "federal-policy",
+        "policy_version": "2026.2",
+        "record_hash": "af2f1b6e4679f063fba22405cec1a27c5d38dd04da114f032030b531f45e74bb",
+        "request_id": "original-valid",
+        "rule_results": [
+          {
+            "passed": true,
+            "rule_id": "C1"
+          },
+          {
+            "passed": true,
+            "rule_id": "C2"
+          },
+          {
+            "passed": true,
+            "rule_id": "F1"
+          },
+          {
+            "passed": true,
+            "rule_id": "F2"
+          }
+        ],
+        "schema": "governance-endorsement-v2",
+        "signature": "K5XIiCCEdidSIyMUc3NktRwEcFJP0L8ePoIPpCtAtU+ASJyM5JQHnHRhW1egzp1RJykEfGhUaC5c7kaqYLA7Dg==",
+        "validator_id": "federal"
+      },
+      "request_id": "original-valid",
+      "second": {
+        "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+        "authority": "Simulated Federal Reviewer",
+        "decision": "reject",
+        "key_id": "did:key:z6MktRAsWoCpNexj8QGAMCWHspM8df8nwMSJzEvW3bJfBzKG",
+        "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+        "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+        "policy_id": "AI-GOV-DEMO",
+        "policy_scope": "federal-policy",
+        "policy_version": "2026.2",
+        "record_hash": "af2f1b6e4679f063fba22405cec1a27c5d38dd04da114f032030b531f45e74bb",
+        "request_id": "original-valid",
+        "rule_results": [
+          {
+            "passed": true,
+            "rule_id": "C1"
+          },
+          {
+            "passed": true,
+            "rule_id": "C2"
+          },
+          {
+            "passed": true,
+            "rule_id": "F1"
+          },
+          {
+            "passed": false,
+            "rule_id": "F2"
+          }
+        ],
+        "schema": "governance-endorsement-v2",
+        "signature": "O8nz7QLpztcSn6nEnjzRfGUYBvfK0DbsgLY3iQHSFaJyaYyRfTVTI/o5/o1+wTrhNglsufwn/Fg11b/jDDS0DA==",
+        "validator_id": "federal"
+      },
+      "validator_id": "federal"
+    }
+  ],
+  "policy": {
+    "common_rules": [
+      {
+        "field": "risk_class",
+        "id": "C1",
+        "op": "not_equal",
+        "source": "record",
+        "value": "prohibited"
+      },
+      {
+        "document": "model_card",
+        "field": "intended_use_documented",
+        "id": "C2",
+        "op": "equals",
+        "value": true
+      }
+    ],
+    "interpretation": "Illustrative checks of submitted evidence; no determination of legal compliance.",
+    "mandatory_validators": [
+      "federal",
+      "state"
+    ],
+    "policy_id": "AI-GOV-DEMO",
+    "policy_version": "2026.2",
+    "profile": "mandatory-quorum",
+    "required_quorum": 3,
+    "schema": "synthetic-ai-review-policy-v2",
+    "scope_rules": {
+      "federal": [
+        {
+          "document": "legal_review",
+          "field": "legal_basis_documented",
+          "id": "F1",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "document": "legal_review",
+          "field": "risk_management_documented",
+          "id": "F2",
+          "op": "equals",
+          "value": true
+        }
+      ],
+      "industry": [
+        {
+          "document": "validation_report",
+          "field": "accuracy_ppm",
+          "id": "I1",
+          "op": "min",
+          "value": 850000
+        },
+        {
+          "document": "validation_report",
+          "field": "robustness_test_documented",
+          "id": "I2",
+          "op": "equals",
+          "value": true
+        }
+      ],
+      "responsible-ai": [
+        {
+          "document": "responsible_ai_report",
+          "field": "fairness_gap_ppm",
+          "id": "R1",
+          "op": "max",
+          "value": 100000
+        },
+        {
+          "document": "responsible_ai_report",
+          "field": "human_oversight_documented",
+          "id": "R2",
+          "op": "equals",
+          "value": true
+        }
+      ],
+      "state": [
+        {
+          "document": "dataset_statement",
+          "field": "data_provenance_documented",
+          "id": "S1",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "document": "dataset_statement",
+          "field": "privacy_review_documented",
+          "id": "S2",
+          "op": "equals",
+          "value": true
+        }
+      ]
+    }
+  },
+  "trust": {
+    "issuer": {
+      "key_id": "did:key:z6MkoZbMM6T2GxXtHLL1uFuyRrYtmbA86yDVQkyXtw68aUUu",
+      "public_key": "h1h/KHuKTjq3qWCPNv+BfWJ7p4KPASFJapNpIe4F6tY="
+    },
+    "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+    "revoked_credential_ids": [],
+    "revoked_key_ids": [],
+    "schema": "governance-trust-v2",
+    "validators": {
+      "federal": {
+        "authority": "Simulated Federal Reviewer",
+        "key_id": "did:key:z6MktRAsWoCpNexj8QGAMCWHspM8df8nwMSJzEvW3bJfBzKG",
+        "public_key": "z3qa+rzPXf/5HFp1gKnoQjaMWmoTsfFnv5UILr97yzc=",
+        "scope": "federal-policy"
+      },
+      "industry": {
+        "authority": "Simulated Industry Reviewer",
+        "key_id": "did:key:z6MkmanhD3q3zJyiw7A6y9KS3oCKDMsSDz4Wk48TUFgz2SiS",
+        "public_key": "ae+HUmeh5Gfty17djmIyXZ12VsBn61X7v/HH6ZjXVv8=",
+        "scope": "industry-policy"
+      },
+      "responsible-ai": {
+        "authority": "Simulated Responsible-AI Reviewer",
+        "key_id": "did:key:z6MkvPDXLjYkWvB98vcqPFvLF7BnftiB2aVBP5m5bqjiJfGB",
+        "public_key": "7LHRAxs3TYGO8T/rcyruUMRKLe7NIMTgIKvyVz25REA=",
+        "scope": "responsible-ai-policy"
+      },
+      "state": {
+        "authority": "Simulated State Reviewer",
+        "key_id": "did:key:z6MkotiUKwQdAiNnNroj9fuYMAsCyaHPzbNzRx2xHyYFCWLm",
+        "public_key": "jD6VRQxDvwQfslD2ntxVqn/5PDzJvKkTMxX+40fQ+YY=",
+        "scope": "state-policy"
+      }
+    },
+    "witness": {
+      "key_id": "did:key:z6MkkVW2aTHGYf62gJDsCvD8UC7D24Lqs4Ebf2dvMCr3CdQb",
+      "public_key": "WbkX4D6Mpfdb+hzJblIo+FvDFDKZBCn2VTvbLqHdQ6A="
+    }
+  }
+}

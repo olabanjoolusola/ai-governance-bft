@@ -1,0 +1,40 @@
+{
+  "issuer": {
+    "key_id": "did:key:z6Mkm5ujTZ9FhuJuMe8vP7cmyztMKjKsNAaZfF477CtNoJCg",
+    "public_key": "Yomk2H/0/xGe6hKwLDjpQEml9kYN9huT7UrO6Ozd1ik="
+  },
+  "ledger_id": "urn:uuid:c5d934bf-a780-409d-8806-d3e7dcb569b7",
+  "revoked_credential_ids": [],
+  "revoked_key_ids": [],
+  "schema": "governance-trust-v2",
+  "validators": {
+    "federal": {
+      "authority": "Simulated Federal Reviewer",
+      "key_id": "did:key:z6MkhLWAk8mKUaTwgm2F1hfcr24FBhVEk5M3gPma7kwnyZLG",
+      "public_key": "Ktf25BRSBnJdYLsdNv6MbioO/MjlcCEyh5RcIYRjke0=",
+      "scope": "federal-policy"
+    },
+    "industry": {
+      "authority": "Simulated Industry Reviewer",
+      "key_id": "did:key:z6MkrAGwT1tYqpk1Kc3uVi3yy4kTYwpLEjwj1JFcrEJVBPck",
+      "public_key": "rfJhXUv1L+2zAEFd19JWsO2R8WDnpNUz0h3PdjTR8uE=",
+      "scope": "industry-policy"
+    },
+    "responsible-ai": {
+      "authority": "Simulated Responsible-AI Reviewer",
+      "key_id": "did:key:z6Mkexx8ASYhsfqWmDtGMzxE4FMQP29zdqTdRUzH37AkuWa3",
+      "public_key": "B5spJoof5kAnRYtqThpsArjxBaHtRiihCuUuz1wzSYA=",
+      "scope": "responsible-ai-policy"
+    },
+    "state": {
+      "authority": "Simulated State Reviewer",
+      "key_id": "did:key:z6Mkg4xMxP8Lz4Xehd7aDBAhqYBL4k7HvFnGH8uetLJpu9u4",
+      "public_key": "GACZ9V9A/ZaU3aGUm8hl2k2QCLqGN3pUDSl2DJHJgds=",
+      "scope": "state-policy"
+    }
+  },
+  "witness": {
+    "key_id": "did:key:z6MkrY3kQb16tnBLadEYTm9F7pZL87rSGfmLwqc2YDWadwAH",
+    "public_key": "s4Y+ZJcaOU1G0BmUHDdAiNf9LuA0oUtHVcI9xtDf9wI="
+  }
+}

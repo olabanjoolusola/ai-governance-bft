@@ -1,0 +1,14 @@
+# Keep the existing Dockerfile's build context and behavior unchanged.
+.git
+.review-runtime
+.review-venv
+data
+results
+docs
+**/__pycache__
+**/*.pem
+**/*.key
+**/*.sqlite3*
+**/seen_requests.txt
+**/.DS_Store
+*.zip

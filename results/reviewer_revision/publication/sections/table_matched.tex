@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering\small
+\caption{\rev{Matched direct baselines and concurrent load: means and 95\% confidence intervals (five trials per condition).}}
+\label{tab:concurrency-results}
+\revisioncolor
+\setlength{\tabcolsep}{3.3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Profile} & \textbf{Clients} & \textbf{Commit count} & \shortstack[c]{\textbf{Commit/s}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{Mean ms}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{P95 ms}\\\textbf{[95\% CI]}} \\
+\midrule
+Issuer-only & 1 & 500/500 & 198.69 [170.99, 226.39] & 4.70 [4.00, 5.39] & 6.10 [4.65, 7.56] \\
+ & 10 & 500/500 & 236.55 [197.28, 275.83] & 36.26 [32.93, 39.59] & 145.79 [113.41, 178.16] \\
+ & 20 & 500/500 & 120.29 [84.91, 155.66] & 94.72 [69.73, 119.71] & 528.13 [269.90, 786.35] \\
+\addlinespace
+Equal 3/4 & 1 & 500/500 & 68.33 [66.20, 70.47] & 14.06 [13.64, 14.47] & 16.33 [14.26, 18.40] \\
+ & 10 & 500/500 & 62.37 [58.96, 65.77] & 156.08 [147.99, 164.17] & 224.24 [213.42, 235.07] \\
+ & 20 & 500/500 & 42.93 [40.19, 45.67] & 447.74 [419.20, 476.28] & 751.17 [678.90, 823.45] \\
+\addlinespace
+Mandatory 3/4 & 1 & 500/500 & 66.39 [63.40, 69.37] & 14.47 [13.80, 15.15] & 17.44 [15.83, 19.05] \\
+ & 10 & 500/500 & 59.65 [57.25, 62.05] & 163.18 [156.05, 170.31] & 242.15 [212.60, 271.71] \\
+ & 20 & 500/500 & 44.19 [40.07, 48.31] & 435.37 [391.60, 479.13] & 769.85 [592.70, 947.00] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

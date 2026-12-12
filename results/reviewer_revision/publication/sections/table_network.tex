@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering\small
+\caption{\rev{Controlled response delays under mandatory quorum: means and 95\% confidence intervals (five trials per condition).}}
+\label{tab:network-results}
+\revisioncolor
+\setlength{\tabcolsep}{3.3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Profile} & \textbf{Clients} & \textbf{Commit count} & \shortstack[c]{\textbf{Commit/s}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{Mean ms}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{P95 ms}\\\textbf{[95\% CI]}} \\
+\midrule
+No injected delay & 1 & 500/500 & 50.34 [48.33, 52.35] & 19.27 [18.47, 20.07] & 23.30 [21.29, 25.30] \\
+ & 5 & 500/500 & 60.05 [57.47, 62.63] & 81.68 [77.83, 85.54] & 113.61 [105.55, 121.68] \\
+ & 10 & 500/500 & 43.37 [41.10, 45.64] & 225.69 [213.48, 237.90] & 353.26 [316.31, 390.20] \\
+ & 20 & 500/500 & 31.66 [28.75, 34.57] & 609.96 [555.57, 664.34] & 1029.11 [885.63, 1172.59] \\
+\addlinespace
+National & 1 & 500/500 & 11.51 [11.20, 11.81] & 86.31 [83.94, 88.68] & 93.12 [89.47, 96.78] \\
+ & 5 & 500/500 & 40.86 [38.34, 43.39] & 120.14 [112.24, 128.04] & 156.75 [149.75, 163.75] \\
+ & 10 & 500/500 & 42.78 [40.19, 45.36] & 226.00 [210.77, 241.24] & 317.05 [300.23, 333.86] \\
+ & 20 & 499/500 & 26.00 [25.05, 26.96] & 744.81 [718.92, 770.70] & 1365.31 [1292.64, 1437.98] \\
+\addlinespace
+International & 1 & 500/500 & 3.84 [3.79, 3.89] & 259.69 [256.53, 262.86] & 273.84 [266.29, 281.39] \\
+ & 5 & 500/500 & 18.35 [18.18, 18.53] & 268.06 [266.62, 269.50] & 300.64 [291.41, 309.87] \\
+ & 10 & 500/500 & 30.48 [28.04, 32.91] & 314.59 [291.98, 337.20] & 425.42 [395.74, 455.10] \\
+ & 20 & 500/500 & 28.65 [26.80, 30.49] & 657.38 [626.22, 688.54] & 967.75 [902.97, 1032.53] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,9 @@
+profile,case,expected,observed,matched,approvals,rejections
+equal-quorum,trained_model_documentation,approved,approved,True,federal;industry;responsible-ai;state,
+equal-quorum,recomputed_poor_model_validation,approved,approved,True,federal;responsible-ai;state,industry
+equal-quorum,wrong_deployment_bytes,HTTP 400,HTTP 400,True,,
+equal-quorum,legal_documentation_negative,approved,approved,True,industry;responsible-ai;state,federal
+mandatory-quorum,trained_model_documentation,approved,approved,True,federal;industry;responsible-ai;state,
+mandatory-quorum,recomputed_poor_model_validation,approved,approved,True,federal;responsible-ai;state,industry
+mandatory-quorum,wrong_deployment_bytes,HTTP 400,HTTP 400,True,,
+mandatory-quorum,legal_documentation_negative,rejected,rejected,True,industry;responsible-ai;state,federal

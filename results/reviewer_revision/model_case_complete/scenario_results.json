@@ -1,0 +1,161 @@
+[
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "trained_model_documentation",
+    "expected": "approved",
+    "matched": true,
+    "observed": "approved",
+    "profile": "equal-quorum",
+    "rejections": []
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "recomputed_poor_model_validation",
+    "expected": "approved",
+    "matched": true,
+    "observed": "approved",
+    "profile": "equal-quorum",
+    "rejections": [
+      "industry"
+    ]
+  },
+  {
+    "approvals": [],
+    "case": "wrong_deployment_bytes",
+    "expected": "HTTP 400",
+    "matched": true,
+    "observed": "HTTP 400",
+    "profile": "equal-quorum",
+    "rejections": []
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "legal_documentation_negative",
+    "expected": "approved",
+    "matched": true,
+    "observed": "approved",
+    "profile": "equal-quorum",
+    "rejections": [
+      "federal"
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "trained_model_documentation",
+    "expected": "approved",
+    "matched": true,
+    "observed": "approved",
+    "profile": "mandatory-quorum",
+    "rejections": []
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "recomputed_poor_model_validation",
+    "expected": "approved",
+    "matched": true,
+    "observed": "approved",
+    "profile": "mandatory-quorum",
+    "rejections": [
+      "industry"
+    ]
+  },
+  {
+    "approvals": [],
+    "case": "wrong_deployment_bytes",
+    "expected": "HTTP 400",
+    "matched": true,
+    "observed": "HTTP 400",
+    "profile": "mandatory-quorum",
+    "rejections": []
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "legal_documentation_negative",
+    "expected": "rejected",
+    "matched": true,
+    "observed": "rejected",
+    "profile": "mandatory-quorum",
+    "rejections": [
+      "federal"
+    ]
+  },
+  {
+    "approvals": [
+      "federal",
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "trained_model_documentation",
+    "expected": "approved",
+    "matched": true,
+    "observed": "approved",
+    "profile": "all-required",
+    "rejections": []
+  },
+  {
+    "approvals": [
+      "federal",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "recomputed_poor_model_validation",
+    "expected": "rejected",
+    "matched": true,
+    "observed": "rejected",
+    "profile": "all-required",
+    "rejections": [
+      "industry"
+    ]
+  },
+  {
+    "approvals": [],
+    "case": "wrong_deployment_bytes",
+    "expected": "HTTP 400",
+    "matched": true,
+    "observed": "HTTP 400",
+    "profile": "all-required",
+    "rejections": []
+  },
+  {
+    "approvals": [
+      "industry",
+      "responsible-ai",
+      "state"
+    ],
+    "case": "legal_documentation_negative",
+    "expected": "rejected",
+    "matched": true,
+    "observed": "rejected",
+    "profile": "all-required",
+    "rejections": [
+      "federal"
+    ]
+  }
+]

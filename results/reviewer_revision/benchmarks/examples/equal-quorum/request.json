@@ -1,0 +1,45 @@
+{
+  "artifact_b64": "eyJiaWFzX3BwbSI6NTAwMDAsImZvcm1hdCI6InRveS1mcm96ZW4tbGluZWFyLW1vZGVsIiwid2VpZ2h0c19wcG0iOlsyMDAwMDAsLTM1MDAwMCw0MjUwMDBdfQ==",
+  "evidence_b64": {
+    "dataset_statement": "eyJkYXRhX3Byb3ZlbmFuY2VfZG9jdW1lbnRlZCI6dHJ1ZSwicHJpdmFjeV9yZXZpZXdfZG9jdW1lbnRlZCI6dHJ1ZX0=",
+    "legal_review": "eyJsZWdhbF9iYXNpc19kb2N1bWVudGVkIjp0cnVlLCJyaXNrX21hbmFnZW1lbnRfZG9jdW1lbnRlZCI6dHJ1ZX0=",
+    "model_card": "eyJpbnRlbmRlZF91c2VfZG9jdW1lbnRlZCI6dHJ1ZX0=",
+    "responsible_ai_report": "eyJmYWlybmVzc19nYXBfcHBtIjo0MDAwMCwiaHVtYW5fb3ZlcnNpZ2h0X2RvY3VtZW50ZWQiOnRydWV9",
+    "validation_report": "eyJhY2N1cmFjeV9wcG0iOjkyMDAwMCwicm9idXN0bmVzc190ZXN0X2RvY3VtZW50ZWQiOnRydWV9"
+  },
+  "ledger_id": "urn:uuid:68728137-5236-49a0-8af8-3f1775718c67",
+  "model_record": {
+    "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+    "evidence": {
+      "dataset_statement": {
+        "sha256": "a312e46641b95baa5fc4d27d069fe1ed5e646bb843949f694033a6595b094ebd",
+        "uri": "urn:synthetic-evidence:dataset_statement"
+      },
+      "legal_review": {
+        "sha256": "456d064929434a6be5b68bc05429ff97d2c57055eef6d333dbafcb18dc6916b6",
+        "uri": "urn:synthetic-evidence:legal_review"
+      },
+      "model_card": {
+        "sha256": "8b72853bc29139ecc41434fc00a9f9861519eccae992fc0c6e342e9cbed72917",
+        "uri": "urn:synthetic-evidence:model_card"
+      },
+      "responsible_ai_report": {
+        "sha256": "c78e3d7d194ac90c805ff43d0f17ddd750ef37b3224cfcecb922bc31c5c7a19e",
+        "uri": "urn:synthetic-evidence:responsible_ai_report"
+      },
+      "validation_report": {
+        "sha256": "928cf2326c61cf8ebd8a6022fe527d1cc833d6a6da013b13eeb3bdfd5f47a7ae",
+        "uri": "urn:synthetic-evidence:validation_report"
+      }
+    },
+    "intended_use": "Synthetic credit-risk score demonstration",
+    "model_id": "demo-credit-model",
+    "risk_class": "high",
+    "version": "1.0.0"
+  },
+  "policy_hash": "ffccf0e4ab56e51b88cddc733158c1ba84981ca93e8355fb174ab508d17ddf4c",
+  "policy_id": "AI-GOV-DEMO",
+  "policy_version": "2026.2",
+  "record_hash": "af2f1b6e4679f063fba22405cec1a27c5d38dd04da114f032030b531f45e74bb",
+  "request_id": "direct-equal-quorum-c1-r1-0000"
+}

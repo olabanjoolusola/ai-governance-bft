@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Matched issuer-only and multi-reviewer baselines: mean and 95\% confidence interval across five runs.}
+\label{tab:revision-matched-baseline}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & Clients & Commit count & Commit/s [95\% CI] & Mean latency (ms) [95\% CI] \\
+\hline
+equal quorum & 1 & 500/500 & 68.33 [66.20, 70.47] & 14.06 [13.64, 14.47] \\
+equal quorum & 10 & 500/500 & 62.37 [58.96, 65.77] & 156.08 [147.99, 164.17] \\
+equal quorum & 20 & 500/500 & 42.93 [40.19, 45.67] & 447.74 [419.20, 476.28] \\
+issuer only & 1 & 500/500 & 198.69 [170.99, 226.39] & 4.70 [4.00, 5.39] \\
+issuer only & 10 & 500/500 & 236.55 [197.28, 275.83] & 36.26 [32.93, 39.59] \\
+issuer only & 20 & 500/500 & 120.29 [84.91, 155.66] & 94.72 [69.73, 119.71] \\
+mandatory quorum & 1 & 500/500 & 66.39 [63.40, 69.37] & 14.47 [13.80, 15.15] \\
+mandatory quorum & 10 & 500/500 & 59.65 [57.25, 62.05] & 163.18 [156.05, 170.31] \\
+mandatory quorum & 20 & 500/500 & 44.19 [40.07, 48.31] & 435.37 [391.60, 479.13] \\
+\hline
+\end{tabular}}
+\end{table}

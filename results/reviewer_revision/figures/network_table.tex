@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Concurrent controlled-network response-delay profiles: mean and 95\% confidence interval across five runs.}
+\label{tab:revision-network}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & Clients & Commit count & Commit/s [95\% CI] & Mean latency (ms) [95\% CI] \\
+\hline
+international & 1 & 500/500 & 3.84 [3.79, 3.89] & 259.69 [256.53, 262.86] \\
+international & 5 & 500/500 & 18.35 [18.18, 18.53] & 268.06 [266.62, 269.50] \\
+international & 10 & 500/500 & 30.48 [28.04, 32.91] & 314.59 [291.98, 337.20] \\
+international & 20 & 500/500 & 28.65 [26.80, 30.49] & 657.38 [626.22, 688.54] \\
+national & 1 & 500/500 & 11.51 [11.20, 11.81] & 86.31 [83.94, 88.68] \\
+national & 5 & 500/500 & 40.86 [38.34, 43.39] & 120.14 [112.24, 128.04] \\
+national & 10 & 500/500 & 42.78 [40.19, 45.36] & 226.00 [210.77, 241.24] \\
+national & 20 & 499/500 & 26.00 [25.05, 26.96] & 744.81 [718.92, 770.70] \\
+proxy local & 1 & 500/500 & 50.34 [48.33, 52.35] & 19.27 [18.47, 20.07] \\
+proxy local & 5 & 500/500 & 60.05 [57.47, 62.63] & 81.68 [77.83, 85.54] \\
+proxy local & 10 & 500/500 & 43.37 [41.10, 45.64] & 225.69 [213.48, 237.90] \\
+proxy local & 20 & 500/500 & 31.66 [28.75, 34.57] & 609.96 [555.57, 664.34] \\
+\hline
+\end{tabular}}
+\end{table}

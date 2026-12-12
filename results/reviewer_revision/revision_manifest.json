@@ -1,0 +1,4387 @@
+{
+  "adversarial": {
+    "all_matched_expected": true,
+    "cross_runtime_node": true,
+    "interpretation": "Expected outcomes include genuine uncovered limitations, not a claim that every attack is prevented.",
+    "matched_expected": 53,
+    "tests": 53
+  },
+  "benchmark": {
+    "anchored_blocks": 11809,
+    "audit_wall_seconds": 54.763066722000076,
+    "canonical_block_bytes_total": 10044365,
+    "canonical_credential_bytes_total": 78666131,
+    "committed": 11809,
+    "credential_links_verified": 11809,
+    "credentials_independently_verified": 11809,
+    "errors": [],
+    "pending": 1691,
+    "rejected": 0,
+    "requests": 13500,
+    "scope": "Saved synthetic artifacts, each trial's preserved public trust and policy, and reconstructed deterministic submissions; no private keys.",
+    "signed_checkpoints_verified": 120,
+    "trials": 135,
+    "unique_ledger_ids": 135,
+    "valid": true
+  },
+  "docker_validation": {
+    "deployment_checks_passed": 52,
+    "environment": {
+      "compose": "Docker Compose version v5.4.0",
+      "docker_desktop": "Docker Desktop 4.88.1 (237512)",
+      "engine": "29.7.2",
+      "host_os": "Darwin 25.6.0 arm64",
+      "image_architecture": "arm64",
+      "image_id": "sha256:d6e4d793a6ef07e505e5b20794fbc5594210f40a43f75ce0c3418f8b2d285e0b",
+      "image_os": "linux",
+      "recorded_utc_start": "Sat Dec 12 04:29:02 UTC 2026",
+      "resources": "Server=29.7.2 OS=linux Architecture=aarch64 CPUs=10 MemoryBytes=8319504384"
+    },
+    "source_archive_sha256": "ac33ee8ba1b6fbe91a1780ae0d08ce5274d8ea5658e1925bf603ecb281d3af43",
+    "status": "PASS",
+    "unit_tests_passed": 23,
+    "verified_checkpoint_count": 3,
+    "verified_credentials": 25,
+    "verified_endorsement_signatures_in_final_credentials": 99,
+    "verified_manifest_entries": 64
+  },
+  "files": [
+    {
+      "path": "DOCKER_EVIDENCE_README.md",
+      "sha256": "be33bc40296dc666cc629cc85e968e4eee3187677a1628a2f005065ea69fde3a",
+      "size_bytes": 5750
+    },
+    {
+      "path": "Dockerfile.reviewer",
+      "sha256": "3474ee430be25b5a1a36f6857e052aed4084aa5c44cde1a01e3f20294dd007a2",
+      "size_bytes": 427
+    },
+    {
+      "path": "Dockerfile.reviewer.dockerignore",
+      "sha256": "52cd94f92513231907bb68281b40d21060d385909aeb963dd98dfd27da62f276",
+      "size_bytes": 210
+    },
+    {
+      "path": "REVIEWER_START_HERE.md",
+      "sha256": "a451fbd5a6c6ecc2db1ded9e6e9930c4b2404f8eefaa39e8850c3dd83097044f",
+      "size_bytes": 4062
+    },
+    {
+      "path": "docker-compose.reviewer.yml",
+      "sha256": "ed94acad5a543c2b666a77a8fe580cb727339f4484bc7d3535232a7d0c0d5681",
+      "size_bytes": 2973
+    },
+    {
+      "path": "docs/REVIEWER_REVISION.md",
+      "sha256": "90dc8df7b2b6c716c387ae1f8c6dabfb6ee5479ca44119703509f3c990521408",
+      "size_bytes": 23416
+    },
+    {
+      "path": "experiments/reviewer_publication/generate_figures.py",
+      "sha256": "3909c5f6a5dfec06350555f79780f4aa2f4f9eaef7478b35cf262aa1f54925e4",
+      "size_bytes": 9619
+    },
+    {
+      "path": "experiments/reviewer_publication/generate_tables.py",
+      "sha256": "439438cdb9afe1d5cb45e614b228a1e7a12fff4e1cfa91df06949eb88de76547",
+      "size_bytes": 4953
+    },
+    {
+      "path": "requirements-reviewer-analysis.txt",
+      "sha256": "1bdcad6abeb4a903c661ee2f95171f7ddc73fd953e8490311f261bbe4c1d14ae",
+      "size_bytes": 98
+    },
+    {
+      "path": "requirements-reviewer.txt",
+      "sha256": "f81ab03ef4d8edb07540bc4aee36cb8793b341dfb79ad3ab398a8bbb6521fbc5",
+      "size_bytes": 102
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/adversarial_results.csv",
+      "sha256": "a4842fb6158b1e341b2490a9971fc1c1a90034af3615403f97aec96da6ea8eca",
+      "size_bytes": 3894
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/adversarial_results.json",
+      "sha256": "1e2bed24ae96f957040c4cc2a6164a1eb3b91768ede03f659b0e4a1529437a85",
+      "size_bytes": 22308
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/coordinator_forgery_example.json",
+      "sha256": "b48d6389da6d10346a95d87d7c235d5560cc6a5a9161363645c48eea35e17264",
+      "size_bytes": 10141
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/equivocation_evidence.json",
+      "sha256": "d0ec90ef8dc8c454b96b0a1420390982306ef902537b852d1b99af671c0b5e5f",
+      "size_bytes": 6482
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/fully_rehashed_ledger.json",
+      "sha256": "14b3137a7e883072865d1b49eeaeaa7d6bafff60e20fa013eca1213b5e3e0365",
+      "size_bytes": 3873
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/ledger.json",
+      "sha256": "feed7049dca1eae876324507cc27cffb7c1d7279e24ea385ae453f380084f202",
+      "size_bytes": 47056
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/positive_credential.json",
+      "sha256": "ea4f42ecf461f4101c237b3b29ec37681cd2c51b3d7522d1e8e6c5e06d0d58c5",
+      "size_bytes": 10141
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/positive_request.json",
+      "sha256": "a3e01b2910c82aee2eec1f874244eccb6ac5d731b25386ff6cb85aad1fdb82f0",
+      "size_bytes": 2201
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/public_trust.json",
+      "sha256": "6c68fc9ce562e212faf1f6b313e076533d7cf345545e60e2683d4b3fcf94e69c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/summary.json",
+      "sha256": "3d286d248e27aad0cd6c53a4910c8bb12e0792613dfd93e4ab0180f0e1440b07",
+      "size_bytes": 230
+    },
+    {
+      "path": "results/reviewer_revision/adversarial/witness_checkpoint.json",
+      "sha256": "d49d976cd4697a3b651214fd7c1c470d53abfaaff8938c1ecb0dd6e090a3a39b",
+      "size_bytes": 447
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/benchmark_aggregate.csv",
+      "sha256": "3a1a30291f574a236f1a15921578e39e8cea0b06035dde8995847929927cf7fc",
+      "size_bytes": 16771
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/benchmark_aggregate.json",
+      "sha256": "190740f7a74b77aca434c8921e101fceec3169b83659984e7b32105ad91a2b5e",
+      "size_bytes": 58614
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/benchmark_raw.csv",
+      "sha256": "08351a8bd8cf316202d1839700d7489c29b5b25303faf6a77a0bad56938cb332",
+      "size_bytes": 2072625
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/benchmark_runs.csv",
+      "sha256": "cfd4f4bc268d4b6ca93969ea8e8f16993d7acdc834f286709ef018b6517d6490",
+      "size_bytes": 42474
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/environment.json",
+      "sha256": "df650beb871b8ab947e8baee9b8738ced866954d1287a7961f533fcaf05baf92",
+      "size_bytes": 10070
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/equal-quorum/checkpoint.json",
+      "sha256": "d3585444a0b5bc7766a7696a5159545f5617446dde86cb0863e2a6b81a580539",
+      "size_bytes": 448
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/equal-quorum/credential.json",
+      "sha256": "563225cde4973b560a9b763bc8e5140497d136071a22001883aeb840744b5b45",
+      "size_bytes": 10175
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/equal-quorum/ledger.json",
+      "sha256": "9728dafa0decf09ad09805a07160b19bb8b34972d2b0e7a743c8e5cbc0d00c15",
+      "size_bytes": 97411
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/equal-quorum/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/equal-quorum/request.json",
+      "sha256": "75a465df6c72943aedb6d0a15bac3be133c4ec2dfe900994824b6a18539af489",
+      "size_bytes": 2217
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/equal-quorum/trust.json",
+      "sha256": "24c3f5a99c3ee5d5e608ac11d84478ee1334053d6015f278fbcaa41b3e9ce2b2",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/issuer-only/checkpoint.json",
+      "sha256": "f1bf9bab7db20ae5b1fe23d41ddc1a544e92576cea6d4dc8ba16107a818723d2",
+      "size_bytes": 448
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/issuer-only/credential.json",
+      "sha256": "60a57b16afdfd4fa44ee46eba104fb90f1689d3612766766d15b3707ef4d5b7e",
+      "size_bytes": 5612
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/issuer-only/ledger.json",
+      "sha256": "ae0603bce2a7c8514a0762c04376e5caf381aa096a16b95be3458c9a5d339262",
+      "size_bytes": 97211
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/issuer-only/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/issuer-only/request.json",
+      "sha256": "80583d3478dfff8bf720f461843d76cc884254ca4939773edb0c2e7864d3cd9f",
+      "size_bytes": 2216
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/issuer-only/trust.json",
+      "sha256": "555e19b01a9c6bca3436f60e5e6a8f4cc6078d2b6bbe4a8be702e1dd17a59824",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/mandatory-quorum/checkpoint.json",
+      "sha256": "20c3655739a4d235665f06a625ebfb87c6bd895cffa4a6787eadd516e1379bd7",
+      "size_bytes": 448
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/mandatory-quorum/credential.json",
+      "sha256": "a9e33be66ff507b1ffed4f8d4f6d6a851027ded2efa06c6b0a45375ec8c4ab70",
+      "size_bytes": 10241
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/mandatory-quorum/ledger.json",
+      "sha256": "8b9c0455dd20b9084c9752648680f6df269de849798d092956b0017bd351bfaf",
+      "size_bytes": 98211
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/mandatory-quorum/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/mandatory-quorum/request.json",
+      "sha256": "5b6cf6bf1efc95ad46856dc2f7201f841133dcaeb28e01e5551d2a8d7b66b293",
+      "size_bytes": 2221
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/examples/mandatory-quorum/trust.json",
+      "sha256": "59097c46cbb72f9655c71aed8e4100b82d2c92bcf5e18e2b0a1b85b196444525",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/partial_aggregate.json",
+      "sha256": "190740f7a74b77aca434c8921e101fceec3169b83659984e7b32105ad91a2b5e",
+      "size_bytes": 58614
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r1/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r1/public_artifacts.json.gz",
+      "sha256": "a16b4d4ec3d9b10a48cc57d07482e3534c34c3198e065705a6c51d7f5bef38a2",
+      "size_bytes": 83939
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r1/requests.csv",
+      "sha256": "0d8aa79418fcc91762ff05c5e2e12daec14cd468cf6868f3deeea8b696047c24",
+      "size_bytes": 15131
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r1/summary.json",
+      "sha256": "b8d6eb8366af9bc5cd37c41c4805beb9dd9fc9523d5ef9c3f6e3f7c9568183ca",
+      "size_bytes": 969
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r1/trust.json",
+      "sha256": "24c3f5a99c3ee5d5e608ac11d84478ee1334053d6015f278fbcaa41b3e9ce2b2",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r2/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r2/public_artifacts.json.gz",
+      "sha256": "1d2fe4990cac97d70bf3fab53a9cfa5e1ace322ec067fb28594b9368e4fcef02",
+      "size_bytes": 83922
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r2/requests.csv",
+      "sha256": "335b6b0f9acc80122eb9577503d619610186eb52a9dd16f43a4bbbacbf38a217",
+      "size_bytes": 15139
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r2/summary.json",
+      "sha256": "f672acafd7f9c4d1a58eeb6accb537c9f88608517899c2f0c9bfc50ffc21bc23",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r2/trust.json",
+      "sha256": "b35b2b0462e043f2e9883c656cb41cec6409587760cd902cfb7944ff2149f103",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r3/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r3/public_artifacts.json.gz",
+      "sha256": "0c54f4eccd7c0693f75c97fda4d804c01fdc4f1d0b136958b66912c6c6fce50a",
+      "size_bytes": 83858
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r3/requests.csv",
+      "sha256": "a4d1bc6fabb6ba9b7a727c0c86d719e6ef7410cb74bde0629af0b47019b291e4",
+      "size_bytes": 15140
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r3/summary.json",
+      "sha256": "08c57b8e24d0e92688846b6f3d231cbd273bfe7e49550a0f2d5e3ffae06f5e68",
+      "size_bytes": 967
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r3/trust.json",
+      "sha256": "40da77bbd4962f10e95de76ab89b2fa945b0699a2dc49f46431714a8a42ff06e",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r4/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r4/public_artifacts.json.gz",
+      "sha256": "9a575b0ae58e107e995d5b57f6c6305917df4186797a67006f6ca9b23eb93e8d",
+      "size_bytes": 83955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r4/requests.csv",
+      "sha256": "8e43fa41f41b8db32008ecbd10eb5f70934bc112d47979a3d70d6f8254914868",
+      "size_bytes": 15132
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r4/summary.json",
+      "sha256": "60892edfaddef70de07df11554df9563a76e148d5821b8eacc4c8884e318ae58",
+      "size_bytes": 968
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r4/trust.json",
+      "sha256": "51223b459f74ff01e6ba4aead7734a3b07e0e16575b6309dee0a4986032dbb81",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r5/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r5/public_artifacts.json.gz",
+      "sha256": "983178d07bfad1fe4849768bde38739b480ef3de0e4f205cd360afae6fcdcb58",
+      "size_bytes": 83901
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r5/requests.csv",
+      "sha256": "79eb22fba5cc93a84603d4577b879d93b367a6656a4c2b04668b5181783ba3b1",
+      "size_bytes": 15131
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r5/summary.json",
+      "sha256": "bfb921853e643d42fcd27b7b49d26583c005d503040c294d7a2324873f806566",
+      "size_bytes": 972
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c1-r5/trust.json",
+      "sha256": "b4ebfe4680da2d1594fbd21165256c2ce55e6004782181da0616039ed1cfc998",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r1/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r1/public_artifacts.json.gz",
+      "sha256": "b321e3244be0debddfc970affc0cd211d73753d0ad98d711670d704b6f826067",
+      "size_bytes": 83906
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r1/requests.csv",
+      "sha256": "82133f7d0d531c8274868fa2d00a8570eec16df24ea1584472da28945180fda2",
+      "size_bytes": 15425
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r1/summary.json",
+      "sha256": "892898c2b2d469dd35f412857e429656601ecfd90ec1bbe8db158c4f8f0aa2d7",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r1/trust.json",
+      "sha256": "be53ea725d85ee1cf725e2ae299a8780822cc38fd8d89a62469a5792358edbf8",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r2/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r2/public_artifacts.json.gz",
+      "sha256": "94e564af3128db6c84cf4e4eb43c15e5dfdaef3444cb75d36611d71589ed8b1e",
+      "size_bytes": 83970
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r2/requests.csv",
+      "sha256": "55ed7936ff238bbd9b35ef5900c7d557830246d5d0468b0deb196b7a41b7a333",
+      "size_bytes": 15433
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r2/summary.json",
+      "sha256": "4b65f72aad24288ffa0bafee7396c46300fca216e83980f0359bb02622f589cd",
+      "size_bytes": 973
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r2/trust.json",
+      "sha256": "c31289ada0b23fc0186a68f1af3736cdd7a401064d553540a9e5297ead792915",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r3/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r3/public_artifacts.json.gz",
+      "sha256": "fd46174ee85f8415184dd42c9d019bf864ff0e18b84ee3e5bf1614b3f22fb42f",
+      "size_bytes": 83943
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r3/requests.csv",
+      "sha256": "28e4b5e0ae04f54719ed58a109dff9fd5adf89882e3d234b61a4c138c728e4ec",
+      "size_bytes": 15424
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r3/summary.json",
+      "sha256": "b876730f66e9f7064d20c466524518511224668fc71b39451471ac2b60ea5a0a",
+      "size_bytes": 973
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r3/trust.json",
+      "sha256": "167c935b80ba72f0a0f4e3e0ce95257f815f1c25caf64551c0f16d152ba53ed3",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r4/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r4/public_artifacts.json.gz",
+      "sha256": "0039dbeb58506166e88f6a4324d3fe27e7c056ca3410a0da5c646fc03ba2856e",
+      "size_bytes": 83910
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r4/requests.csv",
+      "sha256": "ae3042580bb40a553159e59eaf2a115ef141691b200fab161e86a5415b5c0fa5",
+      "size_bytes": 15427
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r4/summary.json",
+      "sha256": "84d5e64da3a314ca87b2b6db98c367f937e8176c3a3cdb780605034caed6dab2",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r4/trust.json",
+      "sha256": "88ece7164c1e46e4e4005895ba648c70f029d7a962484ceb92e6b58dfb462f9f",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r5/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r5/public_artifacts.json.gz",
+      "sha256": "168113e00ea38e6759777eb1281f002cbb854300029fc9859836455312791f0c",
+      "size_bytes": 83932
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r5/requests.csv",
+      "sha256": "afc1a7c2952e7a4ef35fa1165817ee5245347d1b02584f130f02a5d6640e4586",
+      "size_bytes": 15418
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r5/summary.json",
+      "sha256": "5efd2b2bfebb28c74606b8c0c581a41695dbd4a6934ab7edf5e2aaec3b72ecf2",
+      "size_bytes": 969
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c10-r5/trust.json",
+      "sha256": "f8eb0ab9aebd98f6a31819024a83c7a4d390b21c625b53fe384cb83f0ea7f478",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r1/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r1/public_artifacts.json.gz",
+      "sha256": "ef803d18cb0f9dd7378de369e96ed1bfcb0b77a2886be4fdebfe4e980f4d3c20",
+      "size_bytes": 83981
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r1/requests.csv",
+      "sha256": "f0110413fef4d3bbabdb44a495fcaf4e5a583f8af6d88f5b990a42533bda7c74",
+      "size_bytes": 15383
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r1/summary.json",
+      "sha256": "9a9fb3e88509af6b25459b8102aa9c5e454e03dbad8bdb107626602ea3fd6d89",
+      "size_bytes": 973
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r1/trust.json",
+      "sha256": "304699db4aefc985c7a9c3e875a41c6a97a59ce4276f507e3531a62eb3741be1",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r2/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r2/public_artifacts.json.gz",
+      "sha256": "50f866a05e65cd0b19ba7fc549d5ae40952f2692cd2a7ff9f0235afa6ec47630",
+      "size_bytes": 84007
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r2/requests.csv",
+      "sha256": "efbb9b7752d2b07e0572340d7425ce57e7e49b7f032a1517eeb0443a8e594950",
+      "size_bytes": 15393
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r2/summary.json",
+      "sha256": "d92b359335acd87cd66c3894fd55f9b6e002aab06821e16350555c25cb1c420c",
+      "size_bytes": 970
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r2/trust.json",
+      "sha256": "cd9a9019c21464369b7f1363448b6333d871235c554d23d3be46891fd3c07f97",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r3/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r3/public_artifacts.json.gz",
+      "sha256": "0b40931fcde6664c8e68083fdc25dbad7de7522efbdda8659ebba0a863744497",
+      "size_bytes": 83947
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r3/requests.csv",
+      "sha256": "195da89f58bb93d6acad037229b644190cc592b4b70fd9d4ba197ce19191ede6",
+      "size_bytes": 15395
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r3/summary.json",
+      "sha256": "251465dfe4e2e5f3f49019a6f032fc87b8482dbdaedb407c58c354fd8d36f02e",
+      "size_bytes": 970
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r3/trust.json",
+      "sha256": "f479ced8592b53fe748fc1755e48a5b5d05c5b4f296db503f05e7cb9ef634260",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r4/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r4/public_artifacts.json.gz",
+      "sha256": "6560711097503bfa0c7bc2f03909bff58b27400ba6f7b582ca077e1c1d81e596",
+      "size_bytes": 84059
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r4/requests.csv",
+      "sha256": "1f6ac5738d45f2e8a20b4c69dc3c89600b63d177f8f83a0988a79b2de5414bf6",
+      "size_bytes": 15379
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r4/summary.json",
+      "sha256": "114a7e52b18bf7ffac23c1820f0547ebaa1d043f0f36c90efa4f1fe6082052b1",
+      "size_bytes": 972
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r4/trust.json",
+      "sha256": "45381ffa3d3bcd7b9379062d057a8de2126d8cce76ad3d4e6fec8e9867043310",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r5/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r5/public_artifacts.json.gz",
+      "sha256": "0299ae646bce6e0c79d007253ae24fda33136462c9172dc7ff1fe1850b25d53c",
+      "size_bytes": 83916
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r5/requests.csv",
+      "sha256": "eff5941054205c239a33fdb3b8eb94b909ff777f3b78fcfab765790817ec3f54",
+      "size_bytes": 15389
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r5/summary.json",
+      "sha256": "5f6bc422e93472778cf59bc619c2a3407d8456d541b6f7724db6a91c0c593906",
+      "size_bytes": 967
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-equal-quorum-c20-r5/trust.json",
+      "sha256": "4ac7d6d3c51cc880794a7b874ded393ae9bf33de65ebb41a346919f87f204f42",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r1/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r1/public_artifacts.json.gz",
+      "sha256": "e525b7c9ccd65a28490abfb808315fa977d2ab0dd10a8c053ca97eab6c9a03b5",
+      "size_bytes": 33162
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r1/requests.csv",
+      "sha256": "ea0cea466025d4ece9feda673af3d2ddd7e27a4e9bc28e423f5d00fabd268db4",
+      "size_bytes": 14055
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r1/summary.json",
+      "sha256": "ade196f2856c0c3d6f09d9d846268fce7388f5d249b49b8a88cedb04ba4b1101",
+      "size_bytes": 964
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r1/trust.json",
+      "sha256": "555e19b01a9c6bca3436f60e5e6a8f4cc6078d2b6bbe4a8be702e1dd17a59824",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r2/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r2/public_artifacts.json.gz",
+      "sha256": "3e9cd5e8f0d10b90c71b9c6caeda06a1c8746ac1e5e92faf5d10d71c2efe6375",
+      "size_bytes": 33114
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r2/requests.csv",
+      "sha256": "79e629879efae4d0e25a9bd259d4458e478d70ee6bcab96f4bb5326f80232c37",
+      "size_bytes": 14089
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r2/summary.json",
+      "sha256": "c20a232a7bc765b28d03b73fc48c064ff77a6b3c2f61ab06d24be1a53ec207a4",
+      "size_bytes": 972
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r2/trust.json",
+      "sha256": "4c5f0d42aa3cf4d7b3068525028ae6b81dde9809271879c89ed1defa60281b63",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r3/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r3/public_artifacts.json.gz",
+      "sha256": "db41643c49db316f1f46519c477b00ca0cd1d09f20ac65365fafd916000e28e0",
+      "size_bytes": 33120
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r3/requests.csv",
+      "sha256": "51bfaf6dc592b30d9b094f19131ff6864579d75a10eb39338a28528dd1f84add",
+      "size_bytes": 14065
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r3/summary.json",
+      "sha256": "869a5ba79b7878ca73d8a4052f9c9c0baeff4bff899c05e7f96387cfc2a8391c",
+      "size_bytes": 967
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r3/trust.json",
+      "sha256": "6eab3fce391e72e941b2e1fa7ae7c5ad70fd45a80bbe95ed97da53fdb9ae9d5c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r4/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r4/public_artifacts.json.gz",
+      "sha256": "76b1373487e68e423881d250a48228280a3fadb20106d2b99ac0d8b5a6d9b4ae",
+      "size_bytes": 33087
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r4/requests.csv",
+      "sha256": "74c1f5fd5cfc048020acc04adbb046dbed9ccca510eb175d34e1ddecdb0b912c",
+      "size_bytes": 14057
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r4/summary.json",
+      "sha256": "9e9598d7410ab2fb31bcb35b7297c448e357ba055c90c128068bf267bd5fb7b3",
+      "size_bytes": 967
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r4/trust.json",
+      "sha256": "602cfdb9786112ea3f40df15fc535e449ec0579ef8480e88ee53159ee55262c8",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r5/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r5/public_artifacts.json.gz",
+      "sha256": "a99f86b964e4369138ff4940180d79ea3b8148d9874453681e94930ec3f3ad0e",
+      "size_bytes": 33157
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r5/requests.csv",
+      "sha256": "5d18dc42caae120187c43eb3a9dc26137330de0949893dc47689ed5bccb7a3fb",
+      "size_bytes": 14507
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r5/summary.json",
+      "sha256": "a82427bfad68174aedf6cf5e2f5777ff5996fba63683352220fbc4e1009d4b5d",
+      "size_bytes": 1007
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c1-r5/trust.json",
+      "sha256": "3a20a6f153dce5e4e923ed40fda3ba141220ad3ec4b8a1dd9c49c0c69555d64c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r1/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r1/public_artifacts.json.gz",
+      "sha256": "f60f0169348bbe4fb192ae404427f876c29433748b1b4e3cd073e07fe698e9ab",
+      "size_bytes": 33125
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r1/requests.csv",
+      "sha256": "f80caac2653f765e9866a1f1a9759788520def5b478aa47b6565a100911c4903",
+      "size_bytes": 14388
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r1/summary.json",
+      "sha256": "56d4b6517de6deb9bccf8c9e98bf2fd8231eb2a2f668e412c7a8d8e588e4c092",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r1/trust.json",
+      "sha256": "bcfca32b9027562a9ba228f41099dc23af1d6dea569878809a2baa381e1d892d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r2/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r2/public_artifacts.json.gz",
+      "sha256": "9060ccef813b232a95b15070b96c7ac717ffe921f3791c89042f7e61f505c1a1",
+      "size_bytes": 33194
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r2/requests.csv",
+      "sha256": "3a4ac1a28744d7dd8426a4e5fb0f22f207e32e0f5c66f0d6aced9bb08a718a87",
+      "size_bytes": 14392
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r2/summary.json",
+      "sha256": "8d423fa185a7fa926c4c612a6a649f3f2fdc561c77c7ee0cc8370083d110611c",
+      "size_bytes": 970
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r2/trust.json",
+      "sha256": "56c4668af57a973dcc5c9006269d084d1a7b188e88124f8d0d4c4206d0d63390",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r3/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r3/public_artifacts.json.gz",
+      "sha256": "e28395dcd54ae9091fe2d2125589b8c6d8caaa0afcd32659afeb571ab975c5f5",
+      "size_bytes": 33183
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r3/requests.csv",
+      "sha256": "01bc83f3c240b6724dfd47aba106a30edc26bd073bcb8891b5dabc946eadb31d",
+      "size_bytes": 14376
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r3/summary.json",
+      "sha256": "e301415321d36fe075c318462f67d66b6fec6fde073063decf992a7f56b07cae",
+      "size_bytes": 973
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r3/trust.json",
+      "sha256": "14f64bacc14846ce7a1ead427fe51b418cbbfafa41cce2d9d712be7151344a7a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r4/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r4/public_artifacts.json.gz",
+      "sha256": "971085bc86fdb098ddd31c5056446806a784f2c985b17b26c4ffa8cbc68dfd34",
+      "size_bytes": 33144
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r4/requests.csv",
+      "sha256": "f006cba1c412df02c6891f6a47e7bae82b745a2d13c5cf0126893f08eff2c7c0",
+      "size_bytes": 14387
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r4/summary.json",
+      "sha256": "df9ce10278421664db1203ed52697974a4cf9fbc80eed6b2358b73d99c197d4a",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r4/trust.json",
+      "sha256": "61634e723b853d41c492281dc33c56290f989eb16ad7a9ce09de48170baac379",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r5/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r5/public_artifacts.json.gz",
+      "sha256": "82a2655eb0483e12f76467147e954de256ea6e74a7b9fdc9f499005b2a920ba8",
+      "size_bytes": 33144
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r5/requests.csv",
+      "sha256": "95ad75166a70e34b5a946ba16ab530b8644dc6573108414a66b9f1651361dadb",
+      "size_bytes": 14390
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r5/summary.json",
+      "sha256": "af6cbda3ee151683b86ed811d4a7f8f685d657aa51a01a07cb9213f8091b6060",
+      "size_bytes": 968
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c10-r5/trust.json",
+      "sha256": "9a153ba32a5272bcaf26df459f67adec5c3a9a4e149f704e5856665e83e5320a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r1/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r1/public_artifacts.json.gz",
+      "sha256": "57ee940e2f4664e9aa69fd6968e0e36df92b3392c43fcb457194d55a3728ef9c",
+      "size_bytes": 33178
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r1/requests.csv",
+      "sha256": "3401fe25b43b42321cbc21a51d4429a898f49c327ab987e15dde96dd53187413",
+      "size_bytes": 14382
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r1/summary.json",
+      "sha256": "4f325c08d461b30c729f48fdb9f47398a5a5956538c40ed5031518cefb9e22d0",
+      "size_bytes": 969
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r1/trust.json",
+      "sha256": "f2fafa5765a8251ef5b449a38a6a74bf291b41a2d83d05f7ff3bc8a39c398a85",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r2/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r2/public_artifacts.json.gz",
+      "sha256": "5010b1bd45f76f6fa0921dc127bd5d4c7265e1ce5ce2418fad4eec081b861bfd",
+      "size_bytes": 33181
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r2/requests.csv",
+      "sha256": "071bc196de3fe07c200af410593daa2dca3211b9d6002b35ece4d675274b2bc3",
+      "size_bytes": 14393
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r2/summary.json",
+      "sha256": "39a54c3a55abfaaf771de51b7617aeb0897953ad4cfafca3ef09cb9deeca7689",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r2/trust.json",
+      "sha256": "0ff6a695cfd3807c5a00f17acf0f8bce0b8a44f74bb53c1d75d6e00d8af92a34",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r3/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r3/public_artifacts.json.gz",
+      "sha256": "bee29269d1f1fde3ec2aa168af385b8f6c637075fef55c29cd86d8a52ffae4a1",
+      "size_bytes": 33197
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r3/requests.csv",
+      "sha256": "382ea22c39df43f812764e21357528948b5527ddda6c0bfc5e5e987d90448ac9",
+      "size_bytes": 14390
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r3/summary.json",
+      "sha256": "3ecda02295ff6237b3df1b4e5bf5c952bdbdcb5cd4589c12dfdddb8e38112d0e",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r3/trust.json",
+      "sha256": "52b08ff01e25c1323d86a48af360c737e49af695c5017883496e9c8a7bbc7de9",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r4/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r4/public_artifacts.json.gz",
+      "sha256": "5605f44323757665740895dd61e8fa5811971f225bf18ef51e0293c7121be4e8",
+      "size_bytes": 33199
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r4/requests.csv",
+      "sha256": "08945ca9ecb890e401c7726ac1fbecf0c76e2682d0b670605d3960e6309c7910",
+      "size_bytes": 14386
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r4/summary.json",
+      "sha256": "329faba4c764cb1633c51bde2d113543def9b0ed2e9b21704832b3916398ec8f",
+      "size_bytes": 972
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r4/trust.json",
+      "sha256": "11dbbacbb18a4aa2d9596cc9def45307563f2fc39ba4363ff4c387d981e54875",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r5/policy.json",
+      "sha256": "a455d986dcb5e95c57ab0380a9f04c256569757fa7994f71430dddad3249016d",
+      "size_bytes": 2060
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r5/public_artifacts.json.gz",
+      "sha256": "e746528d1b3ea0b1a39e7fd2bc3fb251e2e0e97a68df69e2b8dbf5a00cc33eff",
+      "size_bytes": 33185
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r5/requests.csv",
+      "sha256": "51cb04b192de465566b5501ab3e4597cdd62d7c6f7ff3abe4170717c34807ab4",
+      "size_bytes": 14383
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r5/summary.json",
+      "sha256": "ed92221df6ad2f63612b6b2cfcb00ca6039ff58c89b9d5a63cb130dc59abb357",
+      "size_bytes": 970
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-issuer-only-c20-r5/trust.json",
+      "sha256": "75cecf8c88ec0e7e633f9798d653aa44095799f601bc5d442bcc078b8b120707",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r1/public_artifacts.json.gz",
+      "sha256": "a1708dce92e4c804265d4db6f0ae1c44edf3e10260308b75d9ad4decdc89cb27",
+      "size_bytes": 83872
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r1/requests.csv",
+      "sha256": "5923ba06a41ecf2e3225a3c8b2bb4395b736bd371d9033479ce5510d7d293e86",
+      "size_bytes": 15939
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r1/summary.json",
+      "sha256": "4a28e0887a64a7bbab5e49229ff0bd0965cc7225827908505390a70139171412",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r1/trust.json",
+      "sha256": "59097c46cbb72f9655c71aed8e4100b82d2c92bcf5e18e2b0a1b85b196444525",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r2/public_artifacts.json.gz",
+      "sha256": "a15a82a01fde6e7d4af45e11a7e6953c00bb9321f195af090406d92fc2a5b7b6",
+      "size_bytes": 83942
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r2/requests.csv",
+      "sha256": "11cc13ceaf066476e628bb05b9662f1dd1b0d0bd4a0b79a109e5bd33660a88f2",
+      "size_bytes": 15936
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r2/summary.json",
+      "sha256": "1c0eb68914555260487525ce8022075120ff3948766a02907acea7089d7b4a76",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r2/trust.json",
+      "sha256": "5abfa3cfb4202f98dc1e600b4bcfe9b2897ef6fe671ef0e0bb93b6d25e64e9cb",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r3/public_artifacts.json.gz",
+      "sha256": "d329f4559533417a9ecfa835915bb6778b2d929bddc8e03b45a9c3ce0b6d3af0",
+      "size_bytes": 83865
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r3/requests.csv",
+      "sha256": "6404dbdb5c1d54432dd42062475ea7a85977e59bbc70c5478a1a8b6133590aa7",
+      "size_bytes": 15937
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r3/summary.json",
+      "sha256": "d1280bf3c8786b8d50f83bfa7ef354b688c5240a54c79a94e8217415d7e11381",
+      "size_bytes": 980
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r3/trust.json",
+      "sha256": "2e1eab7c5b8cb8753db7692d4671d8846cf88db0e0b3fad0eb4e67c7351ad185",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r4/public_artifacts.json.gz",
+      "sha256": "56064305ae1dec15c9fd408dd929b87deaab27d02c61c7869ab8a91457f5dabe",
+      "size_bytes": 83877
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r4/requests.csv",
+      "sha256": "85c79d0a249e25c5291fee494275de9e70f245e03485574071dec5b0345bbde3",
+      "size_bytes": 15933
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r4/summary.json",
+      "sha256": "96f214a94fba31b40ffb1d09031c9cb4f7cc0a72ab0db0d00659482a34b609fe",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r4/trust.json",
+      "sha256": "5cfde19d7e68ad3fb06a8aec2f57596be40f14ea26dc67031fe4b58d01c8a6e0",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r5/public_artifacts.json.gz",
+      "sha256": "298541e2c3bdd3b936b2dd5e4843ced63b58221736637ab7bd5d6827beb99598",
+      "size_bytes": 83914
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r5/requests.csv",
+      "sha256": "9041144471b21dcf1f265d96ebf988f5faed60f6d40b92693f7331888ed2e594",
+      "size_bytes": 15934
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r5/summary.json",
+      "sha256": "21d6e25252ced5a7aa38179c5e5e64fd80d5ec3c7ece9ea59f876743c8664094",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c1-r5/trust.json",
+      "sha256": "21736811ee01f156af4ae6bf8fa2237024ab5d495c996e82569f3e22e8f58fd5",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r1/public_artifacts.json.gz",
+      "sha256": "fddb3c817ed48b7bfe3832f5bab6f1f5a4ff12ad125d4e50c3a724ab334d674c",
+      "size_bytes": 83978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r1/requests.csv",
+      "sha256": "0bf589fff1a5b33043f18961f7929cdb1af59956faca2635126d3916e2e00b20",
+      "size_bytes": 16224
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r1/summary.json",
+      "sha256": "a755ac1c085f2ead917444b66cb7f3df264ab838a9996134ef9f1298d05db6ce",
+      "size_bytes": 980
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r1/trust.json",
+      "sha256": "99985fe6d371d40edd1a2dcf0c7d323119fce54eac5ad8cfd34f26fbebc75d25",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r2/public_artifacts.json.gz",
+      "sha256": "cf41d69d7f2c6b000f786ed16e73b2c4181c3fa411112e526707d4da2effa0a4",
+      "size_bytes": 83872
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r2/requests.csv",
+      "sha256": "27168a24a5ffdd4496bc78322327b5c19f645836656a51a1b5cd14d23f4a65c8",
+      "size_bytes": 16220
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r2/summary.json",
+      "sha256": "c3aec76fb08db867b75a8b574d14a3769700a1ce600a1e369dbb00e900ee9623",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r2/trust.json",
+      "sha256": "8d894465e7f5b5e5ca66b62e72659637600006e3c782f37a82631c674b553547",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r3/public_artifacts.json.gz",
+      "sha256": "f0a2e80cf34154bf40e7853c6af7417d7fe2401eb5433c1d5d4f8f8ad1203b66",
+      "size_bytes": 83915
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r3/requests.csv",
+      "sha256": "50f23d678ba5638ac45c186a2c568f2f772773793577f93b100cd2c9eb7409bc",
+      "size_bytes": 16224
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r3/summary.json",
+      "sha256": "97a509630a2cef84e160a38359954f0f3496ed16d9845aa061f955863f634293",
+      "size_bytes": 984
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r3/trust.json",
+      "sha256": "dca56961e208fe4d6d9244585d4499297ed02fb616cb59bbefbf30ed13fbb808",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r4/public_artifacts.json.gz",
+      "sha256": "417f6f62363e16911cab316ee7ddadedcd93ddbf694f22904fbc14114456fd5d",
+      "size_bytes": 83912
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r4/requests.csv",
+      "sha256": "3206423890730d6a31b1355349b517ea57f4b70bbb52e67b6fbcfa91f0d6ae5a",
+      "size_bytes": 16226
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r4/summary.json",
+      "sha256": "bc6ba3a897622703f5ee6531880d8939a01101ca35ec3de90564b3c74edf7945",
+      "size_bytes": 983
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r4/trust.json",
+      "sha256": "2c65a9e477fc7ced1e53d11f1ac79e1b0b1a53fb4dc72b8ea078940c2b455da2",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r5/public_artifacts.json.gz",
+      "sha256": "049f280be8fcb9984f3f4cca086fc5a0f4ffb959ca4f36a9cad154a39940e232",
+      "size_bytes": 84018
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r5/requests.csv",
+      "sha256": "95af5a5f7a01f0ae05f3cb786006cdb96b6baf8a49fb4f21ada1a35f59b4552e",
+      "size_bytes": 41372
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r5/summary.json",
+      "sha256": "3a3b46eb92d3c0b3b70c4fac24a053f0ccecdb0f94aed90651769a995d2cf4fd",
+      "size_bytes": 1013
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c10-r5/trust.json",
+      "sha256": "ec1de620ded4ddcfc3d23d1bb6e0be1df2ed7c9a085b66f939a61c151a26243c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r1/public_artifacts.json.gz",
+      "sha256": "3ef6d14e43bcd54c9bbf7816f8970a478a1c138f8110d17711af83e8ed922dd6",
+      "size_bytes": 84004
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r1/requests.csv",
+      "sha256": "8b64d2dcfc97f53ed59a81a63dda8c32795b4baea88d20ad20dae0a8c70a474d",
+      "size_bytes": 16189
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r1/summary.json",
+      "sha256": "fff93684b3aa1d20022d8138ba2569381f3b5e9d38cb452a5ca0a5bb72544ac6",
+      "size_bytes": 979
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r1/trust.json",
+      "sha256": "67f73d831af7d3c1b0b534a551fb8b481ced28e42211e0bf3e5e39c7c9290f92",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r2/public_artifacts.json.gz",
+      "sha256": "c2a37048a75083e4e50e33b6d19b8e57981968806bfab1121b9fef8c601ea65e",
+      "size_bytes": 83966
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r2/requests.csv",
+      "sha256": "1762154d7d9046d7a7e591e02e43ed81cdc490e744ae9593fd47cd48ae4b025c",
+      "size_bytes": 16187
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r2/summary.json",
+      "sha256": "a7723bf5a8e1e381bbe2484e1164db13b5b8b337637247291f290c9a56c20cb4",
+      "size_bytes": 974
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r2/trust.json",
+      "sha256": "afcb2a1ce4468320dda58c2c0fde536989e8361ac4d6e726c393ae35e2cd95ea",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r3/public_artifacts.json.gz",
+      "sha256": "57c83b99cd93ae1e81a7c95d7c23f85112bd5ad50df56bb0d171fad9704a4d11",
+      "size_bytes": 83965
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r3/requests.csv",
+      "sha256": "49fa888954e39980bfaa2a15189998d667b914414478b7fa5a1266cf9cc82195",
+      "size_bytes": 16175
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r3/summary.json",
+      "sha256": "278f69c5998c69116ff5ed5cba62e103081fe63e3f8470ca8fa087d93f9d29e9",
+      "size_bytes": 981
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r3/trust.json",
+      "sha256": "7c4efeceaf63569c1896a703ca0633663f10f5f50f5430ddf821c12f6498a617",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r4/public_artifacts.json.gz",
+      "sha256": "837ed031c83b20853b7b6af9e63cdad851d19ceff186b087118314a047c6c535",
+      "size_bytes": 84022
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r4/requests.csv",
+      "sha256": "426b6f52809a3eb6e1993eecaec722a17f8d3b18d98196b44fbb3b31be84fd08",
+      "size_bytes": 16188
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r4/summary.json",
+      "sha256": "d46cb1b23763c7300de02da3bc0b5d1a06535ac2809b6442972b71746c54c074",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r4/trust.json",
+      "sha256": "d1e2064e66ef23909df79dfe208f3fde3fef03a3ba0d56072c6d3d83bcdb11eb",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r5/public_artifacts.json.gz",
+      "sha256": "7e2fcceaccfbe145983b0db067850ff7b63e3507fcf0a44701788ad78104e149",
+      "size_bytes": 84001
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r5/requests.csv",
+      "sha256": "b94d04b3e7be886239263ca8a0653a821529cb63eda90b6ee7a24294b7fdade9",
+      "size_bytes": 41324
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r5/summary.json",
+      "sha256": "c3ca6094433b62ecb679a5645611a845a0f5a0414338fe4b01955720e827ac52",
+      "size_bytes": 1018
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/direct-mandatory-quorum-c20-r5/trust.json",
+      "sha256": "46f1e325bfd6180e6c86d622af819b349a76882e102e8c645b3cc067c3dd00cd",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r1/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r1/public_artifacts.json.gz",
+      "sha256": "438338d214aa9879c25b9af1353f319255f047c5bdd53833e27d7325655c6a53",
+      "size_bytes": 71279
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r1/requests.csv",
+      "sha256": "d9d1b279467ab99d10c3dc8250a225c8d6ce4f981e15fd338fa059d9f2353323",
+      "size_bytes": 14134
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r1/summary.json",
+      "sha256": "df74f40a8c7abb790a50c3d30c3b33ab133937be3a8d18fa05ebabec6efa9e62",
+      "size_bytes": 978
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r1/trust.json",
+      "sha256": "8327e6d5783f82d5d9dae9f16a0940d09318a1de9f8ab869d7ada11c2d08604c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r2/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r2/public_artifacts.json.gz",
+      "sha256": "5225c65d87fb19506549fd0f8283177d3e2ea1d69d53ef82e5724da477eba3dc",
+      "size_bytes": 71345
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r2/requests.csv",
+      "sha256": "c698b24e82dd879d24d418b71f0baa7bb63eaf805cd47c04b48c97aecf5263c3",
+      "size_bytes": 14141
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r2/summary.json",
+      "sha256": "4cc58b1583526a3be5ff3f2db70d5be6c42f33711c25d541557565077a100f9e",
+      "size_bytes": 977
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r2/trust.json",
+      "sha256": "a2cbc1d34461e98423b690d0d394b862038a673c6dbbb06c3cf69a76a0af3430",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r3/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r3/public_artifacts.json.gz",
+      "sha256": "966ec4c2cb3a0e31a18b180fa44487b8cc78337792fe04759eb4720aee1cbfa5",
+      "size_bytes": 71285
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r3/requests.csv",
+      "sha256": "96476e373015dca869f25ea4b22609f1cd1e716296f9c2c3acdf0548f9c54ed0",
+      "size_bytes": 14143
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r3/summary.json",
+      "sha256": "b400700a1383a6e3f68a3181f4e5418995692d482a426b711634029fbc6dc228",
+      "size_bytes": 977
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r3/trust.json",
+      "sha256": "8586ac690cf0daa4a8594288e7c36ba2bb1fe68a92edd8eb3b2183befec66298",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r4/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r4/public_artifacts.json.gz",
+      "sha256": "ac2bf2414dcbe67dc4b099641163ab02922a72a7f78ae13a6a1889d8d8ff0a58",
+      "size_bytes": 71310
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r4/requests.csv",
+      "sha256": "b6fd9c19e677ee1b42e3befb9988c8c8997b863a94afc55d9d4d0a8894703136",
+      "size_bytes": 14138
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r4/summary.json",
+      "sha256": "896107acac3f59a4f060a06995e84cf2500abe514ef01de2b7beb461cf7dc47b",
+      "size_bytes": 979
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r4/trust.json",
+      "sha256": "197718c90a270f35fc823fa1461f89040f37fe85473c5936fa254d3b2104ca7c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r5/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r5/public_artifacts.json.gz",
+      "sha256": "cf982bf8d50232a0f81a916ac5f1121bc389f902b7b0a8b4036c80b0d7670d52",
+      "size_bytes": 71253
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r5/requests.csv",
+      "sha256": "731f27fb14bcf2b851ec5e20d352151039701d83621d2811cc9f287a6d731c4d",
+      "size_bytes": 14145
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r5/summary.json",
+      "sha256": "4bb07ea01d5c7af495e561bcf638beb9d89a9c59d57d0e6f2f4cc1ae8fd8232c",
+      "size_bytes": 977
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-one-down-c1-r5/trust.json",
+      "sha256": "96f3c46a55ce1a3084bba5b12e2182d03407067e894883932bd6f0797019ea95",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r1/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r1/public_artifacts.json.gz",
+      "sha256": "e368a8dea6b40171967626b3e98945283595bc4299f65b20c0700d796e20ca26",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r1/requests.csv",
+      "sha256": "45c668a9873e0e501d802c499a03fb544ee090dba5abd373427c710ff71ec0fe",
+      "size_bytes": 13924
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r1/summary.json",
+      "sha256": "ba83bc37f816ff3fb2b5b6602c77ee84b07a6541dcd8750eff4aa7ae9d121f0a",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r1/trust.json",
+      "sha256": "7a8d30c19879e0dd0e71895166a6a013de107e88755a8ae7b9dacdea5c4fe1c6",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r2/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r2/public_artifacts.json.gz",
+      "sha256": "2d94cc3669e3fbcecec8fe06efb2575845222674eba94fc08d00789d9c7680e0",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r2/requests.csv",
+      "sha256": "b202c8202896d292c9699b6862111ad449991b114645b187aacd935e8019c147",
+      "size_bytes": 13857
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r2/summary.json",
+      "sha256": "24cf9343cd6f69f51a838a27b5d289249b4e5cfbe732d469075c90edd55983fb",
+      "size_bytes": 955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r2/trust.json",
+      "sha256": "f585c47ef47d1d2d6349257a8b27bd6901124a2a278cce479ec4d1f66e0a58b2",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r3/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r3/public_artifacts.json.gz",
+      "sha256": "df3c567f0593fef4001a4ecd2db8206a0995ac311fd3a4ebfcc8e18c9af53e1b",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r3/requests.csv",
+      "sha256": "54b21c8fac8b3a5bf2a034a24ebc9eb24d70905d0fd13916d2a9e67966951e64",
+      "size_bytes": 13858
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r3/summary.json",
+      "sha256": "dfc6a4fc037a63670d208e690354eff9cea000b80a658b8b89cd986f64dbd5ef",
+      "size_bytes": 956
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r3/trust.json",
+      "sha256": "4bb30ed627379d8e86c3f274cb7a9fb1c070d1049ee0ca077064c8a6d308d1ea",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r4/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r4/public_artifacts.json.gz",
+      "sha256": "d19587d3a7138613182813674873aae70d367ec1f187e8e8dd0e2256dd5e1abd",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r4/requests.csv",
+      "sha256": "318aedc19c7268a231424c01893ad65ac6fb7b2f49443675c00334ed5163bf89",
+      "size_bytes": 13865
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r4/summary.json",
+      "sha256": "29ac995eb62b7358b61c7b254ec28f5a23ce5a6a9575f27a23ee6dc4271d5e7f",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r4/trust.json",
+      "sha256": "a2a1124541aa2ce990340094ab50bc9ce9399de1bd457d7ba89b51d0dd538a96",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r5/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r5/public_artifacts.json.gz",
+      "sha256": "06bb9d3e9898704493e0594f0a8553f7734c27b71737b45560ba347f6b352203",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r5/requests.csv",
+      "sha256": "ef24be2f517b62e4bd7ecece9713f8113e49a8bfc9bfe66c38844c9579589eb2",
+      "size_bytes": 13858
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r5/summary.json",
+      "sha256": "33484b90a5b86ca468c3dbca1686438cbeb7eb31f46f665759813b0a9e62afeb",
+      "size_bytes": 955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/equal-two-down-c1-r5/trust.json",
+      "sha256": "f6267e88f1ef7c7bab68ae895e95979ed2dd9b453b3cbbf82e2a8d62c04fd2aa",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r1/public_artifacts.json.gz",
+      "sha256": "03fc820c144073a6ae080b5c68c57b8c159644a9961f67c71d55b6937ff6bc5f",
+      "size_bytes": 84048
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r1/requests.csv",
+      "sha256": "da599bae5c7dac776a632f29ba2f0a524cc0469a61329c4357d04e5139bc9b52",
+      "size_bytes": 13904
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r1/summary.json",
+      "sha256": "2c8112a305539ee1cf3373e7dd18742b6e135dc1ea9352984aaac8d247a33f77",
+      "size_bytes": 959
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r1/trust.json",
+      "sha256": "3364411b7ac8b1d721451d0192acfd15b5eba46d30ba7a053dce619f3cd7e087",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r2/public_artifacts.json.gz",
+      "sha256": "c36d9bb5318d2b7fd0db91b89767bad962610c54229f85e9ac7cd4af9ac0b8de",
+      "size_bytes": 84089
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r2/requests.csv",
+      "sha256": "48e1a816eb17f2581fa20b9086d318a61afe843e7f884a6ec247489148e1f32c",
+      "size_bytes": 13905
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r2/summary.json",
+      "sha256": "2cd30d19fd40eef6cfa4b11bbc3df5b06269d763aa7593ec9bf59eae2e65835a",
+      "size_bytes": 962
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r2/trust.json",
+      "sha256": "eb1cfaa8ec5ee179e63123278c01206bc24c8abd494c73a33c893692e74c39fc",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r3/public_artifacts.json.gz",
+      "sha256": "e8ae8c856e54c1f5de74e903f5af075b1c5844a54eb58aa913235471fe6caa29",
+      "size_bytes": 84102
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r3/requests.csv",
+      "sha256": "9b635646c5082a3e4d0a2548e9aa092fb94161df2b130c7fd9166873da726b5a",
+      "size_bytes": 13908
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r3/summary.json",
+      "sha256": "760768133eb2ac3162e56c93bc79c8b141d5cdf8ddb606668439075b97afde5b",
+      "size_bytes": 956
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r3/trust.json",
+      "sha256": "2e5a9450ce896ab7ac711061405f65c1fb9f0519706e22a20921d244ee112e0c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r4/public_artifacts.json.gz",
+      "sha256": "1dfbc2020543b94c0fca7af0e88bde226afc5222f6cb35b139f64baa627a9299",
+      "size_bytes": 84037
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r4/requests.csv",
+      "sha256": "6e0554f5202d11a7025ffb46792b80a6b18644e019e32d92dc818ef5af811bbe",
+      "size_bytes": 13902
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r4/summary.json",
+      "sha256": "86a621bfb193d73bbf1f9e111d57d62081c99602ffe58c7ccef36139e17ccba5",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r4/trust.json",
+      "sha256": "94fa37634aeb91c7a8dcce68a35d1d40235b9e8baf67e63184037775c9d0e461",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r5/public_artifacts.json.gz",
+      "sha256": "9be136d57fb6a160c0ab71472452a3a9fe394313458816307973d6027ad22498",
+      "size_bytes": 84109
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r5/requests.csv",
+      "sha256": "13251ce163a203402d0c3bdf967c5ef5585a7c2453e2e49de7f606d4ffd248d7",
+      "size_bytes": 13902
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r5/summary.json",
+      "sha256": "c33de0d0013cadc0eea160b0da0d79cbfe7ac2caf263299e00212c52cbb0f61e",
+      "size_bytes": 962
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c1-r5/trust.json",
+      "sha256": "f17ff6820b940f1f356db78830b80333ca18424f833356a678a9dd998b91d047",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r1/public_artifacts.json.gz",
+      "sha256": "89d6e7b98c18859f5c3e0d6c3c855b211f9ebb83c7d0593d3ce243f05b1f95eb",
+      "size_bytes": 83925
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r1/requests.csv",
+      "sha256": "1edce0a7802bcecdee1d36994c4076a90a1258a1977d938ce56eabcbe117c756",
+      "size_bytes": 14191
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r1/summary.json",
+      "sha256": "4e1db5617a266d7b3ac82bcdd215b02e8bc75e220bec1452b45c672ec8e5ebd8",
+      "size_bytes": 963
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r1/trust.json",
+      "sha256": "e83f389649fdf13ee43591e48b25930f35defe498422f329b7b65fdd17d5bd2d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r2/public_artifacts.json.gz",
+      "sha256": "f9b47b7ad99bb2b8d4fb696121af50eef5e5cced1aad3e905f52611b8f25ab3d",
+      "size_bytes": 83869
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r2/requests.csv",
+      "sha256": "0af2d51b35287919ef99ca7b95cbaac63e07df244f1ddf27e346b0d7765b4c0a",
+      "size_bytes": 14198
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r2/summary.json",
+      "sha256": "fbc92110247dc6c2d70f08b33d4b9f30da113084d9a63fcc989ba6a119a65f6d",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r2/trust.json",
+      "sha256": "c37ac7eaf6734380be63797e246ef37c089d5fb56243276b99f60a1b145adca1",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r3/public_artifacts.json.gz",
+      "sha256": "d895f682b3b2e62c349e99617ef50a9e7ebda6b2b64ecd03cae419a40e9d1d20",
+      "size_bytes": 83884
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r3/requests.csv",
+      "sha256": "4c008bd3af4e16ea87bcda6c8b6bf674b00724ee8ac95f30c93e5ec9ea73d668",
+      "size_bytes": 14194
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r3/summary.json",
+      "sha256": "d81056a6761a53ad92ce7aedeaa03f379c6075a3dc4c8cd6b6f74538919dbdd8",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r3/trust.json",
+      "sha256": "72687e9d0b53ef82255f651af961aefc0bc6192af53b84357da6394679ae525d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r4/public_artifacts.json.gz",
+      "sha256": "60ad87d1dc3f73417406a5fc8df0ca37c92d0ba105d85fe2d3aa1b1a1a9fa9bf",
+      "size_bytes": 83879
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r4/requests.csv",
+      "sha256": "f2893368ecac4949b72ea69bedede06f954f2b2a6fb1d5d098a0b9ae05d23269",
+      "size_bytes": 14201
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r4/summary.json",
+      "sha256": "51f9fb9202d77b8efe9f4b7b8b3c187d7053933bdc3661958477c27d27bd92b9",
+      "size_bytes": 963
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r4/trust.json",
+      "sha256": "cf6a0d78393ff2c92a16101bc7e938223ab7bb74816812024a2a19fc68bf0b17",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r5/public_artifacts.json.gz",
+      "sha256": "d498a8232b302ab0fe2d7c08966b5530ee8d02a502ea3a13852157ba1d08a891",
+      "size_bytes": 83998
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r5/requests.csv",
+      "sha256": "b781360ec3b1db2e6589a7e18ae0cdc3c61867625ed7622dbb72939d8a0398cf",
+      "size_bytes": 14201
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r5/summary.json",
+      "sha256": "b147bbb53b54a148f6fdca1890df0977328caf549c333d62fffc02e6a6a0102f",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c10-r5/trust.json",
+      "sha256": "d02297c2decf87258aeecdf2f154ff5e3dd3e3e21961299a85842001331d7a94",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r1/public_artifacts.json.gz",
+      "sha256": "b58df2f7082ae45fb6d2233457a021388e2bbd57d0787bb701af7352848953aa",
+      "size_bytes": 83949
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r1/requests.csv",
+      "sha256": "ce3d08a39cd1dd8086723063ec14bbc14b36e540e5455ea3c203623e14260fea",
+      "size_bytes": 14150
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r1/summary.json",
+      "sha256": "d546b69741631ddde6cbfd71f20e2eaa598f1b6124a58a1509962c1e90c2cffb",
+      "size_bytes": 963
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r1/trust.json",
+      "sha256": "a661242b71361959f88718e9db38cc04117733555d2d9383fa81f958a859fca7",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r2/public_artifacts.json.gz",
+      "sha256": "a022ff32dd517b94d14bee7675ee5b48af6be58a40460b978736d309dc045e7d",
+      "size_bytes": 84002
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r2/requests.csv",
+      "sha256": "42a9597375aa5a415bf9760978acfaf965e4a96e72a7582ddf424deba7134865",
+      "size_bytes": 14155
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r2/summary.json",
+      "sha256": "91ff8ab5a64ff79c2b1fc61fbbacf814e8029e13d2fb2425a36d0f68187a2df8",
+      "size_bytes": 962
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r2/trust.json",
+      "sha256": "9549eb1aaa575480b47f61a60761b8cfedaacef824a3f3f56e076dfe2fb31c2c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r3/public_artifacts.json.gz",
+      "sha256": "64ebb3645ec8a8808f2a926b2f3756510453185f6a718c1c2e9ec26d53f122b5",
+      "size_bytes": 83927
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r3/requests.csv",
+      "sha256": "f59974276b4d0dc5c6a071e59da03de96a034881280bd246288748f09239cde4",
+      "size_bytes": 14163
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r3/summary.json",
+      "sha256": "64775280ad65e23c84da0aaf83961baf58aa4761f62c0887fcf39e8c5eaf3ab9",
+      "size_bytes": 963
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r3/trust.json",
+      "sha256": "1745fc8c46c25446beb136bc3645ee65e60de32a2c859f3f7ccce1b75ffcaedf",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r4/public_artifacts.json.gz",
+      "sha256": "84aac5cad0763f04f781ff472befaadc63490c2a5280d1675fd64144cbfffa52",
+      "size_bytes": 83927
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r4/requests.csv",
+      "sha256": "ef4f53bee45f2fbfe9580e76b375f86fe1738bd4ec1ec2deca2a3babd174e1d6",
+      "size_bytes": 14161
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r4/summary.json",
+      "sha256": "36744f0a5cd4386c0d03948ee7a145d92d036db4d9c81c2038f004bc1ef6b738",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r4/trust.json",
+      "sha256": "6dab80b0985a8064ba881ad4a2d3b6399c74fb7bb9a60386bf82bd54b6a651c7",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r5/public_artifacts.json.gz",
+      "sha256": "5f3e9ed932e1c41bada7074060c03a29b8c106418ad64ceea47ea6254ddd2696",
+      "size_bytes": 84009
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r5/requests.csv",
+      "sha256": "a725fc2bf0cfe7a061e7d25d74a5a9b32be73adffe6d489d8612ae6530ba5c00",
+      "size_bytes": 14159
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r5/summary.json",
+      "sha256": "ef5809b37d47cc4210aafca85713eda6e768f20d5078c392cd245945e6af6f4a",
+      "size_bytes": 960
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c20-r5/trust.json",
+      "sha256": "d3323c433f7f07a28fdf0e9edddcbf45fcc35c61e557b964f2b2b84665a6830f",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r1/public_artifacts.json.gz",
+      "sha256": "6abc0f7dcd873414588c1f2b50f193340c00d436f802ba6c67e693082a0a0ea5",
+      "size_bytes": 83930
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r1/requests.csv",
+      "sha256": "16dd1be883a3967ecd1d1d476502ba9acff19b6fc0d78627b5aaa697474242e4",
+      "size_bytes": 13895
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r1/summary.json",
+      "sha256": "f0f57aa67309ec401d6d8d33c3e9be77f1e70264fc8ddde6cf396b076b075eb0",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r1/trust.json",
+      "sha256": "266475516095641e95581bbe0d3a217078be31ec2720a8d6a04d4e37cb1feaaa",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r2/public_artifacts.json.gz",
+      "sha256": "5a52384ce0d8fc03591bd435ddf06b963c813b5e4b68e2c748b544e057182a72",
+      "size_bytes": 83941
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r2/requests.csv",
+      "sha256": "f7c58f55ec801cc22551bc180532731bef468b86a56285398f8538fbf6fd878e",
+      "size_bytes": 13896
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r2/summary.json",
+      "sha256": "03fb59c6f7d7c0d4fc7dcdc57bdcaca8f4f59648887ad95ede228a0ef18833bb",
+      "size_bytes": 960
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r2/trust.json",
+      "sha256": "c64a8b7ec843b93b8790e52e6214659fbca08949487820a87000b7247afdd261",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r3/public_artifacts.json.gz",
+      "sha256": "8a0ef6a1d16f4d7d0518a1ca23b7d77b1905187ac481acd64cc76dd3e797e83f",
+      "size_bytes": 83936
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r3/requests.csv",
+      "sha256": "b160bca94763d68c24d71a2c164f9252d06825167c7dcfce75507722639adc56",
+      "size_bytes": 13895
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r3/summary.json",
+      "sha256": "ea8f54560ffa665a74a7a28e259f9147bfe20d1d80313443a028699bc7f16dd3",
+      "size_bytes": 959
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r3/trust.json",
+      "sha256": "d1e5ee0eb778415f651486860818ded195e181071f99de496d8d5cfa4ead2619",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r4/public_artifacts.json.gz",
+      "sha256": "32e70aa897dc3cfc3b951ba225ee5027490f80541303c3b323abef1e0be993e3",
+      "size_bytes": 83940
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r4/requests.csv",
+      "sha256": "146c44c81c785e18d071b8752abe2066664849dc093648af92e98ecab8362ad3",
+      "size_bytes": 13903
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r4/summary.json",
+      "sha256": "f22bb18c05f1a166d978a0763d76369db0d42a04f3980ed3239d7d509bcb065f",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r4/trust.json",
+      "sha256": "fb41984b0401a3773a8ac6871fd1e86ed587810fb29195417da837074fdf02b9",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r5/public_artifacts.json.gz",
+      "sha256": "4feedab16b7ce71c341434be740635e98106ef08b94a60b3c2403099ddca8063",
+      "size_bytes": 83887
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r5/requests.csv",
+      "sha256": "d595286e12131d7e810af2dd89c0aaa457659939162a3316d98240a7eba3b194",
+      "size_bytes": 13901
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r5/summary.json",
+      "sha256": "137a3214027337d5d3c3874427f37273cf02127eb8cc864f26610ae8711d2788",
+      "size_bytes": 959
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-c5-r5/trust.json",
+      "sha256": "31a7931d98cc953822c41692063fcb7aadf7e166f9d897cc45db03aed1e15beb",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r1/public_artifacts.json.gz",
+      "sha256": "afb2c5917f92f1d6415a5b8a2d2a9df2533caad2480160ea7859206c0e45c6a7",
+      "size_bytes": 47023
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r1/requests.csv",
+      "sha256": "d927bac729d5ac0e6905e70091580bf77c00891feb06abcd58691d39f3929dae",
+      "size_bytes": 15843
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r1/summary.json",
+      "sha256": "985dbc7c2344ffddd0ac5099e128e33dd4fb15d012ee42e2ef8a49561e5d6e35",
+      "size_bytes": 995
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r1/trust.json",
+      "sha256": "2f56bfddaeb6c1f9718a2f7b989342e9e11aa1fd5aea34fd0e433d0bb2ea9356",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r2/public_artifacts.json.gz",
+      "sha256": "0a75eda466dadede5c62ae577ceefab3e725b7e88423241180640c6d72f17a77",
+      "size_bytes": 58435
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r2/requests.csv",
+      "sha256": "9959fc8379bbd3d7e540c8f2ba0a1d53c193a232b1812469b563d943511be4c7",
+      "size_bytes": 16023
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r2/summary.json",
+      "sha256": "d1fee98097201c6dbb07a35caf06f62e1bf3908b980331712c6f8b5c10a488bd",
+      "size_bytes": 996
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r2/trust.json",
+      "sha256": "ba23797a0d4f62672b69a53109198b3aa867f1c844d4e80db0561f70dd74011e",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r3/public_artifacts.json.gz",
+      "sha256": "140362198def8fc06d49463ae7f06a854c93bb6ef6c1da5c1c4473106d2ea027",
+      "size_bytes": 45841
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r3/requests.csv",
+      "sha256": "e9641ae540fcdb72e732f7373bb68ac8356e3552bd8680d8e83260397b1cc484",
+      "size_bytes": 15785
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r3/summary.json",
+      "sha256": "45056ad803918a5966b715fb13d011e4bcf59c9be1fea9fe40e51dc833cc36ed",
+      "size_bytes": 994
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r3/trust.json",
+      "sha256": "e63d1549c808d472112070a51473b0ce49b5d92468d744b47669ee9a90c7e74e",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r4/public_artifacts.json.gz",
+      "sha256": "b16c9e01c9f002d27611f12e900cd5c6f3c939a97781f545c96db3af064204c3",
+      "size_bytes": 53113
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r4/requests.csv",
+      "sha256": "7ca8ce7a4cd71effb14e0be148fe0190b9946f2068be084c2966e3b7778d83b9",
+      "size_bytes": 15902
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r4/summary.json",
+      "sha256": "45c4bdb8ab5a4323e273ca15d9366ee1308fcb61e59f09abe414901951fd45cb",
+      "size_bytes": 991
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r4/trust.json",
+      "sha256": "f6cd5fa080f812bd99be99d6fcd6f8e84ced1d3ee8997a19a7fd131e616fbea5",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r5/public_artifacts.json.gz",
+      "sha256": "5df5622911c8e8e6a8d18fdc80626379bf7df19792b0bdee2438c73a1f143422",
+      "size_bytes": 49138
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r5/requests.csv",
+      "sha256": "59857530997e759db18e85adbce53bc1def8460a1c5c1d0168cac41662a5ff70",
+      "size_bytes": 15859
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r5/summary.json",
+      "sha256": "4264dbfef079ec04fddf2b2e5b331960815af0663d8aca1cb38e0b41bf908c8d",
+      "size_bytes": 990
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-loss-20pct-c10-r5/trust.json",
+      "sha256": "7f9cd74f14fa4639b8068efc8b20bce1f4ba6d831b0ef123180fcb0b7a09dd56",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r1/public_artifacts.json.gz",
+      "sha256": "253e2314d7a3cf486c991161cf28a90628bd869a3bd0e6450e770c1afbcd4425",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r1/requests.csv",
+      "sha256": "f5f5e0056a1e060878631b71c3bbcf38e50023c59341c1c74fe00d8cc1b08efb",
+      "size_bytes": 15803
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r1/summary.json",
+      "sha256": "bcab9f41553ea02347e424420a90a2486e3df087eef3942d806a050dc951dd93",
+      "size_bytes": 961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r1/trust.json",
+      "sha256": "dd347fada27e7d568681bf3f5c140e7ff0460de8cee892f34e0adcef32585d08",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r2/public_artifacts.json.gz",
+      "sha256": "9d115bd8b89e6ee7029c7213c7ce7d4e9a0311c0414c4e1e5d139e40b83a953b",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r2/requests.csv",
+      "sha256": "d8dd00bfe0c94f1289c0f861cd59c7af385e336fb4a7b510ceb67af851c164f0",
+      "size_bytes": 15807
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r2/summary.json",
+      "sha256": "968b889982b3c58d7235c308ea0f29d4fe075561e7ada768c8f3d000c8e51cf7",
+      "size_bytes": 967
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r2/trust.json",
+      "sha256": "d637d908e514d30b7d36a5b308c37300cc4191360cc968e00268507bbd4f040a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r3/public_artifacts.json.gz",
+      "sha256": "15f6005bc9b5659a1a8eca923fffbe69f72aa10b1c9cdc7a72779f3beaa1e1e6",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r3/requests.csv",
+      "sha256": "1eee7153100280df1cf82be6751c827b79f56876b97032caafe5e665d3cf6ee5",
+      "size_bytes": 15786
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r3/summary.json",
+      "sha256": "5332b4beec3c31fff355e5eca2b74bcc7f4c47c88f8c9abe458d756618b2e77d",
+      "size_bytes": 965
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r3/trust.json",
+      "sha256": "6a5906c630fd0a19dbce27b7bf57004b222092638386e95b75f46fbb6aafb8be",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r4/public_artifacts.json.gz",
+      "sha256": "c3afdae6699dc8bcf937284ad7bac3b298c26a718452debd8d70d1618b895d4d",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r4/requests.csv",
+      "sha256": "136fd67d3d2a5b3c5a3da969ea5d236dc251a03047fc697db96a0edaffe38d93",
+      "size_bytes": 15804
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r4/summary.json",
+      "sha256": "3697a01e4b34bdc6525bdca776add96835de8cf2d14036f2cd7cabd41ecdcc90",
+      "size_bytes": 970
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r4/trust.json",
+      "sha256": "f4418a13b9951d97950a7af052e7efa73bd5a479cb8101477fe130e3ba334afc",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r5/public_artifacts.json.gz",
+      "sha256": "e57828e873176eadbf138ace98af074435aa688b79aafaf9c3b9d5b6fdaea46d",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r5/requests.csv",
+      "sha256": "05cbbe24db6ca2eaecf5ae7cc97920528d35b7c69d62ece98d9b09b264c79f14",
+      "size_bytes": 15803
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r5/summary.json",
+      "sha256": "c7f5b6db4883f521d631179357c8fb9d21ddab2364d2539a8c4f9b7ab7b6b213",
+      "size_bytes": 966
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-mandatory-down-c10-r5/trust.json",
+      "sha256": "fc2bcd4cdd3f96d8832a4d03a5348ef4aca9109b764ed81654125a8d605de5bc",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r1/public_artifacts.json.gz",
+      "sha256": "b53878c9b1e4939866a7f9e8554ade2236f5555d26e3d97a2833f875073a66aa",
+      "size_bytes": 71252
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r1/requests.csv",
+      "sha256": "81bea99876dc48de60fa33e7649ca4f24fd5a70c8b10d139183146877900e70c",
+      "size_bytes": 16992
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r1/summary.json",
+      "sha256": "e5b04210bf54fdead57848574bcff32e01224008d787648b4846e3b01f0b3550",
+      "size_bytes": 1000
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r1/trust.json",
+      "sha256": "facb6fcc76e815cc7278771f68b5fd074afa762b53028cdb25fe7b20ad943349",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r2/public_artifacts.json.gz",
+      "sha256": "0b67669f9bcb17b6489e196f297586bc705f3f7f0eba63a8f98df9d9c497b168",
+      "size_bytes": 71342
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r2/requests.csv",
+      "sha256": "53935b78f4dab044182c6d87b2efce376f3120995d7e4c17bbce3a8018cd44c5",
+      "size_bytes": 17004
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r2/summary.json",
+      "sha256": "83a3be1b6e39278403b7c3c90d7c8aa22176cb52f502f628555a39df922a4560",
+      "size_bytes": 1002
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r2/trust.json",
+      "sha256": "0c75552a7a40296c7889ed97419ed245a5f6add5d4a801d86d05e600f00389e8",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r3/public_artifacts.json.gz",
+      "sha256": "c9f1aa0d19da01ca06221de68b311bc185354a349f77300d6863fa28632e48e2",
+      "size_bytes": 71358
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r3/requests.csv",
+      "sha256": "5186217e49310df454f609e6da2385ea6b4ff8044bec623a32a3f4473f179d12",
+      "size_bytes": 17003
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r3/summary.json",
+      "sha256": "4a5b78b7c09df6493184f51a7135cd1430cfb315388d1c93e9ec46eb96d48ac5",
+      "size_bytes": 1001
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r3/trust.json",
+      "sha256": "058738f581f46e890edfc759bc3fb0eb0f972c7aa4c6dbe291edf85538293de9",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r4/public_artifacts.json.gz",
+      "sha256": "0293960e60b58a4859a463ce472e008583149b535a7029e303e6fbb665b6a93e",
+      "size_bytes": 71277
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r4/requests.csv",
+      "sha256": "359ef3572eb3fa997bf5c0d5a3a096f956e3a1dad4b39e0946781f228625343c",
+      "size_bytes": 16995
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r4/summary.json",
+      "sha256": "842756647c8dce400df2cb81e13baaec4b3da26c94fba1d2098701f1efd03e00",
+      "size_bytes": 1000
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r4/trust.json",
+      "sha256": "c1460d9efc0e1f927230a4cb4df85ea2c2b1cc1cc1d2eab7f343826ba6681700",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r5/public_artifacts.json.gz",
+      "sha256": "8d4b81f8774aec284aa9ed2d9ce6d3a97943c390f8d46af9d922f96634a10a15",
+      "size_bytes": 71366
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r5/requests.csv",
+      "sha256": "31454994efb77c57b4e3bb2c2679cbcdb447403853f2e5a6b9df209c3d52d32c",
+      "size_bytes": 17000
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r5/summary.json",
+      "sha256": "949e85f2a0849f66efde0245c0bd3fe578a31330b129e23925c8e1cdd0f7ba0d",
+      "size_bytes": 1002
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-optional-down-c10-r5/trust.json",
+      "sha256": "ee1ff9b811b253b08032957b66b16edbef5f257aab5dfd1d09d1f066c4d6d813",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r1/public_artifacts.json.gz",
+      "sha256": "02a5e1fa27d087cad1d7f1f7421734daf693899b28599dd1d02106b66dfe0af9",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r1/requests.csv",
+      "sha256": "ae594eac32f445cb9791195792503e75be440592526ba4f6373ce85327d1624a",
+      "size_bytes": 15807
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r1/summary.json",
+      "sha256": "aba83179aa329f745c20eb4fa42f527527b3afed73907182a8ae36d508b2db1d",
+      "size_bytes": 987
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r1/trust.json",
+      "sha256": "bacbc17a3cc725ae73c18b34ead9f9046360a3b745d8e59ab35526ee496fef83",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r2/public_artifacts.json.gz",
+      "sha256": "368e04e7cb74d391f9c214d8daf3453386361ee6829a81499a084c64b4c807c7",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r2/requests.csv",
+      "sha256": "9f7cf3752cf43c32ebb56402350999c7c6ee8c4ec712649b55fe468d1026c532",
+      "size_bytes": 15801
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r2/summary.json",
+      "sha256": "f6e104ae3a36d6503cc0b7814162c3ea68b485321b7b357cd1a7f298c3e4be0c",
+      "size_bytes": 981
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r2/trust.json",
+      "sha256": "3b0a03ea711be0b9303e44177e781ecd77e12920b360eec9a274cd38558d8e7c",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r3/public_artifacts.json.gz",
+      "sha256": "24a3aaa4e523953605757763d6940e79718052afb3bc0bc03132a6b94f97bcbb",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r3/requests.csv",
+      "sha256": "2483225078f6ff825bf9a9cd1e8841201c7b7b4c5d2b9c3b860bd9ea9fb005e3",
+      "size_bytes": 15806
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r3/summary.json",
+      "sha256": "213d25b7dcb62b7f0e56b28399697860e3be203d7f90e49002cfae45d0aca558",
+      "size_bytes": 985
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r3/trust.json",
+      "sha256": "4d206b387d3d0e0aea45968e7bde5c779fa6915654e89da153ec99a272ea8f08",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r4/public_artifacts.json.gz",
+      "sha256": "efe56c649c5aa2234e0cd2ae3fb6a07b3822778c5823bbcbd04cc32f46dcc8b5",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r4/requests.csv",
+      "sha256": "2e0acd2b04e93b0266c2218df3708d0dc7f9e79f81201465de2152acd259a51c",
+      "size_bytes": 15808
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r4/summary.json",
+      "sha256": "88aafa948a8907e89d1ef130d4f079840267104e94ef8a6fa507e80a09030a68",
+      "size_bytes": 984
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r4/trust.json",
+      "sha256": "5bc94694bd36e719f2d4140febada8aca713496808b9db030a2ce5a69b094b47",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r5/public_artifacts.json.gz",
+      "sha256": "266d4e06a8984226e8c6889a99cc8423bf04df4782d4e2c6531ff2620fc1b0c1",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r5/requests.csv",
+      "sha256": "34b0782ffe85c98ae377e85b2b2f517cfaf45700e4146261886b3aa2e38a11a1",
+      "size_bytes": 46651
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r5/summary.json",
+      "sha256": "7708c016cb7a9980330ffa0e9cebb0237c5da1e539d4bafeb8a4e31a2fbd4d4e",
+      "size_bytes": 1019
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/international-two-down-c10-r5/trust.json",
+      "sha256": "ba918b5bd3a92ffeb5d03c50a79906bfb0249c8ba3b95378c8218d382404a80e",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r1/public_artifacts.json.gz",
+      "sha256": "5c36741993c11e0e775d2a875e8d05db5ff119f75435559545e8da7beda26f89",
+      "size_bytes": 84031
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r1/requests.csv",
+      "sha256": "5db4322f3792236f33e775e0b7a899e511b612410b25b1dd2167ec7c74a11eee",
+      "size_bytes": 12844
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r1/summary.json",
+      "sha256": "711b316b0d02ac610d1dc4fe290a755c97f6b4050ac771a6e62acbb8c31f66a0",
+      "size_bytes": 952
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r1/trust.json",
+      "sha256": "837148deb246f3daf7b1d492d753a0dc6c9256f4b8e6e6c3751e2dcc6f53ecc3",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r2/public_artifacts.json.gz",
+      "sha256": "60fe7422e46378f9e24d2b7ee28f605f66880cf9a5e044039d7db3ebc2036b20",
+      "size_bytes": 83972
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r2/requests.csv",
+      "sha256": "61c84e49115fcca3e44678b385e073684f2b01eff12201726728644f32078527",
+      "size_bytes": 12836
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r2/summary.json",
+      "sha256": "462ffe56bdeff5f5ec475a332fe0e11b53dfaad1fc967c8bc2cf0f2651dbfde8",
+      "size_bytes": 954
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r2/trust.json",
+      "sha256": "0007332bde97c6afe5c6efb8bc54999f395b6873a7ee4708534fefe73b212d7e",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r3/public_artifacts.json.gz",
+      "sha256": "2055e4e1b663bef293186f2f57fe3c18c0f2adc1fdb4eaa26ef913caee0551cf",
+      "size_bytes": 84013
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r3/requests.csv",
+      "sha256": "451f52e0538a8e9c8b39f57b44e14144dfc7c509b1b54a7c32465cbd70b18d52",
+      "size_bytes": 12852
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r3/summary.json",
+      "sha256": "24accabb65d37d434a0c0922e6339ed3b14e082f866c5bfcd4f57ed5628d7dec",
+      "size_bytes": 954
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r3/trust.json",
+      "sha256": "a88f7ef3440ce4187c93d534ebde047b61721961dd50c27d7b8884c7ae8cff85",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r4/public_artifacts.json.gz",
+      "sha256": "fff3b1ea96d797e0bbe5c27016defe358a02239648c16ac75b48c9069f57f7df",
+      "size_bytes": 83918
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r4/requests.csv",
+      "sha256": "72a501cc99ca42b572e7a7ec1a09ff17c586bbcb28feea248037c161130a65ae",
+      "size_bytes": 12850
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r4/summary.json",
+      "sha256": "0ac8e0c3f2f9f79cb3ed8d9967d4686a99092ee3ef1fe8b3515308d0f61ed5f7",
+      "size_bytes": 954
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r4/trust.json",
+      "sha256": "671ae99b5e453235403afec72cc37c6c8a58ea9451799cfcb609ff58ebd05e3f",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r5/public_artifacts.json.gz",
+      "sha256": "b2249cc2c11c318089e5e7dacf6d795896ff5de87a67dc9734f917e398d21274",
+      "size_bytes": 84036
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r5/requests.csv",
+      "sha256": "7cfa6d95ac81301ba6968b5f8b39afe54353aaeb576256efbfad45686032a425",
+      "size_bytes": 12844
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r5/summary.json",
+      "sha256": "811e2a472bf22eb1a24451b536a54f822261d87b153cdf2f305e60f23dbf4e94",
+      "size_bytes": 950
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c1-r5/trust.json",
+      "sha256": "b620bc6053082dde6295f2a5a4c415c204bedca0024333497932f411d48dfc7d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r1/public_artifacts.json.gz",
+      "sha256": "88b94feea8daeb4a66660cabbfae29ac719cf67624ce7ca2575bfbfe6e835dbd",
+      "size_bytes": 83903
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r1/requests.csv",
+      "sha256": "30f708a4d2ef4947928b143de61d646b26356ac9e01388e9059181ea534cdca2",
+      "size_bytes": 13206
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r1/summary.json",
+      "sha256": "9eb2f0ddcedbd8240f03a8960e40eb48450351be8748bd3c30b80ab676cc679e",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r1/trust.json",
+      "sha256": "6fb6104663e970ee6b8c7c816388aa5b597b6063b06d1ea4cf02321b8bac0c82",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r2/public_artifacts.json.gz",
+      "sha256": "4f81cb57f85367e5f0a350c9188b4eb08d3f67c72316ccf328e201078cc4a8f1",
+      "size_bytes": 83904
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r2/requests.csv",
+      "sha256": "c094c1da7de12ddca10c1dd39bc0c6aae6b71ea2375de1ccfb0f5fa8b605fcf6",
+      "size_bytes": 13221
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r2/summary.json",
+      "sha256": "98dfcc80a6836a117fa7a19573ffe9e612ad405dbddc88005bc9d82d3f5654ef",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r2/trust.json",
+      "sha256": "3e90a3e38c221f89d7d677ad3179feaaa88e7582878456bfcc573a961085022d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r3/public_artifacts.json.gz",
+      "sha256": "9c20c5be2ce590b7304b7bc159b901bdd3d41c2d70c63f77d6ebce39a18d7732",
+      "size_bytes": 83907
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r3/requests.csv",
+      "sha256": "4ad00c216c6f63d58ef34b8fbd12cd53dbc54f4fbe2fa6e0d6d906350ee93350",
+      "size_bytes": 13208
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r3/summary.json",
+      "sha256": "c6eee4517bdd1e2d7773b78ea86291113aad121598df66b3f9f73e7ef3ad8877",
+      "size_bytes": 955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r3/trust.json",
+      "sha256": "f1d9c6216580a89cfed6d24a1c03f4a87e74c5e31a6a2fac475bac736a083e08",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r4/public_artifacts.json.gz",
+      "sha256": "52d77c18aacd374708470f83219c45ffffc32aad5fccb7af24ef91e5bff20afd",
+      "size_bytes": 83925
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r4/requests.csv",
+      "sha256": "c7f5931291c7e68ab2c3b32807e03c67888ca401290e69399df4c092fa77c258",
+      "size_bytes": 13222
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r4/summary.json",
+      "sha256": "5236072051639208a4ff3dc26cdfc7ae04aa54f9b10912b51c9fa32b05c814c5",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r4/trust.json",
+      "sha256": "c506b0f07511153395f2560aa2506c375fa7a18075b3ff7d83b70b94954c7da1",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r5/public_artifacts.json.gz",
+      "sha256": "e1d457ff7840b0f58589cd44fe59c1058a7db72d2ac9b729c21a09a6b70cf0e6",
+      "size_bytes": 83949
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r5/requests.csv",
+      "sha256": "a33a8281ce72885c5265442a2ce6cad3fd6198797e5144b65698a9a19658f3f3",
+      "size_bytes": 38352
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r5/summary.json",
+      "sha256": "e1e5b91fc0111a843bec613bdcd7196a689385b8e89b671496abdcc78c5cee75",
+      "size_bytes": 997
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c10-r5/trust.json",
+      "sha256": "d186f1157f432b1d962955242d4231470c783dd5d8f1d391ad6a930327b1e17a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r1/public_artifacts.json.gz",
+      "sha256": "edb1ecf4c31814c4d3d3299cb2ba7ec79c13b5f4cf6f645c101e38e41af12350",
+      "size_bytes": 83958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r1/requests.csv",
+      "sha256": "f7478dd939e72f440942ed79fb1b401d8396f675c09986182bf1d8f1396bd4ec",
+      "size_bytes": 13174
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r1/summary.json",
+      "sha256": "9caf54d824aa0a80f0e0cfc26b0f0a47bb054e5a5a43334c21e57376648b2dff",
+      "size_bytes": 952
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r1/trust.json",
+      "sha256": "78bf9717780b3deb6a7414edf07e702edbe9af4b47a8d89a00639b6c38f3a8d9",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r2/public_artifacts.json.gz",
+      "sha256": "78e0f388edfd438a8e211dfaf11dc3b7f8da70ce6f02a7274ff350de9ee00687",
+      "size_bytes": 84052
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r2/requests.csv",
+      "sha256": "809a6c0d3a6b4685f33cddef1f473478e79d920bedbeafbee3e3ec05bf7f8404",
+      "size_bytes": 13187
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r2/summary.json",
+      "sha256": "90985bc527b429918f7bc6bb88037b4d8691501377b594c6a599c853435a8ae5",
+      "size_bytes": 956
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r2/trust.json",
+      "sha256": "b1ad2f2ca9484e90db7194f007fc63c4e02d6fc3ad33cbf2fd9c54e6ea1d0209",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r3/public_artifacts.json.gz",
+      "sha256": "c9b8022928a6936183b14fe167c9a8863c261fd3a096b255afc09f3873dbaa8f",
+      "size_bytes": 83998
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r3/requests.csv",
+      "sha256": "4e352708907e81a762c83c56186f25b5d7b28de595ed07c3b2fe1f40c44017fa",
+      "size_bytes": 13172
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r3/summary.json",
+      "sha256": "c3425c94666d5bb51117e4984d9410c67a94a5df483a47f7ded0a1b43c3c50bf",
+      "size_bytes": 955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r3/trust.json",
+      "sha256": "1d8234da821f172b089c13030d602e94feb89b307cea5da0e8b04f2fb33535ba",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r4/public_artifacts.json.gz",
+      "sha256": "ad45a13d2b99b2fdf84c677e5b40bc07ad5f82802b087059ed00669ebd22f2df",
+      "size_bytes": 83926
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r4/requests.csv",
+      "sha256": "d0c04cf11e18551465d5a16e41c61e132f9fba88aef5004759c52b23e197060f",
+      "size_bytes": 13172
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r4/summary.json",
+      "sha256": "6e9f5300a7e5cf5a64afd5a4cb4451914b2b2614c86076cff8f069658783c87e",
+      "size_bytes": 955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r4/trust.json",
+      "sha256": "ba2376fbbe3098817316155e4715f4cf4222959e70e706c32564a3912308cc05",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r5/public_artifacts.json.gz",
+      "sha256": "29ff583382d5e01cea70e9c431e13b72d1b0fef93fcee7163eb07da44008bbaa",
+      "size_bytes": 83133
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r5/requests.csv",
+      "sha256": "091f7c74fbee53984dc81d3c144744831461b487bd51a0c624b0c052cff42abf",
+      "size_bytes": 13156
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r5/summary.json",
+      "sha256": "708cdf4f9dbeeaef531a920260b9cb0a0c15c947085e0323a5ec8a00219a5647",
+      "size_bytes": 1224
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r5/summary_original_stop_on_deviation.json",
+      "sha256": "d5335495b6fcf0790095d2eee067fda5b78f659f177142b0da6366c53b8f3a70",
+      "size_bytes": 1049
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c20-r5/trust.json",
+      "sha256": "34282a6fc86634dba782178464e697cc0c53b55e9ee92425557aeaf5f6682548",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r1/public_artifacts.json.gz",
+      "sha256": "4249d112c95a476a926925bdefcefe5f75bd32cb174c86915e035efcafd329a5",
+      "size_bytes": 83856
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r1/requests.csv",
+      "sha256": "837ec60766429e544a69107f71e612dc4d953cb8cd49e4c8ef01999324fed412",
+      "size_bytes": 12907
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r1/summary.json",
+      "sha256": "8bc7cd9f00bc8143b0bfc61995826b83342ae7050a32be521416f375c308247b",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r1/trust.json",
+      "sha256": "511ab1838602f10a932389308e6712fdb0ebe8a9962dc8a53f13870ee0933231",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r2/public_artifacts.json.gz",
+      "sha256": "eec887fb8a317055a91dfe086b8d6067d9d643ea34c233bacaddc3930a41cafc",
+      "size_bytes": 83892
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r2/requests.csv",
+      "sha256": "ae0199aae3fe295cad6650715e010d0316a43d3a3a268ca8c0faede6f6a3db69",
+      "size_bytes": 12924
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r2/summary.json",
+      "sha256": "51d26983caf8c09dc98aa9a6f6cc2c793b50ed6bd7d0411a59144af6a7797e52",
+      "size_bytes": 953
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r2/trust.json",
+      "sha256": "0ada5f08bc89789f98bd135a4dc6b9379de7ff0ddd4635e944e7d664fc056345",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r3/public_artifacts.json.gz",
+      "sha256": "dcf22a85d4c6d8d75cedbff3dd26903745bfd6a86b5c9b20df2c0dcfd75086da",
+      "size_bytes": 83904
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r3/requests.csv",
+      "sha256": "67e99a527f7d1b2cbd8d22a8b20ba183febd8341a682e771fed1576c16571db3",
+      "size_bytes": 12922
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r3/summary.json",
+      "sha256": "71a5de1cf1db00020b58ff45b1b634b9beb3622ccf6d2bdb33d157f4c92f2e32",
+      "size_bytes": 956
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r3/trust.json",
+      "sha256": "909ede42846143e70480ee494720bc79b1ce846716399ffd0de4bcb251c98031",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r4/public_artifacts.json.gz",
+      "sha256": "7afc669c71496b3f29a0d75969697464a9e56a30e12bacb580f6be1622c219cc",
+      "size_bytes": 83810
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r4/requests.csv",
+      "sha256": "69c7dfed0135e3f4f29134cedb752c90be3b14db2a94bafec73fe4a4afaf39a4",
+      "size_bytes": 12920
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r4/summary.json",
+      "sha256": "a62a9ff99f8352c19ccc98588ca4eb5faad1a9630b0f89fda8fac879f43fad24",
+      "size_bytes": 954
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r4/trust.json",
+      "sha256": "8a2575ab17d2bf7b6682e41a9d08211c1b9b905d7a8652a1c0fa7f29ccd72e7a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r5/public_artifacts.json.gz",
+      "sha256": "02ac60a6bcf5630c7ed256289d5e0a247ef6fd37b829f6177958f870e374f350",
+      "size_bytes": 83806
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r5/requests.csv",
+      "sha256": "a87da3a102a3540b30cbb968700e7af07e152fbeb7b9b6eda30eb5bcdd6b07ee",
+      "size_bytes": 12931
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r5/summary.json",
+      "sha256": "f455801aebc0d67f4a79da98d71b0d67f69897c7541202d3e3fbaa13156d20b3",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/national-c5-r5/trust.json",
+      "sha256": "924deb039c6bbca2203c386c8e3d74ba649e02ee3d06e47aaef4b934575c19ff",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r1/public_artifacts.json.gz",
+      "sha256": "4c8bac17bc0156a9029d6d886173ed0a6557b1946fbc64483c18d8ea5ce4becf",
+      "size_bytes": 83961
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r1/requests.csv",
+      "sha256": "66157ea8ae1d6737aaf2ffc365870942d964c1bc7878775fe733478d0047178e",
+      "size_bytes": 13519
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r1/summary.json",
+      "sha256": "8e3d688d514404812598e436ded380fc1d659ddf53c4f525146edcfb89a189c7",
+      "size_bytes": 953
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r1/trust.json",
+      "sha256": "0a2a2b1bb9af2e2bb577c94f0bce3045981b3c2de8fcb4836287de256b304a8f",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r2/public_artifacts.json.gz",
+      "sha256": "53c41ed7a21f009678c7c902de98ff9d3f124534be00637a1050741114aa61d5",
+      "size_bytes": 83847
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r2/requests.csv",
+      "sha256": "0e536725077b6aed702da4ba5b8c928807974caa136071984ca591ddd2391ce4",
+      "size_bytes": 13523
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r2/summary.json",
+      "sha256": "87b0159811014dde030576923423a2bbcb7e6e9f55946f317585e911985915eb",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r2/trust.json",
+      "sha256": "dc4dbacb6b5be15e5fa3b3c9de1bb4fc2e145eabbb59650948cfe8d6b463369e",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r3/public_artifacts.json.gz",
+      "sha256": "b51f722f33cbfd763f6a3b205dde8be6a75ec0aacb9eb01ac03239322ede4922",
+      "size_bytes": 83901
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r3/requests.csv",
+      "sha256": "b829bd6da5e08194f57776a0f94e4009b85fbfffdc0876e044281390bba09303",
+      "size_bytes": 13511
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r3/summary.json",
+      "sha256": "38819c6d966f36b93b25eecbc03f62a6f8ea357db02ea9fe713736d1cc9b7bd4",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r3/trust.json",
+      "sha256": "98c9392fd5dea593fdda66fde675f329f103c5ad1f39570c0e02803f2b7bfe81",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r4/public_artifacts.json.gz",
+      "sha256": "99c78bd3aa8195a4480d9f3b0c4d965dbdb73d58e2ed13cd56164a2358522790",
+      "size_bytes": 83907
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r4/requests.csv",
+      "sha256": "a786b3cc098d8b903bd177de96e23fcfb8c375de2b960ba9898f9e197f570e8a",
+      "size_bytes": 13525
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r4/summary.json",
+      "sha256": "9fa78e70a9343f18537063eb96ac1d6edb76cdbb1d35b0094de0ba6b8ca9e9c2",
+      "size_bytes": 956
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r4/trust.json",
+      "sha256": "ae8de61a3bfa16e9787c2e33bb3d28add0667be6a469d79ff5f25babf7aebe17",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r5/public_artifacts.json.gz",
+      "sha256": "d2cd4f4f738c3d6de35eadcd74f6a422a75ce9cc68f94e41b23c34d29d23937b",
+      "size_bytes": 83905
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r5/requests.csv",
+      "sha256": "8140a15635ad5099d260aa06cfdc164c54d810c0c94ecc0f65f02862695485b7",
+      "size_bytes": 13509
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r5/summary.json",
+      "sha256": "da50d7467e7e06d6040f140d0adbecd6ca15db53991dce21b9b78c759879223a",
+      "size_bytes": 954
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c1-r5/trust.json",
+      "sha256": "1770c39dace2e2af95f7a63fbcef8dd6ca83f1c4a5ac09fe9aac33a37a22a3fc",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r1/public_artifacts.json.gz",
+      "sha256": "d8d269654d526f0534ac5dd490fffd76fcbf3bb2a55f3a3e83ce82f48994a59d",
+      "size_bytes": 83904
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r1/requests.csv",
+      "sha256": "a462f8bc4102bf7cc639d6169942aefcd696832604e5cc8911e39765c3ed60e7",
+      "size_bytes": 13817
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r1/summary.json",
+      "sha256": "094eba769e6bf7ca2288715c6f8de10b3fac7576ec729e4ef9fd4b71fca98ebc",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r1/trust.json",
+      "sha256": "eeceb7fbd4ef112c0a1899ea36d461bf734487ac663c52a309dfbac7d72fa83a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r2/public_artifacts.json.gz",
+      "sha256": "3e7200af3a12e790af542802392b654ecabf1eba8dc4fbf0d8af48f52be10711",
+      "size_bytes": 83974
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r2/requests.csv",
+      "sha256": "e1ae3fb1a5b49d7df263144ea6aa38c2b0bc805367a90f87ae0f815406245b8f",
+      "size_bytes": 13814
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r2/summary.json",
+      "sha256": "f1ef8484f524916a11ef02917b15c1e2374d47b146863c56668223ab71f2ff5a",
+      "size_bytes": 956
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r2/trust.json",
+      "sha256": "68290482fe4e9690fda3299327af53a9b8497a01f78a9bc1e9da823d9645de77",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r3/public_artifacts.json.gz",
+      "sha256": "c1853fcdd83af4dfec38a959af1c1a6351604d17241e815b395051838596566a",
+      "size_bytes": 83936
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r3/requests.csv",
+      "sha256": "c4c87e6e351de1858180586689fb353f8872ee058ac0b53778c421cf30bf0d43",
+      "size_bytes": 13827
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r3/summary.json",
+      "sha256": "53a69cd7e0262eb009693dc023cfd398b8c0fee3ce2a3284d0686639132113ad",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r3/trust.json",
+      "sha256": "db2edb50a2d2818f694a9e96127af89e7cf31796655d8d69dabbbbf333bc919a",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r4/public_artifacts.json.gz",
+      "sha256": "f107831605997067e1482b3b949b0aa1047df1e52e0fa1f77770430f452b3752",
+      "size_bytes": 83977
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r4/requests.csv",
+      "sha256": "ebe2c39e9c9ba8cb95d4d8b90bf5612575044fdbd11fcb59a4c3a4614435e246",
+      "size_bytes": 13819
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r4/summary.json",
+      "sha256": "b0639132ac5613373d94e0b5b3733a891cdd767939dde064d514cc8204b29238",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r4/trust.json",
+      "sha256": "e7276a87cb406c78a8acb87a48031bef8e36ce6e65c23f30af276db03260a6a6",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r5/public_artifacts.json.gz",
+      "sha256": "b9a2b768b9931b601807348fc4bd709efce1026e3c3dde5e7762ed756238a8f1",
+      "size_bytes": 83832
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r5/requests.csv",
+      "sha256": "27213b1b7fe07ea8a38955d06405b187fe0497ee3a7cbe0a3b02fa18baced38b",
+      "size_bytes": 13813
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r5/summary.json",
+      "sha256": "5fbebc87bc6f4a0bf626f05e871d4da05cf74b161cf3a5926ef515cade54126d",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c10-r5/trust.json",
+      "sha256": "f523db248ea6166fc59d384a3c76ecf34962985d4a7f0af4b41270d61fc03c6b",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r1/public_artifacts.json.gz",
+      "sha256": "29f54ba647127f5e3b6165286b97d8faeb718cb10bd6bbf4a68cd6e847bd3863",
+      "size_bytes": 83948
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r1/requests.csv",
+      "sha256": "af80b6d01ff4222d29e7f7f4d60cb8f619d7f9f828f6fcb01d1882ec21770687",
+      "size_bytes": 13776
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r1/summary.json",
+      "sha256": "9d756d440676b323ee21c4224e39a912da9656d5c1365a2dcd9f8c8f80f43fa3",
+      "size_bytes": 952
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r1/trust.json",
+      "sha256": "865766ce691ae7867c8c35cfd6e4b1dd3193153d9ed50455044a130d2e96e559",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r2/public_artifacts.json.gz",
+      "sha256": "2d234ca89eb10fe75b701b0cbe13af963ac70f4b5c96ce8d9358a7b5b33bf27d",
+      "size_bytes": 83967
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r2/requests.csv",
+      "sha256": "b66006678ae0b9586c8e5f09012f57b2a8dbc6b97f699fda76de0d676459b7d6",
+      "size_bytes": 13780
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r2/summary.json",
+      "sha256": "bd6a3d29f7b2d96a55dd0b493fb7b4bc54c4675fadf14d763a3490043bed72e8",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r2/trust.json",
+      "sha256": "505bf004c33480faac72d8e7882e84bebb7a404322267297ec22e6070741dbe5",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r3/public_artifacts.json.gz",
+      "sha256": "ff5a9895d461e4a01c1e4c2b43dbbe73822406b04b806cd8a0991c778a1550b6",
+      "size_bytes": 83997
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r3/requests.csv",
+      "sha256": "4a31e52ef3897a23e467e2a494b72c2adb22e7714f0ae38c6a7fc5bf4e473c5a",
+      "size_bytes": 13774
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r3/summary.json",
+      "sha256": "e305062fe48112ac66e4480b9ccba5ff59b5664eb1ea522a137e5f130c1550e9",
+      "size_bytes": 952
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r3/trust.json",
+      "sha256": "7e9a69174ea4070a0633d0e9bacef00c6f497a640fb18b169823143a5e8721f6",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r4/public_artifacts.json.gz",
+      "sha256": "860ff6448a6e6646a745906ac364170c3ae80e4e7694f6ae1a7d4d557a64c2d2",
+      "size_bytes": 84063
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r4/requests.csv",
+      "sha256": "880c7b49cd97fbf29219a632f09835370b653cb03840199295ad0bf78f82ec0d",
+      "size_bytes": 13776
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r4/summary.json",
+      "sha256": "2c80c3b02c8290920709b9618d7504e0b30073f79c37c55706cbe4f48ef4898e",
+      "size_bytes": 958
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r4/trust.json",
+      "sha256": "adb1b3c8ebc2e5c2dd5edbeba7a7c36ee9e598596850368ea2a9378dcd5cca16",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r5/public_artifacts.json.gz",
+      "sha256": "37cb43e00ae2463f5eacc4a02142bc49e71ac311011335b3f5c49d3f77b0e1c3",
+      "size_bytes": 83935
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r5/requests.csv",
+      "sha256": "ebb294ba01684501b994d7704b47ce1f317734de63080030675fbf01ce63005e",
+      "size_bytes": 13770
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r5/summary.json",
+      "sha256": "98b44658952ae6d229436255b37d9e2858868f5150ae27968c133a350954850d",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c20-r5/trust.json",
+      "sha256": "0b8ef543943bc06ef9c25fea97c9e0375d217471ee64586afadf0f7384a28490",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r1/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r1/public_artifacts.json.gz",
+      "sha256": "3c2f69bd9ae9045dc0d810d5c48688d68e15880fd3dc9da5afa2221e68f57001",
+      "size_bytes": 83854
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r1/requests.csv",
+      "sha256": "b9a165a55a7aa0bfe247e45d762eeb5a77a8bbbe473523fc90906e55e4c2b05e",
+      "size_bytes": 13451
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r1/summary.json",
+      "sha256": "c9f9b37291afa4297e798099f6121bc3fb87bb616428fdcf71f4560e4215dadb",
+      "size_bytes": 957
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r1/trust.json",
+      "sha256": "33a10b36427e30b5e0844fcf0085f72f1f4122f271518037cc5a7dc29bb25896",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r2/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r2/public_artifacts.json.gz",
+      "sha256": "7932db9fff1a4e1fd0c126dffa47e77252107f76799a7cd94440b9f8779dd3b4",
+      "size_bytes": 83886
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r2/requests.csv",
+      "sha256": "0acaadea5e4e3bd9dbaa3b967931e96de6f0345be914037c57b0b564bdb90ad9",
+      "size_bytes": 13468
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r2/summary.json",
+      "sha256": "2e65b406fb2477c03a400efd6f88affb0625bb9189b10422ad4e75b7c40fcf2a",
+      "size_bytes": 953
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r2/trust.json",
+      "sha256": "19147b340d6a0a7febb7444607624ad2af9ef046cd40b8e17f54ee29a96904ca",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r3/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r3/public_artifacts.json.gz",
+      "sha256": "1ef72ba0eb44af3f62968be4927321fff4ef51638887d062147000d5ea80b22d",
+      "size_bytes": 83868
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r3/requests.csv",
+      "sha256": "72fd409c8562bb13e718867b9dfb9086c17dccc7c5a80f45b374bf5173727347",
+      "size_bytes": 13471
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r3/summary.json",
+      "sha256": "ba121022aff6c01f8944b54344c574d8c3274c54b818d3b2dffa959fa1a509ec",
+      "size_bytes": 955
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r3/trust.json",
+      "sha256": "e94d0f8e382a25749ce4f19c623c9d1341ad619f42c4258dc91d384c2e51e8a0",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r4/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r4/public_artifacts.json.gz",
+      "sha256": "02e1ffc9fccc897c6ca90c4e728a85f796bf1b792f76998d4443b3a5515a4a1c",
+      "size_bytes": 83891
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r4/requests.csv",
+      "sha256": "748fc7fb1c8f6527eeba84e09c3d361546e55a3b847643a2534108be85e5aa8c",
+      "size_bytes": 13459
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r4/summary.json",
+      "sha256": "46bf835dccd1e72ce96edf1afa2c9d080ad099026837a0bccb1462d81ed7121b",
+      "size_bytes": 953
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r4/trust.json",
+      "sha256": "fbe963958233abf9d0338c2a75e47b5dc7277c40a233fbd67b62f31dc93dc5e4",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r5/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r5/public_artifacts.json.gz",
+      "sha256": "41cd724f163c5dcee96fe46b6ef5a2c0648b200fc828ddc4e4e53e11ff7aead1",
+      "size_bytes": 83851
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r5/requests.csv",
+      "sha256": "5e5235aac465e59de0898dc64777d00073c9d10e6fa43a4c534cc373697f9c86",
+      "size_bytes": 13479
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r5/summary.json",
+      "sha256": "0aad1e1dd53e2c89a504ff8c2fc57a035f3ccb43a764f891133670d8d8c37a35",
+      "size_bytes": 954
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/trials/proxy-local-c5-r5/trust.json",
+      "sha256": "602147830eb091d0326551b807b9c06ecc76d845d5a4b242ddb6d2fa1b797422",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/verification_aggregate.csv",
+      "sha256": "6901c18c341314cc06cbf92e0b6ffea05b06ba00ba584f75a9a07ade67e692dc",
+      "size_bytes": 1097
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/verification_aggregate.json",
+      "sha256": "25ed17bebc9563475e1b2da669f399e700bd72674d2355f589439ab390e4cf01",
+      "size_bytes": 2222
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/verification_raw.csv",
+      "sha256": "671c00d2fab2438d3f6d706b16d9248081d4d1847c563ec5f59194dd60a3e526",
+      "size_bytes": 66752
+    },
+    {
+      "path": "results/reviewer_revision/benchmarks/verification_runs.csv",
+      "sha256": "d52f76d8431f009b59c6848e25ec11f7c216c8f4730a945385fb352d5b27f5ea",
+      "size_bytes": 1287
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/AI_Governance_Docker_Validation.zip",
+      "sha256": "3d400b252c81e243b5733420f75b74884852830a6cb9342fd160d94a00604185",
+      "size_bytes": 84447
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/concurrency_observations.json",
+      "sha256": "74c0b7428d4d3ddc24b09ad70551155f9a3b9fed6f75b3c7320156f28b12e597",
+      "size_bytes": 3420
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/container_dependencies.txt",
+      "sha256": "6253eba00a69d43df8cc666b3c0fb1891559ab14c57ab318e47e15c2fba9c322",
+      "size_bytes": 333
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/docker_environment.txt",
+      "sha256": "66e50940a21e78624a86820eb67fbc5080b02c48a4c3316e0cbf6673fa4fd9a8",
+      "size_bytes": 1276
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/docker_validation_summary.json",
+      "sha256": "ab4c96c6f60a5d1c0b9bf1c3d1c629fcecba25954479781d3fa3e8f8a3902262",
+      "size_bytes": 839
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/final_checkpoint.json",
+      "sha256": "6702aca4b61cb318826da15647f4a0372e9d5067558f8d1ea9c0f90fe6a1bd12",
+      "size_bytes": 448
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/image_identity.txt",
+      "sha256": "04b1e44184e80ffed4998343726711e8d4515d8f9d4929e87aaf7a8dcf53b92c",
+      "size_bytes": 90
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/independent_docker_audit.json",
+      "sha256": "dd24a96ddd3ff06d861f100628d4dd4b8f06be1e7857fd1e8f2037f86e5cecf0",
+      "size_bytes": 5308
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/independent_public_audit.json",
+      "sha256": "bedf3362ff3eaea92c3bfeeed34ff41405970db9619c84fc6161469e40d0bcc6",
+      "size_bytes": 5287
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/public_archive_provenance.json",
+      "sha256": "2f8b6c4db4b1445f786ed41a87ea99234841baa4863d2a97f4868ecc83b92b36",
+      "size_bytes": 523
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/public_trust.json",
+      "sha256": "d4ed737a7c2943bae56b5699af32592c7e0dc3e6fc553c27e585298985cdc6e6",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/docker_validation/reviewer_docker_validation_results_public.zip",
+      "sha256": "ac33ee8ba1b6fbe91a1780ae0d08ce5274d8ea5658e1925bf603ecb281d3af43",
+      "size_bytes": 190316
+    },
+    {
+      "path": "results/reviewer_revision/figures/availability_table.tex",
+      "sha256": "bf542166c891b66f9720c5c07da5b6368d2d9166e8e4a7048eef6f4bf4efbce6",
+      "size_bytes": 520
+    },
+    {
+      "path": "results/reviewer_revision/figures/matched_baseline_table.tex",
+      "sha256": "b791f17f7108b492b054c35cc5aa453ed09f64f31bbe09fbb8ea941abb33d577",
+      "size_bytes": 1097
+    },
+    {
+      "path": "results/reviewer_revision/figures/network_fault_table.tex",
+      "sha256": "55aa8305bf220a2aa5916b4d2080315e58603e7711c0a886e9ae2fdc3f0bfd83",
+      "size_bytes": 750
+    },
+    {
+      "path": "results/reviewer_revision/figures/network_table.tex",
+      "sha256": "b4c07fb78814e43c3b07717123374f87ee7cc57e1f9f56ca36c0361e242cdafd",
+      "size_bytes": 1302
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_architecture.pdf",
+      "sha256": "b3437f14e344c89807147898a86f952ac0b943b6b32ebf607ca4a5792be473ce",
+      "size_bytes": 18530
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_architecture.png",
+      "sha256": "1a64e3d921658112010ad36ee60fd06caf4551d42815183da0118874f3c5463c",
+      "size_bytes": 456034
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_concurrent_network.pdf",
+      "sha256": "5fbb2f294487921596dabf9168d3bf1ac2e1fc93627d18c9dcc8215294149626",
+      "size_bytes": 23034
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_concurrent_network.png",
+      "sha256": "57f51f11bec1bf0a4ccfb1134a9a130b9c8bec025cb6a3fcd142e6edcb25d502",
+      "size_bytes": 294015
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_matched_baselines.pdf",
+      "sha256": "cdd68771cb19c089fc6338f6cd2c955752ffaedb8580d8a64110c9621110ddd5",
+      "size_bytes": 23193
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_matched_baselines.png",
+      "sha256": "ca0ce59939483f36e991bd1cc10c01bee866f2e097cb8e6e5f266b0fcf9a8e7b",
+      "size_bytes": 258468
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_offline_verification.pdf",
+      "sha256": "131ed46790c6f073216b7a029ac2d469941d4bb99c21bc7b3700b7c6134b62f7",
+      "size_bytes": 13214
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_offline_verification.png",
+      "sha256": "d2c25dda26ff841421e29e02871c38b76f10ba7265f514e34b45821a8425494a",
+      "size_bytes": 115623
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_policy_availability.pdf",
+      "sha256": "0ef7c114ff596dee56cd2097d27d7ad89cd32757f739c9101040b7207a878202",
+      "size_bytes": 13050
+    },
+    {
+      "path": "results/reviewer_revision/figures/revision_policy_availability.png",
+      "sha256": "f3a5b9d7bc8001d79e332545ceafa0c7acd7df11cbc1f0e0e767e68a795fb60a",
+      "size_bytes": 158671
+    },
+    {
+      "path": "results/reviewer_revision/final_artifact_audit.json",
+      "sha256": "2d97e5a150827a0b68f1689424ca75dc6585ea3868de9ce92a982bb4ab56bdf2",
+      "size_bytes": 597
+    },
+    {
+      "path": "results/reviewer_revision/final_unit_tests.txt",
+      "sha256": "8bca8655545c14a26bda49d142898eaa122e9617381aa4dbbecbd01494af71d3",
+      "size_bytes": 3825
+    },
+    {
+      "path": "results/reviewer_revision/model_case/altered_artifact.json",
+      "sha256": "abce0b7ba32464ae140fc047cd994215aa5382920e2f79e4cc376ef89350b54b",
+      "size_bytes": 275
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/checkpoint.json",
+      "sha256": "5ffb1ac89a2b482086a4233948ba42440f7cc76182d14f3f3a2648808c14741e",
+      "size_bytes": 447
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/credential-0.json",
+      "sha256": "30f751b9b6a5eb86c6de31ba9e630a595feec7e82a5af4521efe088261f3503b",
+      "size_bytes": 10155
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/credential-1.json",
+      "sha256": "c135771309ab991cf3a5d70f42819bf3525da9a9c08130961cb14158435f5a25",
+      "size_bytes": 10140
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/credential-2.json",
+      "sha256": "0c9f704dd83741b32fb0dba57032cb73336c3feb66487d31ccc44dcd73afcdf0",
+      "size_bytes": 10159
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/ledger.json",
+      "sha256": "80a2b827e154770a165cccdacc35069cbdb1f9fbf86bf202ef1205627cdccb47",
+      "size_bytes": 36498
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/request-0.json",
+      "sha256": "9f910aadc982386961007b08d734f23b955045ca619301d3c8d659c194b637d7",
+      "size_bytes": 3101
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/request-1.json",
+      "sha256": "c81233304da04093da2db67d1a6d5989b8cf4e162d332284fecad40042c97072",
+      "size_bytes": 3098
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/request-2.json",
+      "sha256": "42f5acbede3de7e12357716464693d14198a7f5fa8092235068c1a1959283e03",
+      "size_bytes": 3102
+    },
+    {
+      "path": "results/reviewer_revision/model_case/equal-quorum/trust.json",
+      "sha256": "98c7b0bff8683334cb458298e2ddda6ebfa83611a71479a8441c4f8f4ca7f96d",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/model_case/holdout_synthetic.json",
+      "sha256": "d2b2732f7083ba66256fe6f1d832db13fc607860c1d728d6e032f5ba9e56dcbb",
+      "size_bytes": 70352
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/checkpoint.json",
+      "sha256": "8130eaac565aa61293c0fd4da492896041376aaaea9f2aaf6d066441e6307186",
+      "size_bytes": 447
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/credential-0.json",
+      "sha256": "6a22b90451ed4965af589e5ceb385ee7890405aa62d72d28c8cb180b11f05403",
+      "size_bytes": 10221
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/credential-1.json",
+      "sha256": "4f566da2a550e3bb23dc5a2836b61f7df95cfa2660e19f9add9c83fcd77ae8c5",
+      "size_bytes": 10205
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/ledger.json",
+      "sha256": "de76ba7a61d750dfc1243f56009f84023edbd273ffa717da2775c4422e50a1b6",
+      "size_bytes": 24515
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/request-0.json",
+      "sha256": "652e8b102f5f0a95bf8ff59731ddeecbcf94bcd35ceb3948c8a63e74be2023c2",
+      "size_bytes": 3105
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/request-1.json",
+      "sha256": "38079db1b22a329be92d64cdf7892952d267ea2fa1458e1169e37c5123d9436e",
+      "size_bytes": 3102
+    },
+    {
+      "path": "results/reviewer_revision/model_case/mandatory-quorum/trust.json",
+      "sha256": "c904295b71eb0ebea6edc649db94021dbe399a10b1f50925c4d565c0972fafae",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/model_case/metrics.json",
+      "sha256": "5e680b1f45f39c62db8b1a9b1db18ee50871bd0795c0a2d61f6db5e00b8b7a40",
+      "size_bytes": 479
+    },
+    {
+      "path": "results/reviewer_revision/model_case/scenario_results.csv",
+      "sha256": "e71e786d47995447da7277dbdf0318f2779a439a9734fa53e4da5c5f79c3e162",
+      "size_bytes": 824
+    },
+    {
+      "path": "results/reviewer_revision/model_case/scenario_results.json",
+      "sha256": "b5794a37cc8846acd62e53f5e5fd7dcd877ecb5bffe055c6330c81556b01ad69",
+      "size_bytes": 2121
+    },
+    {
+      "path": "results/reviewer_revision/model_case/summary.json",
+      "sha256": "307c92a7f4a1c233bbbe902332cdd16955a8b5bd1b4cfa6a1dd915a851b79a83",
+      "size_bytes": 1002
+    },
+    {
+      "path": "results/reviewer_revision/model_case/trained_artifact.json",
+      "sha256": "757f13a76fc69c42204cf7206e98064d9e7c8b19e9ac7d59dd85cdf5d2c25006",
+      "size_bytes": 275
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/all-required/checkpoint.json",
+      "sha256": "43d7317c5f6de59be1fba70f59713494594879eba6f227cfe136b331ba525d7d",
+      "size_bytes": 447
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/all-required/credential-0.json",
+      "sha256": "3b55567702e0939669437b8eab2a3f698280365258aa29ab7ac2778630be9b79",
+      "size_bytes": 10243
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/all-required/ledger.json",
+      "sha256": "60cf606caeeacb477da7b0442c3537a8aae8ec66b67ad7ca23a87478365ad7a1",
+      "size_bytes": 12321
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/all-required/policy.json",
+      "sha256": "044ff7b09ee4425d0035ac09189d6c1c27d0e492e9e798c5d69d48584e592909",
+      "size_bytes": 2129
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/all-required/request-0.json",
+      "sha256": "c31814b5552293d6fc9eabd36fab549295c5a2d914c05e075b8ba4fb405ca8f4",
+      "size_bytes": 3101
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/all-required/trust.json",
+      "sha256": "37131578c0949fd9de871703000afa791262df32c6e00b1cca37f6624b9560a6",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/altered_artifact.bin",
+      "sha256": "63e0e214fe28d9e30c479a8307d8a0083347076d97f0b9cab075c0a23ed71076",
+      "size_bytes": 217
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/altered_artifact.json",
+      "sha256": "abce0b7ba32464ae140fc047cd994215aa5382920e2f79e4cc376ef89350b54b",
+      "size_bytes": 275
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/checkpoint.json",
+      "sha256": "522488ef2c21eb3646b32523591c36fa756fd80859db303cab32bb847fdaf896",
+      "size_bytes": 447
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/credential-0.json",
+      "sha256": "01ca180fff4f84ef66062d39f0131772b12a6618a6c85813177716fe7c5e5007",
+      "size_bytes": 10155
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/credential-1.json",
+      "sha256": "26aea8c913f80b624f6a59fe88b4097d15a01c81e0b7d2527b7f3060d8fe93bf",
+      "size_bytes": 10140
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/credential-2.json",
+      "sha256": "80705c7ce219b9adf1aecab8910df7ee9a31778179572a80454eaa9c691d0cd0",
+      "size_bytes": 10160
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/ledger.json",
+      "sha256": "66a52ce69cc6b30265627c78f3eff4ecc3017083eea9f45d5d553f2e1a956e20",
+      "size_bytes": 36499
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/policy.json",
+      "sha256": "f99871f9adcf2ebded579d0cb1702a05dcf1c37a607743e587c84681a290c555",
+      "size_bytes": 2061
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/request-0.json",
+      "sha256": "018995dfad1e83cb3d6b448d71aad1a30d350ba03255b0de0d62bd6b6c172502",
+      "size_bytes": 3101
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/request-1.json",
+      "sha256": "df1ca8a6d76953cbb21ba55d64e04f689bbd05a1d443a8bf05a195e870833b48",
+      "size_bytes": 3098
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/request-2.json",
+      "sha256": "67bb6c40558fb7418933dc2f2595b59f62cebadfc06ba0af07c8e5a1730d1f9c",
+      "size_bytes": 3102
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/equal-quorum/trust.json",
+      "sha256": "d881f58d348d7457f2b66acb6e5ecbafcdf314506d1eb834f6ecbd707900ae86",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/holdout_synthetic.json",
+      "sha256": "d2b2732f7083ba66256fe6f1d832db13fc607860c1d728d6e032f5ba9e56dcbb",
+      "size_bytes": 70352
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/checkpoint.json",
+      "sha256": "59685349294969f17f044a521d1f00e0ef3d111cbe4effc9d7f3790d43f855ff",
+      "size_bytes": 447
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/credential-0.json",
+      "sha256": "fbebe644e3e9cb833d5a17a116de8d493d50bca90b861c5fe9c375b9d939767b",
+      "size_bytes": 10221
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/credential-1.json",
+      "sha256": "2a70a17999ebebc6d69cbcfb44a1efe4805c9c22a140bfb45a212f68c903f60a",
+      "size_bytes": 10206
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/ledger.json",
+      "sha256": "3e189e04180599eda298b70be2343de0db13376e782d38721b7f6b1339c2a74e",
+      "size_bytes": 24516
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/policy.json",
+      "sha256": "346963039012373858ddc60923a6dd2faa5554ed1a8d4e5c596c088382f0fc52",
+      "size_bytes": 2095
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/request-0.json",
+      "sha256": "407faf1743c07cf437705daed2fd0680136d17753f0524111f460d43e8d08c6a",
+      "size_bytes": 3105
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/request-1.json",
+      "sha256": "417cdeefa224d5b69fac0603d7ac9fc82c3cf37bb7b0fdb078c1f42f871ca641",
+      "size_bytes": 3102
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/mandatory-quorum/trust.json",
+      "sha256": "51d0733e7267f9df1b5bd25140b6c9c8bed1031d37a4b55058640c37443d5fc3",
+      "size_bytes": 1512
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/metrics.json",
+      "sha256": "5e680b1f45f39c62db8b1a9b1db18ee50871bd0795c0a2d61f6db5e00b8b7a40",
+      "size_bytes": 479
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/scenario_results.csv",
+      "sha256": "ac602913ad25d1e9043b6684a3cfea329ae3c598de9aaddb59e73f6d5aa1b73d",
+      "size_bytes": 1198
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/scenario_results.json",
+      "sha256": "9dc0b45ee826f3bb546c8bb97bc90cc35f5408f3d3d4472c34d71beabba3b112",
+      "size_bytes": 3172
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/summary.json",
+      "sha256": "680e9f528bbc3dae63192252075b89060397bfc4d80ab2bc307411b08f5147e4",
+      "size_bytes": 1120
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/trained_artifact.bin",
+      "sha256": "2e7272c69e4ef66d4b5fcc5d4d3532cf50f4437ea4a83ea7034ac7fe4bd418d1",
+      "size_bytes": 217
+    },
+    {
+      "path": "results/reviewer_revision/model_case_complete/trained_artifact.json",
+      "sha256": "757f13a76fc69c42204cf7206e98064d9e7c8b19e9ac7d59dd85cdf5d2c25006",
+      "size_bytes": 275
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_architecture.pdf",
+      "sha256": "c98ffd9fa1ae2f84a1bdaecde92984cb4c0f9769d241a3eb2b48d840b7cb26da",
+      "size_bytes": 24839
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_architecture.png",
+      "sha256": "65089fdd20e93bcf0140b11c0973b5876d6af48808fdfdb44b63b347c462e4a5",
+      "size_bytes": 245367
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_concurrent_network.pdf",
+      "sha256": "aa700a21bd5d15fd7a5a95e6fb3f60ce2da4d760b775bedbefc349bea2ddbb4e",
+      "size_bytes": 22849
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_concurrent_network.png",
+      "sha256": "4875f09dc65d3067092ce5bc52a20800869f8977a636195e46b48e9984305f26",
+      "size_bytes": 152755
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_matched_baselines.pdf",
+      "sha256": "87a0f02c1af8e6bf76512a5d68f9de65a3899f2a0f0c0a080f555df405decf5b",
+      "size_bytes": 22412
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_matched_baselines.png",
+      "sha256": "1f0819920689850a65954de0ac2121e38227078f405bf4ac28a6989c48f11ff3",
+      "size_bytes": 128869
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_offline_verification.pdf",
+      "sha256": "583f1b2948a1e37f036d50e8c62bc8b1af2640af0ce46b5dd6ff839215e95bf1",
+      "size_bytes": 20337
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_offline_verification.png",
+      "sha256": "398d8207a695b01dc882d50e7a18b1c1fe1cf943a3232d0ffcc39f78ad71ad7f",
+      "size_bytes": 83490
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_policy_availability.pdf",
+      "sha256": "12c95fade2d87cf9114a1a811d3119b6e087a2384d137661e1704cac442bd949",
+      "size_bytes": 12923
+    },
+    {
+      "path": "results/reviewer_revision/publication/figures/revision_policy_availability.png",
+      "sha256": "ae70814895d7a751a8f0f0dd03c4a87e1efa919777ff963a5baf04076cd0b5ae",
+      "size_bytes": 108027
+    },
+    {
+      "path": "results/reviewer_revision/publication/sections/table_matched.tex",
+      "sha256": "782e381f423bdfa961398b5f9b7989515bd18fd016f976ff2341b00698a5d303",
+      "size_bytes": 1488
+    },
+    {
+      "path": "results/reviewer_revision/publication/sections/table_network.tex",
+      "sha256": "0a3c87df1406501b29014bc2ccda4bdb94538e9f3683c44350accc3061e17f54",
+      "size_bytes": 1782
+    },
+    {
+      "path": "results/reviewer_revision/publication/sections/table_network_fault.tex",
+      "sha256": "243ae22365fca5e005f57f822ea4375e93cf6f098f2677bcba534af577597e19",
+      "size_bytes": 1165
+    },
+    {
+      "path": "results/reviewer_revision/publication/sections/table_verification.tex",
+      "sha256": "0fbfdecb1fedd79759daa43a0660c3cc130ccdc491b54a669193e16dbdf3eec4",
+      "size_bytes": 880
+    },
+    {
+      "path": "reviewer_revision/__init__.py",
+      "sha256": "829244e13665882587906bcc900611022219327faa2d833534f738f100007608",
+      "size_bytes": 107
+    },
+    {
+      "path": "reviewer_revision/adversarial.py",
+      "sha256": "5ce6d42c45ed8da8910b20106c75535e15e1dc3383e6f2c6ac000c67c035de1a",
+      "size_bytes": 19413
+    },
+    {
+      "path": "reviewer_revision/architecture.dot",
+      "sha256": "6441d7cc136681a36bd09fd62118eaa30edbff985b3fa0c2ed2b6f872e692b56",
+      "size_bytes": 3000
+    },
+    {
+      "path": "reviewer_revision/attack_lab.py",
+      "sha256": "23190b3e897eed226f7a21e13fe7f859f0403b1c3c98ffde45f5248926f1e6dc",
+      "size_bytes": 2064
+    },
+    {
+      "path": "reviewer_revision/audit_docker_evidence.py",
+      "sha256": "a361a6194b058f20236599cb7f1511665cd4a998fc0b78fd368231050fcbb36d",
+      "size_bytes": 17120
+    },
+    {
+      "path": "reviewer_revision/audit_results.py",
+      "sha256": "f9559701c3d0f85ccf9f4fff2aecba73db18cec7862067233bf1060a39df913b",
+      "size_bytes": 4416
+    },
+    {
+      "path": "reviewer_revision/benchmark.py",
+      "sha256": "f975ec436fd69af5586366f876d179992f48a837b1d22657a916693ab04505f7",
+      "size_bytes": 24796
+    },
+    {
+      "path": "reviewer_revision/bootstrap.py",
+      "sha256": "7b31f6e428971057dbcdc91f80c2922d77b331cee5d8c08474257289e29d18b0",
+      "size_bytes": 3753
+    },
+    {
+      "path": "reviewer_revision/checkpoints.py",
+      "sha256": "3e19150b62251103d2a876b85d80bbdcf8c62c91456fc2ebed9180a288b38a96",
+      "size_bytes": 8480
+    },
+    {
+      "path": "reviewer_revision/credentials.py",
+      "sha256": "caac1e1ade7c0774e36988ddc13e8fd2b2c175aaf136e39345d1b2b58d4d99e8",
+      "size_bytes": 13742
+    },
+    {
+      "path": "reviewer_revision/crypto.py",
+      "sha256": "80966339da1ef64a87fcce531b4bf9b1c22c60ca9f5f4e8418dcea3cce5541db",
+      "size_bytes": 5713
+    },
+    {
+      "path": "reviewer_revision/demo.py",
+      "sha256": "aacd449acc8a59c9a558fdd36021cc339e86b2e5b697a3d2494ad173b17b52cb",
+      "size_bytes": 2335
+    },
+    {
+      "path": "reviewer_revision/docker_compose_audit.py",
+      "sha256": "2ff1928d6d447a0bd5c5c95703eedbb87ce52fc2b4a517f371155c5b11eb313a",
+      "size_bytes": 5468
+    },
+    {
+      "path": "reviewer_revision/docker_validation.py",
+      "sha256": "4d2b0eca9cc63820b05d3f8e6fb1f7d78a48a2edaa48f9bd1b4da3054c3c8156",
+      "size_bytes": 18592
+    },
+    {
+      "path": "reviewer_revision/harness.py",
+      "sha256": "61d0f81a9590f390008c12414f8dac019c9eff6729800c1b7d73e546edfeaa8c",
+      "size_bytes": 8007
+    },
+    {
+      "path": "reviewer_revision/ledger.py",
+      "sha256": "8c06226f964a4e32d0fa4f8f396971457f99b85865d02a87e718192cdeab140c",
+      "size_bytes": 8705
+    },
+    {
+      "path": "reviewer_revision/manifest.py",
+      "sha256": "fe1e612dbd59e48b342dfd687e330f4d419f3ac6a52857e82e4d69006db16089",
+      "size_bytes": 1928
+    },
+    {
+      "path": "reviewer_revision/model_case.py",
+      "sha256": "2fd17476ce6ef91b64831daeb6e358ffc6ea93bc55b67792f76ee126ee3ccd53",
+      "size_bytes": 9759
+    },
+    {
+      "path": "reviewer_revision/network.py",
+      "sha256": "0b03389f70401c41c11febb52aa05111acdb0d24128d83b1d160c25bbdaef60b",
+      "size_bytes": 2424
+    },
+    {
+      "path": "reviewer_revision/plot_results.py",
+      "sha256": "6514808c6fd60b8d7dd774913bd96a5fecae270f807f90f32d60907a766db5b9",
+      "size_bytes": 7745
+    },
+    {
+      "path": "reviewer_revision/profiles.py",
+      "sha256": "fda6e82e6b1e1ea899a5e544b6d35217c6121458999836f4faf9fe4f02dbb195",
+      "size_bytes": 6453
+    },
+    {
+      "path": "reviewer_revision/requests.py",
+      "sha256": "d28d5d49573bef5bc1aab1077c7b5f26048391568c2ad9193a5da1f431307930",
+      "size_bytes": 5605
+    },
+    {
+      "path": "reviewer_revision/services.py",
+      "sha256": "d6b38a11c0da56346e12cce6dcc4154566f57cf10be74a3f8cef77498a3dfbe6",
+      "size_bytes": 10004
+    },
+    {
+      "path": "reviewer_revision/verify.py",
+      "sha256": "a0e0bee5bfeb81ea5555101bf82f3f4025d79553f6fcc5af1e8d07d3ef4c5ea6",
+      "size_bytes": 3126
+    },
+    {
+      "path": "reviewer_revision/verify_crypto.mjs",
+      "sha256": "7c9e5d8f870c6c12cb8efe5d8e6c669d1ade0bc4ab715cc41b2080ea244b6b70",
+      "size_bytes": 6399
+    },
+    {
+      "path": "reviewer_revision/votes.py",
+      "sha256": "5a908c09f44bf64fd937ed234d85b5dbe329971b0cdccd7783c459b916415d6c",
+      "size_bytes": 8166
+    },
+    {
+      "path": "reviewer_revision.ignore",
+      "sha256": "9059b55670b2ef3300247b71984311b4c967446e09f963c9c5dcb9d0b231ab10",
+      "size_bytes": 399
+    },
+    {
+      "path": "tests/test_reviewer_revision.py",
+      "sha256": "6ba5756d5b341732a5379512c045a8b5e18fec54557e35e79bd317902af7fe71",
+      "size_bytes": 17245
+    }
+  ],
+  "manifest_version": "revision-release-2.0",
+  "model_case": {
+    "all_matched_expected": true,
+    "altered_metrics": {
+      "accuracy_ppm": 47000,
+      "demographic_parity_gap_ppm": 21236,
+      "group_counts": [
+        470,
+        530
+      ],
+      "held_out_count": 1000,
+      "positive_prediction_rate_ppm": [
+        504255,
+        483019
+      ]
+    },
+    "held_out_count": 1000,
+    "limitations": [
+      "Synthetic population; no practitioners or real model data involved",
+      "The optional industry quality rejection can be bypassed by three other approvals in equal and two-mandatory-role profiles; the all-required policy blocks it",
+      "Rules inspect supplied reports; actual inference measurement here is independently reproducible but not mandatory in the core validator service"
+    ],
+    "original_metrics": {
+      "accuracy_ppm": 953000,
+      "demographic_parity_gap_ppm": 21236,
+      "group_counts": [
+        470,
+        530
+      ],
+      "held_out_count": 1000,
+      "positive_prediction_rate_ppm": [
+        495745,
+        516981
+      ]
+    },
+    "profiles": [
+      "equal-quorum",
+      "mandatory-quorum",
+      "all-required"
+    ],
+    "scenario_checks": 12,
+    "seed": 20261211,
+    "training_count": 3000
+  },
+  "publication_preflight": {
+    "files": 855,
+    "gzip_payloads": 135,
+    "max_file_size_bytes": 2072625,
+    "sensitive_pattern_scan": "PASS",
+    "zip_members": 100
+  },
+  "scope": "Additive public research artifact; no historical data modifications, private keys, unpublished manuscript or reviewer correspondence",
+  "source_archives": {
+    "AI_Governance_Docker_Evidence_Supplement.zip": {
+      "archive_sha256": "0c858314772af3569b3bb0bffb37dd80032ec5749a9054085cf657c7ab84e784",
+      "verified_original_manifest_entries": 18
+    },
+    "AI_Governance_Reviewer_Revision.zip": {
+      "archive_sha256": "7ce06b4530d3eca4aba23107e745c0466f6f06c03e9eb7af98b3d0d121af897e",
+      "verified_original_manifest_entries": 826
+    }
+  }
+}

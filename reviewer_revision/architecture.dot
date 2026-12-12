@@ -1,0 +1,35 @@
+digraph Governance {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.60", splines=polyline, outputorder=edgesfirst, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", color="#506478", fillcolor="#F0F5FA", fontname="DejaVu Sans", fontsize=11, margin="0.20,0.13", penwidth=1.1];
+  edge [color="#596B7D", fontname="DejaVu Sans", fontsize=9, arrowsize=0.72, penwidth=1.1];
+  Applicant [label="Applicant\nModel bytes + evidence documents\nMetadata and SHA-256 digests", fillcolor="#F5F7FA"];
+  Coordinator [label="Governance coordinator\nVerify submitted bytes and reserve request\nCollect authenticated endorsements\nEvaluate pinned approval policy\nIssue credential; commit local transaction", fillcolor="#DCEBF6", color="#315C84", penwidth=1.6];
+  Federal [label="Federal reviewer\nSimulated policy checks\nPersistent Ed25519 key", fillcolor="#E6F4F0", color="#398775"];
+  State [label="State reviewer\nSimulated policy checks\nPersistent Ed25519 key", fillcolor="#E6F4F0", color="#398775"];
+  Industry [label="Industry reviewer\nSimulated policy checks\nPersistent Ed25519 key", fillcolor="#E6F4F0", color="#398775"];
+  Responsible [label="Responsible-AI reviewer\nSimulated policy checks\nPersistent Ed25519 key", fillcolor="#E6F4F0", color="#398775"];
+  Registry [label="Verifier's trusted configuration\nPinned public identities, policy hash\nLocal revocation snapshot", fillcolor="#FFF4E2", color="#A67532"];
+  Store [label="Coordinator-local audit store\nHash-linked blocks + full credentials\nPending and rejected request status", fillcolor="#F0F5FA"];
+  Witness [label="Separate checkpoint witness\nVerify log extension and endorsements\nSign and retain ledger head", fillcolor="#F0E9FA", color="#8063A1"];
+  Verify [label="Offline relying-party verification\nIssuer proof + distinct validator signatures\nOptional supplied model/evidence bytes\nOptional independently obtained checkpoint", fillcolor="#E1F1EC", color="#398775"];
+  {rank=same; Federal; State; Industry; Responsible;}
+  {rank=same; Registry; Store; Witness;}
+  Applicant -> Coordinator [label=" single submission"];
+  Federal -> State [style=invis, weight=10];
+  State -> Industry [style=invis, weight=10];
+  Industry -> Responsible [style=invis, weight=10];
+  Coordinator -> Federal [dir=both, label=" request / vote"];
+  Coordinator -> State [dir=both, label=" request / vote"];
+  Coordinator -> Industry [dir=both, label=" request / vote"];
+  Coordinator -> Responsible [dir=both, label=" request / vote"];
+  Federal -> Store [style=invis];
+  State -> Store [style=invis];
+  Industry -> Store [style=invis];
+  Responsible -> Store [style=invis];
+  Coordinator -> Store [constraint=false, label=" atomic write"];
+  Store -> Witness [label=" exported prefix"];
+  Registry -> Coordinator [style=dashed, constraint=false];
+  Registry -> Verify [label=" independently provisioned"];
+  Store -> Verify [label=" credential + log"];
+  Witness -> Verify [label=" retained checkpoint"];
+}

@@ -1,0 +1,38 @@
+{
+  "all_matched_expected": true,
+  "altered_metrics": {
+    "accuracy_ppm": 47000,
+    "demographic_parity_gap_ppm": 21236,
+    "group_counts": [
+      470,
+      530
+    ],
+    "held_out_count": 1000,
+    "positive_prediction_rate_ppm": [
+      504255,
+      483019
+    ]
+  },
+  "held_out_count": 1000,
+  "limitations": [
+    "Synthetic population; no practitioners or real model data involved",
+    "The optional industry quality rejection can be bypassed by three other approvals even in the demonstrated mandatory profile",
+    "Rules inspect supplied reports; actual inference measurement here is independently reproducible but not mandatory in the core validator service"
+  ],
+  "original_metrics": {
+    "accuracy_ppm": 953000,
+    "demographic_parity_gap_ppm": 21236,
+    "group_counts": [
+      470,
+      530
+    ],
+    "held_out_count": 1000,
+    "positive_prediction_rate_ppm": [
+      495745,
+      516981
+    ]
+  },
+  "scenario_checks": 8,
+  "seed": 20261211,
+  "training_count": 3000
+}

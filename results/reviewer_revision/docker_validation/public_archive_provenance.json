@@ -1,0 +1,9 @@
+{
+  "original_upload_sha256": "c6312f5f829d69f64fd33ee661bdb5429a44715c77c86ca5344427ec7f02686e",
+  "public_archive_sha256": "ac33ee8ba1b6fbe91a1780ae0d08ce5274d8ea5658e1925bf603ecb281d3af43",
+  "modified_members": [
+    "console.log"
+  ],
+  "modification": "Replaced the Mac home-directory username in the console log with [redacted]. No experiment observation, signed object or manifest-listed file was changed. The runner intentionally excluded console.log from its manifest.",
+  "manifest_listed_files_unchanged": 64
+}

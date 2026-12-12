@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements-reviewer.txt .
+RUN pip install --no-cache-dir -r requirements-reviewer.txt
+COPY reviewer_revision ./reviewer_revision
+COPY tests/test_reviewer_revision.py ./tests/test_reviewer_revision.py
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "reviewer_revision.services:make_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

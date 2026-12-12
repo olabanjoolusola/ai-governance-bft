@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{\rev{International response faults with ten concurrent clients: means and 95\% confidence intervals (five trials per condition).}}
+\label{tab:network-fault-results}
+\revisioncolor
+\setlength{\tabcolsep}{3.3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Condition} & \textbf{Committed} & \shortstack[c]{\textbf{Response/s}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{Commit/s}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{Mean ms}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{P95 ms}\\\textbf{[95\% CI]}} \\
+\midrule
+Industry blocked & 500/500 & 31.27 [29.87, 32.67] & 31.27 [29.87, 32.67] & 307.05 [289.76, 324.35] & 407.37 [384.11, 430.62] \\
+Federal blocked & 0/500 & 34.29 [32.90, 35.67] & 0.00 [0.00, 0.00] & 279.66 [270.65, 288.66] & 361.97 [346.55, 377.38] \\
+Two optional blocked & 0/500 & 35.48 [34.44, 36.51] & 0.00 [0.00, 0.00] & 270.99 [262.67, 279.30] & 371.00 [321.00, 421.00] \\
+20\% response loss & 310/500 & 32.02 [30.97, 33.06] & 19.85 [17.16, 22.53] & 299.50 [287.82, 311.19] & 404.83 [392.59, 417.07] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

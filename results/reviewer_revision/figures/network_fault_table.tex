@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mandatory-review response-loss and unavailability profiles: mean and 95\% confidence interval across five runs.}
+\label{tab:revision-network-fault}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & Clients & Commit count & Commit/s [95\% CI] & Mean latency (ms) [95\% CI] \\
+\hline
+international loss 20pct & 10 & 310/500 & 19.85 [17.16, 22.53] & 299.50 [287.82, 311.19] \\
+international mandatory down & 10 & 0/500 & 0.00 [0.00, 0.00] & 279.66 [270.65, 288.66] \\
+international optional down & 10 & 500/500 & 31.27 [29.87, 32.67] & 307.05 [289.76, 324.35] \\
+international two down & 10 & 0/500 & 0.00 [0.00, 0.00] & 270.99 [262.67, 279.30] \\
+\hline
+\end{tabular}}
+\end{table}

@@ -1,0 +1,33 @@
+test_tampered_credential_is_rejected (test_credentials.CredentialTests.test_tampered_credential_is_rejected) ... ok
+test_valid_credential (test_credentials.CredentialTests.test_valid_credential) ... ok
+test_wrong_issuer_is_rejected (test_credentials.CredentialTests.test_wrong_issuer_is_rejected) ... ok
+test_wrong_model_hash_is_rejected (test_credentials.CredentialTests.test_wrong_model_hash_is_rejected) ... ok
+test_wrong_signing_key_is_rejected (test_credentials.CredentialTests.test_wrong_signing_key_is_rejected) ... ok
+test_all_required_policy_blocks_optional_negative_or_outage (test_reviewer_revision.RevisionTests.test_all_required_policy_blocks_optional_negative_or_outage) ... ok
+test_bad_vote_hash_even_if_issuer_resigns (test_reviewer_revision.RevisionTests.test_bad_vote_hash_even_if_issuer_resigns) ... ok
+test_checkpoint_detects_recomputed_history_and_truncation (test_reviewer_revision.RevisionTests.test_checkpoint_detects_recomputed_history_and_truncation) ... ok
+test_compromised_issuer_cannot_forge_three_validator_endorsements (test_reviewer_revision.RevisionTests.test_compromised_issuer_cannot_forge_three_validator_endorsements) ... ok
+test_coordinator_replay_and_credential_atomicity (test_reviewer_revision.RevisionTests.test_coordinator_replay_and_credential_atomicity) ... ok
+test_cross_ledger_vote_binding (test_reviewer_revision.RevisionTests.test_cross_ledger_vote_binding) ... ok
+test_duplicate_public_keys_rejected (test_reviewer_revision.RevisionTests.test_duplicate_public_keys_rejected) ... ok
+test_edits_with_new_digest_are_a_new_submission_not_an_integrity_failure (test_reviewer_revision.RevisionTests.test_edits_with_new_digest_are_a_new_submission_not_an_integrity_failure) ... ok
+test_equal_quorum_can_accept_despite_federal_reject (test_reviewer_revision.RevisionTests.test_equal_quorum_can_accept_despite_federal_reject) ... ok
+test_equivocation_disclosed_and_honest_store_persistent (test_reviewer_revision.RevisionTests.test_equivocation_disclosed_and_honest_store_persistent) ... ok
+test_issuer_cannot_lower_quorum_or_duplicate_votes (test_reviewer_revision.RevisionTests.test_issuer_cannot_lower_quorum_or_duplicate_votes) ... ok
+test_jcs_subset_utf16_and_invalid_inputs (test_reviewer_revision.RevisionTests.test_jcs_subset_utf16_and_invalid_inputs) ... ok
+test_key_rotation_changes_pins_but_archived_trust_can_verify_history (test_reviewer_revision.RevisionTests.test_key_rotation_changes_pins_but_archived_trust_can_verify_history) ... ok
+test_mandatory_reject_and_missing (test_reviewer_revision.RevisionTests.test_mandatory_reject_and_missing) ... ok
+test_no_approval_if_two_missing (test_reviewer_revision.RevisionTests.test_no_approval_if_two_missing) ... ok
+test_old_endorsement_cannot_be_replayed_on_new_request (test_reviewer_revision.RevisionTests.test_old_endorsement_cannot_be_replayed_on_new_request) ... ok
+test_revoked_credential_and_issuer (test_reviewer_revision.RevisionTests.test_revoked_credential_and_issuer) ... ok
+test_substituted_artifact_bytes (test_reviewer_revision.RevisionTests.test_substituted_artifact_bytes) ... ok
+test_substituted_evidence_bytes (test_reviewer_revision.RevisionTests.test_substituted_evidence_bytes) ... ok
+test_unpinned_validator_key_and_revocation (test_reviewer_revision.RevisionTests.test_unpinned_validator_key_and_revocation) ... ok
+test_valid_public_only_and_full_evidence (test_reviewer_revision.RevisionTests.test_valid_public_only_and_full_evidence) ... ok
+test_w3c_published_jcs_cryptographic_vector (test_reviewer_revision.RevisionTests.test_w3c_published_jcs_cryptographic_vector) ... ok
+test_witness_rejects_forged_credential (test_reviewer_revision.RevisionTests.test_witness_rejects_forged_credential) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.164s
+
+OK

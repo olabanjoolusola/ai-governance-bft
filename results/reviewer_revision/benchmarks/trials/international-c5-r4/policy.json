@@ -1,0 +1,94 @@
+{
+  "common_rules": [
+    {
+      "field": "risk_class",
+      "id": "C1",
+      "op": "not_equal",
+      "source": "record",
+      "value": "prohibited"
+    },
+    {
+      "document": "model_card",
+      "field": "intended_use_documented",
+      "id": "C2",
+      "op": "equals",
+      "value": true
+    }
+  ],
+  "interpretation": "Illustrative checks of submitted evidence; no determination of legal compliance.",
+  "mandatory_validators": [
+    "federal",
+    "state"
+  ],
+  "policy_id": "AI-GOV-DEMO",
+  "policy_version": "2026.2",
+  "profile": "mandatory-quorum",
+  "required_quorum": 3,
+  "schema": "synthetic-ai-review-policy-v2",
+  "scope_rules": {
+    "federal": [
+      {
+        "document": "legal_review",
+        "field": "legal_basis_documented",
+        "id": "F1",
+        "op": "equals",
+        "value": true
+      },
+      {
+        "document": "legal_review",
+        "field": "risk_management_documented",
+        "id": "F2",
+        "op": "equals",
+        "value": true
+      }
+    ],
+    "industry": [
+      {
+        "document": "validation_report",
+        "field": "accuracy_ppm",
+        "id": "I1",
+        "op": "min",
+        "value": 850000
+      },
+      {
+        "document": "validation_report",
+        "field": "robustness_test_documented",
+        "id": "I2",
+        "op": "equals",
+        "value": true
+      }
+    ],
+    "responsible-ai": [
+      {
+        "document": "responsible_ai_report",
+        "field": "fairness_gap_ppm",
+        "id": "R1",
+        "op": "max",
+        "value": 100000
+      },
+      {
+        "document": "responsible_ai_report",
+        "field": "human_oversight_documented",
+        "id": "R2",
+        "op": "equals",
+        "value": true
+      }
+    ],
+    "state": [
+      {
+        "document": "dataset_statement",
+        "field": "data_provenance_documented",
+        "id": "S1",
+        "op": "equals",
+        "value": true
+      },
+      {
+        "document": "dataset_statement",
+        "field": "privacy_review_documented",
+        "id": "S2",
+        "op": "equals",
+        "value": true
+      }
+    ]
+  }
+}

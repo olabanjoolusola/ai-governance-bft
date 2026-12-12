@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{\rev{Matched offline verification: means and 95\% confidence intervals (five batches of 100 credentials per mode).}}
+\label{tab:credential-results}
+\revisioncolor
+\setlength{\tabcolsep}{3.3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Profile} & \textbf{Valid/total} & \shortstack[c]{\textbf{Verifications/s}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{Mean ms}\\\textbf{[95\% CI]}} & \shortstack[c]{\textbf{P95 ms}\\\textbf{[95\% CI]}} \\
+\midrule
+Issuer-only & 500/500 & 857.91 [821.36, 894.45] & 1.166 [1.116, 1.215] & 1.505 [1.287, 1.723] \\
+Equal 3/4 & 500/500 & 325.79 [289.67, 361.90] & 3.087 [2.747, 3.427] & 3.502 [2.871, 4.133] \\
+Mandatory 3/4 & 500/500 & 333.30 [293.89, 372.71] & 3.022 [2.621, 3.424] & 3.449 [3.011, 3.887] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

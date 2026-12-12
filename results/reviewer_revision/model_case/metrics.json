@@ -1,0 +1,28 @@
+{
+  "altered": {
+    "accuracy_ppm": 47000,
+    "demographic_parity_gap_ppm": 21236,
+    "group_counts": [
+      470,
+      530
+    ],
+    "held_out_count": 1000,
+    "positive_prediction_rate_ppm": [
+      504255,
+      483019
+    ]
+  },
+  "original": {
+    "accuracy_ppm": 953000,
+    "demographic_parity_gap_ppm": 21236,
+    "group_counts": [
+      470,
+      530
+    ],
+    "held_out_count": 1000,
+    "positive_prediction_rate_ppm": [
+      495745,
+      516981
+    ]
+  }
+}

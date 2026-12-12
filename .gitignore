@@ -85,3 +85,16 @@ results/w3c_network_profiles/international_one_failure_run_*/
 # Invalid proxy run caused by stale test registry
 results/distributed-20261004-211737-raw.csv
 results/distributed-20261004-211737-summary.json
+
+# Reviewer revision: private runtime and generated outputs
+.review-runtime/
+.review-venv/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+validation-results/
+results/reviewer_new/
+results/reviewer_docker_smoke/
+experiments/reviewer_publication/figures/
+experiments/reviewer_publication/sections/

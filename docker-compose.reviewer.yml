@@ -1,0 +1,88 @@
+name: ai-governance-reviewer
+
+x-review-service: &review-service
+  build:
+    context: .
+    dockerfile: Dockerfile.reviewer
+  image: ai-governance-reviewer:local
+  restart: "no"
+  networks: [review-network]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8000/health',timeout=2).read()"]
+    interval: 2s
+    timeout: 3s
+    retries: 20
+
+x-validator-env: &validator-env
+  REVISION_ROLE: validator
+  REVISION_TRUST_PATH: /public/trust.json
+  REVISION_KEY_PATH: /runtime/private_key.pem
+  REVISION_DB_PATH: /runtime/votes.sqlite3
+
+services:
+  federal-validator:
+    <<: *review-service
+    environment:
+      <<: *validator-env
+      REVISION_VALIDATOR_ID: federal
+    volumes:
+      - ./.review-runtime/public:/public:ro
+      - ./.review-runtime/validators/federal:/runtime
+  state-validator:
+    <<: *review-service
+    environment:
+      <<: *validator-env
+      REVISION_VALIDATOR_ID: state
+    volumes:
+      - ./.review-runtime/public:/public:ro
+      - ./.review-runtime/validators/state:/runtime
+  industry-validator:
+    <<: *review-service
+    environment:
+      <<: *validator-env
+      REVISION_VALIDATOR_ID: industry
+    volumes:
+      - ./.review-runtime/public:/public:ro
+      - ./.review-runtime/validators/industry:/runtime
+  responsible-ai-validator:
+    <<: *review-service
+    environment:
+      <<: *validator-env
+      REVISION_VALIDATOR_ID: responsible-ai
+    volumes:
+      - ./.review-runtime/public:/public:ro
+      - ./.review-runtime/validators/responsible-ai:/runtime
+  coordinator:
+    <<: *review-service
+    environment:
+      REVISION_ROLE: coordinator
+      REVISION_TRUST_PATH: /public/trust.json
+      REVISION_POLICY_PATH: /public/mandatory-quorum.json
+      REVISION_KEY_PATH: /runtime/private_key.pem
+      REVISION_DB_PATH: /runtime/governance.sqlite3
+      REVISION_TIMEOUT_SECONDS: "2"
+      REVISION_VALIDATOR_URLS: '{"federal":"http://federal-validator:8000","state":"http://state-validator:8000","industry":"http://industry-validator:8000","responsible-ai":"http://responsible-ai-validator:8000"}'
+    volumes:
+      - ./.review-runtime/public:/public:ro
+      - ./.review-runtime/issuer:/runtime
+    ports: ["127.0.0.1:8180:8000"]
+    depends_on:
+      federal-validator: {condition: service_healthy}
+      state-validator: {condition: service_healthy}
+      industry-validator: {condition: service_healthy}
+      responsible-ai-validator: {condition: service_healthy}
+  witness:
+    <<: *review-service
+    environment:
+      REVISION_ROLE: witness
+      REVISION_TRUST_PATH: /public/trust.json
+      REVISION_POLICY_PATH: /public/mandatory-quorum.json
+      REVISION_KEY_PATH: /runtime/private_key.pem
+      REVISION_DB_PATH: /runtime/checkpoints.sqlite3
+    volumes:
+      - ./.review-runtime/public:/public:ro
+      - ./.review-runtime/witness:/runtime
+    ports: ["127.0.0.1:8181:8000"]
+
+networks:
+  review-network: {}

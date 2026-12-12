@@ -1,0 +1,22 @@
+# Add these lines to the project's existing .gitignore.
+.review-runtime/
+.review-venv/
+__pycache__/
+*.py[cod]
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+seen_requests.txt
+**/seen_requests.txt
+validation-results/
+results/reviewer_new/
+results/reviewer_docker_smoke/
+experiments/reviewer_publication/figures/
+experiments/reviewer_publication/sections/

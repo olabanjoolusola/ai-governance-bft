@@ -1,0 +1,68 @@
+{
+  "blocks": [
+    {
+      "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+      "block_hash": "bf6e4d340fb883bff61240a8376cc67f6d3f2922225de559e3613b60338473f7",
+      "committed_at": "2000-01-01T00:00:00Z",
+      "credential_hash": "eb48a43245931a829c43388c6bb3f06a343d66ddee56e738a9e47f5cd8ced2e6",
+      "credential_id": "urn:uuid:a0cfe929-02ae-4f40-9a23-35df26a4876a",
+      "height": 0,
+      "issuer": "did:key:z6MkoZbMM6T2GxXtHLL1uFuyRrYtmbA86yDVQkyXtw68aUUu",
+      "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+      "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "mandatory-quorum",
+      "record_hash": "e8aa7faefae48b637452f35fef940b6ea9f68ac057ecc4e18f8b439d365097c2",
+      "request_id": "optional-fairness-reject",
+      "schema": "governance-audit-block-v2"
+    },
+    {
+      "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+      "block_hash": "5a8a3d6fe4a63abd53adbb1bfd8df81ac5499273ba8c7f0c3331c9c451139cea",
+      "committed_at": "2026-12-12T03:17:06.275424Z",
+      "credential_hash": "7d5161ab4a161c8ae1c0931bbeba65e64dd76ed449566ff7d2d410a477ef4334",
+      "credential_id": "urn:uuid:d31cb1c4-1243-4702-9ee4-8852d06f4914",
+      "height": 1,
+      "issuer": "did:key:z6MkoZbMM6T2GxXtHLL1uFuyRrYtmbA86yDVQkyXtw68aUUu",
+      "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+      "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+      "previous_hash": "bf6e4d340fb883bff61240a8376cc67f6d3f2922225de559e3613b60338473f7",
+      "profile": "mandatory-quorum",
+      "record_hash": "af2f1b6e4679f063fba22405cec1a27c5d38dd04da114f032030b531f45e74bb",
+      "request_id": "original-valid",
+      "schema": "governance-audit-block-v2"
+    },
+    {
+      "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+      "block_hash": "f595d0f4a2ea73e65235dc78dd251c7baef2ad89651948dc4d4fa2d8f96d0e82",
+      "committed_at": "2026-12-12T03:17:06.294908Z",
+      "credential_hash": "cdb11856356cab496a0c4f40d8ce920d80263218377a4609547b13fba857bc61",
+      "credential_id": "urn:uuid:973d6f09-fd3b-4ea6-924f-55e0cbd3deb3",
+      "height": 2,
+      "issuer": "did:key:z6MkoZbMM6T2GxXtHLL1uFuyRrYtmbA86yDVQkyXtw68aUUu",
+      "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+      "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+      "previous_hash": "5a8a3d6fe4a63abd53adbb1bfd8df81ac5499273ba8c7f0c3331c9c451139cea",
+      "profile": "mandatory-quorum",
+      "record_hash": "8f86bca21d02f1b93d4febe5e6c82274a8d1340f72769f5d61dff5cfa6124ed8",
+      "request_id": "metadata-rehashed",
+      "schema": "governance-audit-block-v2"
+    },
+    {
+      "artifact_hash": "9cf75e1314631c6d036fc53d87c0c4c0055537e7f4877000146d6ef9ae0a9778",
+      "block_hash": "4fc5640e4611717456524af6e3d7d1add9c62026039f9d61cb09f6cb07040986",
+      "committed_at": "2026-12-12T03:17:06.527425Z",
+      "credential_hash": "9590664db25753f71d5ea79bb08e6244f56f80f38c0bad978cb41b328d69af05",
+      "credential_id": "urn:uuid:d6a9c939-f48e-483a-b7bf-56df434a4eb2",
+      "height": 3,
+      "issuer": "did:key:z6MkoZbMM6T2GxXtHLL1uFuyRrYtmbA86yDVQkyXtw68aUUu",
+      "ledger_id": "urn:uuid:be5dc8c8-f033-4f5e-b5e5-3b8dda17c673",
+      "policy_hash": "44d9d91413a08ed669eb870af35bd0acf888162ab4d552919ac29929759f2667",
+      "previous_hash": "f595d0f4a2ea73e65235dc78dd251c7baef2ad89651948dc4d4fa2d8f96d0e82",
+      "profile": "mandatory-quorum",
+      "record_hash": "af2f1b6e4679f063fba22405cec1a27c5d38dd04da114f032030b531f45e74bb",
+      "request_id": "offline-industry",
+      "schema": "governance-audit-block-v2"
+    }
+  ]
+}

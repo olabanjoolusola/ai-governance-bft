@@ -1,0 +1,172 @@
+{
+  "all_service_pids_changed_after_restart": true,
+  "archive_files": 66,
+  "checkpoint_block_counts": {
+    "baseline": 2,
+    "before_restart": 24,
+    "final": 25
+  },
+  "checkpoint_heads": {
+    "baseline": "98f941baa8e37f76f0ab0cbe35e09c3bf780035a9c1c4bd3016ef47b6b09910f",
+    "before_restart": "05a3fddd199e9cc8948030cc8d9a73ed21e974fc73486b8ad3763bfe15b21397",
+    "final": "a6d8be48d50d391e854e4cae343533d0c0495372e4a1905877d2681647cfa288"
+  },
+  "cleanup_exit_code": 0,
+  "concurrent_smoke_test": {
+    "clients": 5,
+    "committed": 20,
+    "maximum_client_latency_ms": 108.568,
+    "mean_client_latency_ms": 50.80355,
+    "median_client_latency_ms": 39.682,
+    "minimum_client_latency_ms": 28.13,
+    "p95_client_latency_ms": 98.65475,
+    "requests": 20,
+    "sd_client_latency_ms": 22.601757303534935
+  },
+  "deployment_checks_passed": 52,
+  "distinct_signing_identities": 6,
+  "environment": {
+    "compose": "Docker Compose version v5.4.0",
+    "docker_desktop": "Docker Desktop 4.88.1 (237512)",
+    "engine": "29.7.2",
+    "host_os": "Darwin 25.6.0 arm64",
+    "image_architecture": "arm64",
+    "image_id": "sha256:d6e4d793a6ef07e505e5b20794fbc5594210f40a43f75ce0c3418f8b2d285e0b",
+    "image_os": "linux",
+    "recorded_utc_start": "Sat Dec 12 04:29:02 UTC 2026",
+    "resources": "Server=29.7.2 OS=linux Architecture=aarch64 CPUs=10 MemoryBytes=8319504384"
+  },
+  "files_with_local_home_paths": [
+    "console.log"
+  ],
+  "healthy_containers": 6,
+  "independent_node_crypto_checks": 25,
+  "interpretation": [
+    "Local audit of records captured during the author's Docker Desktop run; Docker was not rerun in the audit environment.",
+    "Archive hash consistency does not independently attest the source of logs or authenticate the supplied trust registry.",
+    "All positive credentials and retained witness checkpoint signatures were verified with the run's separately preserved public pins and policy.",
+    "Noncommit observations are checked against the logs and saved response records; no standalone negative vote transcript was retained for them.",
+    "The 20-request timing check is a single functional smoke run, separate from the repeated Linux process benchmark campaign."
+  ],
+  "known_limits": [
+    "Compose requires all four reviewers healthy for initial coordinator startup.",
+    "A rejection by an optional reviewer can be overridden under mandatory-quorum.",
+    "The deployment is a single host; it does not establish full Byzantine consensus or institutional independence.",
+    "Checkpoint verification requires a separately retained trusted witness head.",
+    "No sustained throughput or WAN benchmark is performed by this smoke test."
+  ],
+  "manifest_exclusions": [
+    "console.log",
+    "public_evidence_sha256.json"
+  ],
+  "modified_credential_rejected": true,
+  "outcomes": {
+    "approved": 25,
+    "pending": 2,
+    "rejected": 2
+  },
+  "phase_counts": {
+    "baseline": 17,
+    "container-initial": 8,
+    "container-restarted": 8,
+    "mandatory-down": 1,
+    "offline": 1,
+    "optional-down": 2,
+    "recovered": 5,
+    "restart": 9,
+    "two-down": 1
+  },
+  "policy_submissions": 29,
+  "private_key_and_common_token_pattern_scan": "PASS",
+  "project": "reviewvalidation-20261212042902-37409",
+  "rewritten_history_rejected_against_checkpoint": true,
+  "same_containers_after_restart": true,
+  "scenarios": [
+    {
+      "approvals": 4,
+      "ledger_delta": 1,
+      "missing": 0,
+      "rejections": 0,
+      "scenario": "baseline",
+      "status": "approved"
+    },
+    {
+      "approvals": 3,
+      "ledger_delta": 0,
+      "missing": 0,
+      "rejections": 1,
+      "scenario": "federal-reject",
+      "status": "rejected"
+    },
+    {
+      "approvals": 0,
+      "ledger_delta": 0,
+      "missing": 0,
+      "rejections": 4,
+      "scenario": "prohibited",
+      "status": "rejected"
+    },
+    {
+      "approvals": 3,
+      "ledger_delta": 1,
+      "missing": 0,
+      "rejections": 1,
+      "scenario": "optional-reject",
+      "status": "approved"
+    },
+    {
+      "approvals": 3,
+      "ledger_delta": 1,
+      "missing": 1,
+      "rejections": 0,
+      "scenario": "optional-down",
+      "status": "approved"
+    },
+    {
+      "approvals": 3,
+      "ledger_delta": 0,
+      "missing": 1,
+      "rejections": 0,
+      "scenario": "mandatory-down",
+      "status": "pending"
+    },
+    {
+      "approvals": 2,
+      "ledger_delta": 0,
+      "missing": 2,
+      "rejections": 0,
+      "scenario": "two-down",
+      "status": "pending"
+    },
+    {
+      "approvals": 4,
+      "ledger_delta": 1,
+      "missing": 0,
+      "rejections": 0,
+      "scenario": "recovered",
+      "status": "approved"
+    },
+    {
+      "approvals": 4,
+      "ledger_delta": 1,
+      "missing": 0,
+      "rejections": 0,
+      "scenario": "after-restart",
+      "status": "approved"
+    }
+  ],
+  "server_error_patterns_found": 0,
+  "source_archive_sha256": "c6312f5f829d69f64fd33ee661bdb5429a44715c77c86ca5344427ec7f02686e",
+  "status": "PASS",
+  "submission_http_status_counts": {
+    "200": 29,
+    "400": 3,
+    "409": 3
+  },
+  "truncated_history_rejected": true,
+  "unit_tests_passed": 23,
+  "verified_checkpoint_count": 3,
+  "verified_credentials": 25,
+  "verified_endorsement_signatures_in_final_credentials": 99,
+  "verified_manifest_entries": 64
+}

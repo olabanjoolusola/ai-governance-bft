@@ -1,25 +1,25 @@
 cff-version: 1.2.0
 message: "If you use this software or research artifact, please cite it using the metadata below."
-title: "AI Governance BFT: Authenticated Quorum-Based AI Governance with Cryptographic Provenance"
+title: "Authenticated Quorum-Based AI Governance with Cryptographic Provenance: Verifiable Endorsements and Witnessed Audit Records (Research Artifact)"
 type: software
-version: 1.0.0
-date-released: 2026-08-29
+version: 3.0.0
+date-released: 2026-12-12
 
 authors:
   - family-names: "Elnagar"
     given-names: "Samaa"
     affiliation: "Howard University"
 
-  - family-names: "Idemudia"
-    given-names: "Efosa"
-    affiliation: "Howard University"
-
   - family-names: "Olabanjo"
     given-names: "Olusola"
     affiliation: "Howard University and Morgan State University"
 
+  - family-names: "Idemudia"
+    given-names: "Efosa"
+    affiliation: "Howard University"
+
 repository-code: "https://github.com/olabanjoolusola/ai-governance-bft"
-url: "https://github.com/olabanjoolusola/ai-governance-bft"
+url: "https://github.com/olabanjoolusola/ai-governance-bft/releases/tag/v3.0.0"
 
 license: MIT
 
@@ -34,9 +34,13 @@ keywords:
   - Docker
 
 abstract: >-
-  A reproducible multi-container research artifact for authenticated
-  quorum-based AI governance. Four permissioned validator services
-  independently evaluate AI model records and return Ed25519-signed
-  decisions. The coordinator verifies pinned validator identities,
-  signatures, record hashes, and replay protection before committing
-  approved decisions to a hash-linked governance ledger.
+  A reproducible research artifact for authenticated policy endorsement
+  of AI models. Four simulated reviewer services return Ed25519-signed
+  decisions bound to submitted model artifacts, evidence, and a pinned
+  policy. The coordinator enforces configurable approval rules and issues
+  portable governance credentials containing verifiable endorsements.
+  A separately keyed witness signs checkpoints of the local audit log.
+  The evaluation includes repeated matched baselines, controlled network
+  and adversarial tests, a trained synthetic-model scenario, and separate
+  native ARM64 Docker validation. The prototype is not a replicated
+  Byzantine consensus protocol or a determination of legal compliance.
